@@ -348,6 +348,7 @@ const uiTestingSidebarEn = [
       { text: 'With vs. without frontend SDK', link: '/en/ui-testing/frontend-instrumentation' },
       { text: 'Generate from recorded sessions', link: '/en/ui-testing/from-sessions' },
       { text: 'Write in plain English (e2e)', link: '/en/ui-testing/natural-language' },
+      { text: 'Manage test secrets', link: '/en/ui-testing/secrets' },
     ],
   },
   {
@@ -418,6 +419,7 @@ const uiTestingSidebarZh = [
       { text: '前端埋点与无埋点模式对比', link: '/zh/ui-testing/frontend-instrumentation' },
       { text: '从录制的会话生成测试', link: '/zh/ui-testing/from-sessions' },
       { text: '用自然语言编写测试（e2e）', link: '/zh/ui-testing/natural-language' },
+      { text: '管理测试凭据', link: '/zh/ui-testing/secrets' },
     ],
   },
   {
