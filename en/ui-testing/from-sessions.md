@@ -50,9 +50,16 @@ Use an isolated test environment and fictional data. Captured inputs and request
 
 Walk through the user flow once in your browser, then open the session in [Softprobe Explorer](https://explorer.softprobe.ai) and click **Copy test prompt**.
 
-Paste that prompt into OpenCode, Claude Code, Cursor, Codex, or Antigravity with [Blackbox MCP](/en/blackbox/coding-agent-skills) connected. You can also paste the session URL directly into your coding agent or run the `generate_e2e_test` MCP prompt.
+Paste that prompt into OpenCode, Claude Code, Cursor, Codex, or Antigravity with [Blackbox MCP](/en/blackbox/coding-agent-skills) connected. You can also paste the session URL directly or invoke the `generate_e2e_test` MCP prompt with a `goal`, `session_id`, or failing `trace_id`.
+
+The prompt inspects your repository and progressively loads only the steps you need for Playwright, optional mobile harnesses, backend `trace.outboundHttp` assertions, or missing `SP_SECRET_*` setup.
+
+<details>
+<summary>How the coding agent inspects the session under the hood</summary>
 
 Your coding agent calls `get_session_semantic_actions` to read a compact timeline segmented into user flows with CSS and WAI-ARIA locators, `[non-interactive]` noise tags, and caused `trace_id`s with HTTP status and one-line downstream summaries. It then calls `get_trace(trace_id)` on selected traces to inspect full request and response bodies and write deterministic `trace.outboundHttp` assertions.
+
+</details>
 
 Review the generated steps, assertions, cleanup, and data before running or committing the test. Run it against a test environment and check that it verifies the behavior you intended.
 

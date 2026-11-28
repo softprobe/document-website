@@ -50,9 +50,16 @@ title: 如何从录制的会话生成 UI 测试
 
 在浏览器中操作一次目标业务流程，随后在 [Softprobe Explorer](https://explorer.softprobe.ai) 中打开该会话并点击 **Copy test prompt**。
 
-在 OpenCode、Claude Code、Cursor、Codex 或 Antigravity 中连接 [Blackbox MCP](/zh/blackbox/coding-agent-skills) 后，粘贴该提示词即可生成测试。你也可以直接把会话 URL 粘贴给编码 Agent，或调用 `generate_e2e_test` MCP 提示词。
+在 OpenCode、Claude Code、Cursor、Codex 或 Antigravity 中连接 [Blackbox MCP](/zh/blackbox/coding-agent-skills) 后，粘贴该提示词即可生成测试。你也可以直接粘贴会话 URL，或使用 `goal`、`session_id`、失败的 `trace_id` 调用 `generate_e2e_test` MCP 提示词。
+
+提示词会先检查当前仓库的测试配置，再按需逐步加载 Playwright、可选移动端套件、后端 `trace.outboundHttp` 断言或缺失的 `SP_SECRET_*` 凭据配置说明。
+
+<details>
+<summary>编码 Agent 在底层如何读取会话与链路详情</summary>
 
 编码 Agent 会调用 `get_session_semantic_actions` 获取按业务流程分段的紧凑时间线，其中包含 CSS 与 WAI-ARIA 定位器、`[non-interactive]` 噪声标记，以及触发的 `trace_id`、HTTP 状态码与单行下游调用摘要。随后它会调用 `get_trace(trace_id)` 读取关键链路的完整请求与响应体，编写确定性的 `trace.outboundHttp` 断言。
+
+</details>
 
 运行或提交前，请审查生成的步骤、断言、清理操作和数据。在测试环境中运行，并确认测试检查的是你期望的行为。
 
