@@ -18,7 +18,7 @@ Install the `softprobe-blackbox` plugin (includes skills and hosted Blackbox MCP
 ```
 
 ```bash [OpenCode]
-opencode plugin add @softprobe/opencode-blackbox
+opencode plugin @softprobe/opencode-blackbox -g
 ```
 
 ```bash [Cursor, Codex, or Antigravity (skills only)]
