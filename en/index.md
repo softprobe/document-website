@@ -12,7 +12,7 @@ hero:
       link: /en/blackbox/getting-started
     - theme: alt
       text: UI Testing
-      link: /en/ui-testing/agent-quickstart
+      link: /en/ui-testing/
     - theme: alt
       text: Lisa
       link: /en/lisa/
