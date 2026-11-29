@@ -6,6 +6,14 @@ title: 快速开始
 
 在 Softprobe Explorer 中创建 Blackbox Agent，在编码 Agent 中连接 Blackbox MCP，应用设置提示或将现有 OpenTelemetry Exporter 指向 Blackbox，并验证首个采集到的 Session。
 
+## 最快方式：在编码 Agent 中一句话完成配置
+
+1. 在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中安装 `softprobe-blackbox` 插件（参见 [用编码 Agent 排查](/zh/blackbox/coding-agent-skills)）。
+2. 运行 `/blackbox:setup`，或直接输入 `"Set up Blackbox for this repo"`（用于 AI Agent 与全栈应用）或 `"Set up Blackbox API tracing for this backend"`（用于后端服务）。
+3. 如弹出浏览器授权窗口，点击完成登录。编码 Agent 会自动创建工作区与 Agent、将 `INGESTION_KEY` 写入 `.env.local`、接入对应 SDK 或 `obi.yaml`，并返回可点击的 Explorer 会话链接。
+
+完整角色与任务提示映射见 [用编码 Agent 快速开始](/zh/ui-testing/agent-quickstart)。如需在控制台手动配置，请按下方步骤操作。
+
 ## 流程
 
 ```mermaid

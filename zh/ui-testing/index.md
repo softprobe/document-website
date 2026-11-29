@@ -6,21 +6,21 @@ title: Softprobe UI Testing
 
 预订页面显示“成功”，但应用是否真的请求邮件服务发送了确认邮件？只检查页面无法回答这个问题。
 
-在 Web 示例中，`e2e` 运行器使用 AI 模型执行你描述的搜索航班、预订等操作；测试检查你指定的结果，例如是否显示航班。
+Softprobe UI Testing 支持面向 Web 和移动应用的 AI 辅助端到端测试。对于 Web，`e2e` 运行器可以使用 AI 模型执行你描述的操作，例如搜索并预订航班。对于移动应用，coding agent 可以生成脚本化测试，在 Android 模拟器或 iPhone 模拟器中运行应用。两种测试都能检查你指定的结果，例如是否显示航班或预订确认信息。
 
-**你也可以检查页面背后发生了什么。** 配置 Blackbox 和后端跟踪后，测试可以检查确认邮件请求，在请求缺失时帮助你查看关联链路。你也可以在 Playwright 测试中添加这些检查。这需要配置服务端，也不能证明邮件已经送达。
+结合 Blackbox 和后端跟踪，测试还可以检查确认邮件请求；如果请求缺失，可以链接到相关链路。你也可以在现有 Playwright 测试中添加这些检查。这需要配置服务端，也不能证明邮件已经送达。
 
-你可以先运行 Web 示例，无需修改应用或配置后端跟踪。如果只需要检查页面，[普通 Playwright 测试](https://playwright.dev/docs/writing-tests)也是一种选择。
-
-在 Android 或 iPhone 模拟器上，可以用脚本完成一次机票预订。请参阅[第一个移动端 UI 测试](/zh/ui-testing/mobile-first-test)。
+开始时无需配置后端跟踪，就可以测试 Web 或移动应用的 UI。需要验证应用服务端发出的请求时，再添加后端跟踪。
 
 ## 选择起点
 
-- **尝试 Web 测试：**[搜索航班并完成预订](/zh/ui-testing/classic-web-first-test)。第一个测试只检查页面，不会向 Blackbox 发送会话。
-- **检查后端请求：**[为现有 Playwright 测试添加检查](/zh/ui-testing/web#playwright-fixture)，或查看[后端检查教程](/zh/ui-testing/tutorial)。两者都需要后端跟踪。
-- **测试移动应用：**[选择移动端工作流](/zh/ui-testing/mobile#choose-workflow)。
+- **测试 Web 应用：**[编写第一个 AI 辅助 Web 测试](/zh/ui-testing/classic-web-first-test)，搜索航班并完成预订。
+- **测试移动应用：**在 Android 模拟器或 iPhone 模拟器中[生成并运行第一个移动端 UI 测试](/zh/ui-testing/mobile-first-test)。
+- **使用 coding agent：**[按任务选择一句话指令](/zh/ui-testing/agent-quickstart)，覆盖 Web、移动端、后端 API 校验与录制会话生成（`generate_e2e_test`）。
+- **检查后端请求：**[为现有 Playwright 测试添加检查](/zh/ui-testing/web#playwright-fixture)，或查看[后端检查教程](/zh/ui-testing/tutorial)。
+- **从录制会话开始：**使用 Explorer 中的 **Copy test prompt** 按钮[从录制的会话生成测试](/zh/ui-testing/from-sessions)。
 
-## 看看航班预订
+## Web 示例：航班预订
 
 这个旅行示例搜索从伦敦到巴黎的航班。UI 测试可以检查是否出现航班，再完成预订并检查支付成功消息。
 
@@ -42,15 +42,7 @@ title: Softprobe UI Testing
 <p>旅客选择伦敦希思罗机场和巴黎戴高乐机场，搜索并选择航班。随后填写虚构的乘客和联系信息，确认预订并使用测试卡支付。示例网站显示预订参考号和支付成功消息。视频没有声音，也没有验证邮件是否送达。</p>
 </details>
 
-## 检查页面
-
-用自然语言描述步骤，并检查页面显示的结果。开始时无需修改应用或配置后端跟踪。
-
-- [Playwright 编写测试指南](https://playwright.dev/docs/writing-tests)（Playwright 官方文档）
-- [编写第一个 Web UI 测试](/zh/ui-testing/classic-web-first-test)
-- [用自然语言描述 UI 测试](/zh/ui-testing/natural-language)。只检查 UI 时，不配置后端跟踪即可。
-
-## 可选：检查后端请求
+## 扩展测试以检查后端请求
 
 页面显示“成功”，不代表应用真的向邮件服务发出了邮件请求。启用 Softprobe 跟踪后，可以检查服务端请求并查看关联链路。可能需要开发人员为服务端启用跟踪。检查请求并不能证明邮件已经送达。
 
@@ -60,7 +52,4 @@ title: Softprobe UI Testing
 
 需要采集浏览器会话（包括手动测试会话）并据此生成测试时，可以接入前端 SDK。
 
-## 选择平台
-
-- [Web 测试](/zh/ui-testing/web)
-- [移动端测试](/zh/ui-testing/mobile)
+平台专属选项请参阅 [Web 测试](/zh/ui-testing/web)和[移动端测试](/zh/ui-testing/mobile)。

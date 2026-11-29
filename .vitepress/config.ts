@@ -338,6 +338,7 @@ const uiTestingSidebarEn = [
     text: 'Get started',
     items: [
       { text: 'Overview', link: '/en/ui-testing/' },
+      { text: 'Start with a coding agent', link: '/en/ui-testing/agent-quickstart' },
       { text: 'Your first web UI test', link: '/en/ui-testing/classic-web-first-test' },
       {
         text: 'Your first mobile UI test', link: '/en/ui-testing/mobile-first-test', collapsed: true,
@@ -356,6 +357,7 @@ const uiTestingSidebarEn = [
       { text: 'With vs. without frontend SDK', link: '/en/ui-testing/frontend-instrumentation' },
       { text: 'Generate from recorded sessions', link: '/en/ui-testing/from-sessions' },
       { text: 'Write in plain English (e2e)', link: '/en/ui-testing/natural-language' },
+      { text: 'Manage test secrets', link: '/en/ui-testing/secrets' },
     ],
   },
   {
@@ -416,6 +418,7 @@ const uiTestingSidebarZh = [
     text: '开始使用',
     items: [
       { text: '概览', link: '/zh/ui-testing/' },
+      { text: '用编码 Agent 快速开始', link: '/zh/ui-testing/agent-quickstart' },
       { text: '第一个 Web UI 测试', link: '/zh/ui-testing/classic-web-first-test' },
       {
         text: '第一个移动端 UI 测试', link: '/zh/ui-testing/mobile-first-test', collapsed: true,
@@ -434,6 +437,7 @@ const uiTestingSidebarZh = [
       { text: '前端埋点与无埋点模式对比', link: '/zh/ui-testing/frontend-instrumentation' },
       { text: '从录制的会话生成测试', link: '/zh/ui-testing/from-sessions' },
       { text: '用自然语言编写测试（e2e）', link: '/zh/ui-testing/natural-language' },
+      { text: '管理测试凭据', link: '/zh/ui-testing/secrets' },
     ],
   },
   {

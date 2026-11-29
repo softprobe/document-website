@@ -60,7 +60,7 @@ Open **Sessions** in [Softprobe Explorer](https://explorer.softprobe.ai) and cli
 
 ## 3. Generate and run the `@playwright/test` suite with Blackbox MCP {#step-3}
 
-With the [Blackbox MCP server](/en/blackbox/coding-agent-skills) connected in OpenCode, Claude Code, Cursor, or Antigravity, ask your coding agent to generate `./pw-suite/tests/recorded-session.spec.ts` from your `SESSION_ID`:
+With the [Blackbox MCP server](/en/blackbox/coding-agent-skills) connected in OpenCode, Claude Code, Cursor, or Antigravity, click **Copy test prompt** on the session page in Softprobe Explorer, or send this prompt with your `SESSION_ID` to generate `./pw-suite/tests/recorded-session.spec.ts`:
 
 ```text
 Use Blackbox MCP to call get_session_semantic_actions for session <SESSION_ID>.
