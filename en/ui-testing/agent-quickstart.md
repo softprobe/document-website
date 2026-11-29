@@ -4,11 +4,11 @@ title: Start with a coding agent
 
 # Start with a coding agent
 
-Use your AI coding agent (Claude Code, Cursor, Codex, OpenCode, or Antigravity) to scaffold, configure, write, and verify Softprobe tests or Blackbox observability from a single sentence.
+Use your AI coding agent (Claude Code, Cursor, Codex, OpenCode, or Antigravity) to set up, write, and run Softprobe tests or Blackbox tracing from one sentence.
 
-## 1. Install the Softprobe plugin or skills
+## Install the plugin or skills
 
-Install the `softprobe-blackbox` plugin (includes skills and hosted Blackbox MCP) or install only the skills:
+Install the `softprobe-blackbox` plugin (includes skills and hosted Blackbox MCP), or install only the skills:
 
 ::: code-group
 
@@ -21,31 +21,31 @@ Install the `softprobe-blackbox` plugin (includes skills and hosted Blackbox MCP
 opencode plugin add @softprobe/opencode-blackbox
 ```
 
-```bash [Cursor / Codex / Antigravity (skills only)]
+```bash [Cursor, Codex, or Antigravity (skills only)]
 npx skills add softprobe/softprobe-plugin -g -y
 ```
 
 :::
 
-For UI-only tests without backend assertions, no Explorer account, MCP login, or `INGESTION_KEY` is required.
+For UI-only tests without backend assertions, you do not need an Explorer account, MCP login, or an `INGESTION_KEY`.
 
-## 2. Pick your prompt by role and goal
+## Pick a prompt by task
 
-Paste one sentence into your coding agent inside your project repository:
+Open your project repository in your coding agent and send the prompt for your task:
 
-| User | Task | Preferred method | One-sentence prompt | Account needed |
-|---|---|---|---|---|
-| **Tester** | Test web UI | Zero-instrumentation UI tests (`@softprobe/e2e` / Playwright) | `"Set up Softprobe UI tests for this web app"` | None |
-| **Tester** | Test mobile UI | Zero-instrumentation mobile UI tests (`@softprobe/e2e/mobile` / Maestro) | `"Set up Softprobe mobile UI tests for this app"` | None |
-| **Tester / Dev** | Test web or mobile UI + API | UI testing with API call validation (`trace.outboundHttp`) | `"Set up Blackbox UI tests with backend API validation for this repo"` | 1-click OAuth |
-| **Tester / Dev** | Test web or mobile UI + API from session | Deterministic Playwright / mobile test from recorded Explorer session | `"Generate an E2E test from https://explorer.softprobe.ai?session=ses_..."` | 1-click OAuth |
-| **Dev** | Test API & backend services | Full-payload backend tracing (`obi.yaml` / OTLP) | `"Set up Blackbox API tracing for this backend"` | 1-click OAuth |
-| **Dev** | Observe AI agents | E2E agent sessions with LLM/tool payloads | `/blackbox:setup` or `"Set up Blackbox for this repo"` | 1-click OAuth |
+| Task | How it works | Prompt | Account needed |
+|---|---|---|---|
+| **Test web UI** | Zero-instrumentation UI tests with `@softprobe/e2e` or Playwright | `"Set up Softprobe UI tests for this web app"` | None |
+| **Test mobile UI** | Zero-instrumentation mobile UI tests with `@softprobe/e2e/mobile` or Maestro | `"Set up Softprobe mobile UI tests for this app"` | None |
+| **Validate UI and backend APIs** | UI tests that also assert downstream HTTP calls with `trace.outboundHttp` | `"Set up Blackbox UI tests with backend API validation for this repo"` | 1-click OAuth |
+| **Generate a test from a recorded session** | Deterministic Playwright or mobile test built from an Explorer session | `"Generate an E2E test from https://explorer.softprobe.ai?session=ses_..."` | 1-click OAuth |
+| **Trace backend APIs** | Full-payload backend HTTP and database tracing with `obi.yaml` or OTLP | `"Set up Blackbox API tracing for this backend"` | 1-click OAuth |
+| **Observe AI agents** | End-to-end agent sessions with LLM prompts, completions, and tool payloads | `/blackbox:setup` or `"Set up Blackbox for this repo"` | 1-click OAuth |
 
-## 3. What happens next
+## What the agent does
 
-- **Zero-instrumentation UI paths (rows 1 and 2):** Your agent inspects the repo, installs `@softprobe/e2e` or mobile test tooling, writes a runnable starter test, and runs it locally until it passes.
-- **Cloud Blackbox paths (rows 3 to 6):** Your agent checks MCP auth, guides a 1-click browser sign-in if needed, provisions your workspace and agent with `bootstrap_project`, saves `INGESTION_KEY` to `.env.local` (verifying `.gitignore`), wires the matching SDK or `obi.yaml`, and verifies ingestion with a live request or connectivity ping.
+- **For UI-only tasks:** The agent inspects your repository, installs `@softprobe/e2e` or mobile test dependencies, writes a runnable starter test, and runs it locally until it passes.
+- **For Cloud Blackbox tasks:** The agent checks MCP login, guides a 1-click browser sign-in if needed, provisions a workspace and agent with `bootstrap_project`, saves `INGESTION_KEY` to `.env.local` after checking `.gitignore`, configures the detected SDK or `obi.yaml`, and verifies ingestion with a live request or connectivity check.
 
 ## Related guides
 

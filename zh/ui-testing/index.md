@@ -16,8 +16,7 @@ title: Softprobe UI Testing
 
 ## 选择起点
 
-从自然语言目标、已录制的会话或失败链路开始。你的编码 Agent 会通过 Blackbox MCP 的 `generate_e2e_test` 提示词按需逐步加载对应的 Playwright、后端链路或可选移动端步骤。
-
+- **用编码 Agent 快速开始（推荐）：**[按任务选择一句话指令](/zh/ui-testing/agent-quickstart)，覆盖 Web UI、移动端 UI、后端 API 校验与录制会话生成（`generate_e2e_test`）。
 - **从零编写：**[编写 Web UI 测试](/zh/ui-testing/classic-web-first-test)，或[用自然语言描述测试步骤（`e2e`）](/zh/ui-testing/natural-language)并缓存到 `.e2e/cache/`。
 - **从录制会话生成：**使用 Explorer 中的 **Copy test prompt** 按钮[从录制的会话生成测试](/zh/ui-testing/from-sessions)。
 - **从失败链路回归或检查后端调用：**[为 Playwright 添加检查](/zh/ui-testing/web#playwright-fixture)，或查看[后端检查教程](/zh/ui-testing/tutorial)。
