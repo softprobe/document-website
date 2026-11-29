@@ -8,6 +8,9 @@ title: 编写第一个 AI 辅助 Web 测试
 
 我们会测试一个示例网站，无需修改网站代码。本例检查页面，不向 Blackbox 发送会话。需要检查服务端请求时，可以用 Softprobe 将测试与后端跟踪关联起来。
 
+> [!TIP] 使用 AI 编码 Agent 一句话快速开始
+> 如果你在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中安装了 `softprobe/softprobe-plugin` 的 `ui-testing` 技能，可跳过下方手动配置步骤，直接输入 `"Set up Softprobe UI tests for this web app"`（无需 Explorer 账号）。如需同时校验后端 API 调用，可输入 `"Set up Blackbox UI tests with backend API validation for this repo"`。
+
 ## 准备工作
 
 你需要 Docker、Node.js 22.13 或更高版本，以及 Gemini API 密钥。请参阅 [Google 的 API 密钥获取说明](https://ai.google.dev/gemini-api/docs/get-started)。你需要在终端运行命令并复制 TypeScript 测试代码。如果不熟悉这些工具，可以和开发人员或自动化测试同事一起完成配置。

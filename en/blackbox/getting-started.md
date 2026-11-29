@@ -8,6 +8,14 @@ Create a Blackbox Agent in [Softprobe Explorer](https://explorer.softprobe.ai) (
 
 To run Blackbox on your own machine with `docker compose up -d` and `AUTH_MODE=local` instead of Managed Cloud, follow [Self-host Blackbox](/en/blackbox/self-hosting).
 
+## Fastest path: one-sentence setup with a coding agent
+
+1. Install the `softprobe-blackbox` plugin in Claude Code, Cursor, Codex, OpenCode, or Antigravity (see [Investigate with a coding agent](/en/blackbox/coding-agent-skills)).
+2. Run `/blackbox:setup` or ask: `"Set up Blackbox for this repo"` (for AI agents and full apps) or `"Set up Blackbox API tracing for this backend"` (for backend services).
+3. Complete the 1-click browser sign-in if prompted. The agent provisions your workspace and agent, saves `INGESTION_KEY` to `.env.local`, wires your SDK or `obi.yaml`, and prints a clickable Explorer link.
+
+If you prefer manual dashboard setup, follow the steps below.
+
 ## Flow
 
 ```mermaid

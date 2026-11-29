@@ -8,6 +8,9 @@ In this tutorial, you will copy a TypeScript test that searches for a flight fro
 
 You will test a demo website without changing its code. This example checks the screen and does not send a session to Blackbox. When you need to check server requests too, Softprobe can connect the test to backend traces.
 
+> [!TIP] Fastest path with an AI coding agent
+> If you use Claude Code, Cursor, Codex, OpenCode, or Antigravity with the `ui-testing` skill from `softprobe/softprobe-plugin`, you can skip the manual steps below and ask: `"Set up Softprobe UI tests for this web app"` (no Explorer account required). For backend API call validation too, ask `"Set up Blackbox UI tests with backend API validation for this repo"`.
+
 ## Before you start
 
 You need Docker, Node.js 22.13 or newer, and a Gemini API key. Follow [Google’s instructions to get an API key](https://ai.google.dev/gemini-api/docs/get-started). You will run commands in a terminal and copy a TypeScript test. If these tools are unfamiliar, work through the setup with a developer or automation engineer.
