@@ -14,7 +14,7 @@ To run Blackbox on your own machine with `docker compose up -d` and `AUTH_MODE=l
 2. Run `/blackbox:setup` or ask: `"Set up Blackbox for this repo"` (for AI agents and full apps) or `"Set up Blackbox API tracing for this backend"` (for backend services).
 3. Complete the 1-click browser sign-in if prompted. The agent provisions your workspace and agent, saves `INGESTION_KEY` to `.env.local`, wires your SDK or `obi.yaml`, and prints a clickable Explorer link.
 
-If you prefer manual dashboard setup, follow the steps below.
+See [Start with a coding agent](/en/ui-testing/agent-quickstart) for all Tester and Developer one-sentence prompts. If you prefer manual dashboard setup, follow the steps below.
 
 ## Flow
 

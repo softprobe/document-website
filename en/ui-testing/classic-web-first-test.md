@@ -8,8 +8,17 @@ In this tutorial, you will copy a TypeScript test that searches for a flight fro
 
 You will test a demo website without changing its code. This example checks the screen and does not send a session to Blackbox. When you need to check server requests too, Softprobe can connect the test to backend traces.
 
-> [!TIP] Fastest path with an AI coding agent
-> If you use Claude Code, Cursor, Codex, OpenCode, or Antigravity with the `ui-testing` skill from `softprobe/softprobe-plugin`, you can skip the manual steps below and ask: `"Set up Softprobe UI tests for this web app"` (no Explorer account required). For backend API call validation too, ask `"Set up Blackbox UI tests with backend API validation for this repo"`.
+## Recommended: start with your AI coding agent
+
+With `softprobe/softprobe-plugin` installed in Claude Code, Cursor, Codex, OpenCode, or Antigravity, your coding agent handles dependency installation, `e2e.config.ts`, test authoring, and local execution in one turn:
+
+1. Ask your coding agent: `"Set up Softprobe UI tests for this web app"` (no Explorer account or `INGESTION_KEY` required).
+2. If you also want to assert downstream backend API calls, ask: `"Set up Blackbox UI tests with backend API validation for this repo"`.
+3. See [Start with a coding agent](/en/ui-testing/agent-quickstart) for all Tester and Developer prompts.
+
+## Manual setup (without a coding agent)
+
+Follow these steps if you prefer to set up the demo and TypeScript project by hand.
 
 ## Before you start
 
