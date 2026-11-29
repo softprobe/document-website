@@ -50,7 +50,7 @@ title: 如何测试 iOS 与 Android 应用
 在 Node.js 22.13 及以上环境中，安装 `@softprobe/e2e`、`e2e`、`@e2e-dev/mobile`、`zod`，以及首次录制步骤所需的 AI SDK 模型包（例如 `@ai-sdk/openai`）：
 
 ```bash
-npm install -D @softprobe/e2e e2e@0.24.0 @e2e-dev/mobile@0.12.8 @ai-sdk/openai zod
+npm install -D @softprobe/e2e e2e@0.25.0 @e2e-dev/mobile@0.12.9 @ai-sdk/openai zod
 ```
 
 启动一台可通过 `adb devices` 识别的 Android 模拟器，或在 macOS 上启动可通过 `xcrun simctl list devices booted` 识别的 iOS 模拟器。使用工作区 Ingestion Key 在后端导出 OpenTelemetry HTTP span 或挂载官方 OpenTelemetry OBI，具体配置见[快速开始](/zh/blackbox/getting-started)。

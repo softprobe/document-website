@@ -50,7 +50,7 @@ This Android-oriented example assumes an app build that accepts a proxy URL at l
 On Node.js 22.13 or newer, install `@softprobe/e2e`, `e2e`, `@e2e-dev/mobile`, `zod`, and an AI SDK model provider package such as `@ai-sdk/openai` for recording uncached steps:
 
 ```bash
-npm install -D @softprobe/e2e e2e@0.24.0 @e2e-dev/mobile@0.12.8 @ai-sdk/openai zod
+npm install -D @softprobe/e2e e2e@0.25.0 @e2e-dev/mobile@0.12.9 @ai-sdk/openai zod
 ```
 
 Boot an Android Emulator visible in `adb devices` or a macOS iOS Simulator visible in `xcrun simctl list devices booted`. Export OpenTelemetry HTTP spans or attach official OpenTelemetry OBI on your backend with your workspace Ingestion Key, as shown in [End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).

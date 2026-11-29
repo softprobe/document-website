@@ -1,23 +1,31 @@
-# Test a booking in the native iOS app
+# Prepare the native iOS app for a generated UI test
 
-## Prepare an iPhone Simulator
+Use the [mobile booking tutorial](/en/ui-testing/mobile-first-test) to have a coding agent generate a locator-based test in your test project. This page gives the native iOS build details for that test.
 
-On a Mac, complete the [shared setup](/en/ui-testing/mobile-first-test#setup). Install Xcode and an iOS Simulator runtime. The recorded run used Xcode 27.2 and iOS 27.2. The SwiftUI app targets iOS 17 or later.
+## Build the simulator app
 
-Open Simulator and boot an iPhone. Run `xcrun simctl list devices booted` and check that it lists your iPhone. If the list is empty, select an iPhone in Simulator's **File > Open Simulator** menu.
+On a Mac, install Xcode and an iOS Simulator runtime. Boot an iPhone simulator and confirm that `xcrun simctl list devices booted` lists it.
 
-## Run the test
-
-From the `demo-ota` directory, run:
+Build the app from the demo source checkout:
 
 ```sh
-node scripts/mobile-booking-test.mjs --target native-ios
+cd /path/to/demo-ota/apps/mobile/native-ios
+xcodebuild -project NativeTravel.xcodeproj \
+	-scheme NativeTravel \
+	-destination 'generic/platform=iOS Simulator' \
+	-derivedDataPath build build
 ```
 
-The command builds and installs the SwiftUI app. Maestro searches for flights and selects a returned fare. After sandbox payment the app displays **Booking confirmed**, the confirmation number, and the booking ID.
+The simulator app is `build/Build/Products/Debug-iphonesimulator/NativeTravel.app`. Use bundle ID `dev.demoota.ios` and set `IOS_APP_PATH` to that absolute path in your test project.
 
-<img src="/img/ui-testing/mobile/native-ios.png" width="300" alt="Native iOS confirmation screen showing confirmation number 7OVS6J and the booking ID.">
+Start the same plain Java Docker image used in the [Android tutorial](/en/ui-testing/mobile-first-test-android#start-the-java-backend). The iOS Simulator reaches the backend at `http://127.0.0.1:18080`.
 
-The recorded iPhone booking returned confirmation `7OVS6J` for booking `BK1795943870183`. Your booking gets its own values. [Original demo screenshots](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
+In the generated config, set `platform` to `"ios"`, use `dev.demoota.ios` as `bundleId`, and set `appPath` to `process.env.IOS_APP_PATH`. Set `captureActions` to `false` and omit the Blackbox sink. The app and Java backend stay unchanged.
 
-If `xcrun` cannot find `simctl`, select the installed Xcode in **Xcode > Settings > Locations > Command Line Tools**. If search fails, check that Docker can reach the demo airline. [Backend and network setup](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/backend-contract.md)
+The app uses the same stable IDs as the Android example. Your coding agent can reuse the booking flow from the [generated Android test](/en/ui-testing/mobile-first-test-android#ask-a-coding-agent-to-generate-the-test), with `platform` and the app target changed to iOS.
+
+<img src="/img/ui-testing/mobile/native-ios.png" width="300" alt="Native iOS booking confirmation screen showing confirmation number 7OVS6J and a booking ID.">
+
+This screenshot shows a completed iPhone demo booking. [App versions, devices, and verification records](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
+
+If `xcrun` cannot find `simctl`, select the installed Xcode in **Xcode > Settings > Locations > Command Line Tools**.

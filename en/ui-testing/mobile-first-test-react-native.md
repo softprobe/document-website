@@ -1,34 +1,66 @@
-# Test a booking in the React Native app
+# Prepare the React Native app for a generated UI test
 
-Complete the [shared setup](/en/ui-testing/mobile-first-test#setup) and choose the device you want to test. Both targets build the Expo application locally. Use Node.js 26.7.0 and npm 11.19.0 to match the recorded builds.
+Use the [mobile booking tutorial](/en/ui-testing/mobile-first-test) to have a coding agent generate a locator-based test in your test project. This page gives the React Native build details for that test.
 
-## Prepare your device
+## Prepare the device
 
-- **Android Emulator.** Install JDK 21 and Android Studio. In SDK Manager, install SDK Platform 37, Build Tools 36.0.0, NDK 27.1.12297006, CMake 3.22.1, and Platform-Tools. Set `ANDROID_HOME` to the SDK directory and add its `platform-tools` directory to `PATH`. Start an Android 15 (API 35) emulator and confirm that `adb devices` lists it as `device`.
-- **iPhone Simulator.** Use a Mac with Xcode, an iOS Simulator runtime, and CocoaPods. The recorded build used Xcode 27.2, iOS 27.2, and CocoaPods 1.17.0. Start an iPhone and confirm that `xcrun simctl list devices booted` lists it.
+Complete the [shared setup](/en/ui-testing/mobile-first-test). For the recorded builds, use Node.js 26.7.0 and npm 11.19.0.
 
-## Run the test
+- **Android Emulator.** Install JDK 21 and Android Studio. In SDK Manager, install SDK Platform 37, Build Tools 36.0.0, NDK 27.1.12297006, CMake 3.22.1, and Platform-Tools. Set `ANDROID_HOME`, then start an Android 15 (API 35) emulator. Confirm `adb devices` lists it as `device`.
+- **iPhone Simulator.** On a Mac, install Xcode 27.2, the iOS 27.2 Simulator runtime, and CocoaPods 1.17.0. Boot an iPhone and confirm `xcrun simctl list devices booted` lists it.
 
-From the `demo-ota` directory, run the command for your device.
+## Build the app
 
-**Android**
-
-```sh
-node scripts/mobile-booking-test.mjs --target react-native-android
-```
-
-**iOS**
+Install the app dependencies from its source directory:
 
 ```sh
-node scripts/mobile-booking-test.mjs --target react-native-ios
+cd /path/to/demo-ota/apps/mobile/react-native
+npm install
 ```
 
-Maestro selects a flight from **Available flights** and chooses a fare. After the app accepts the fictional traveler details and sandbox payment, Maestro checks for **Booking confirmed**.
+Build the Android simulator app:
+
+```sh
+npx expo prebuild --platform android --no-install
+(cd android && ./gradlew assembleDebug)
+```
+
+The APK is `android/app/build/outputs/apk/debug/app-debug.apk`. Set `ANDROID_APK_PATH` to its absolute path in your test project.
+
+Build the iOS Simulator app:
+
+```sh
+cd /path/to/demo-ota/apps/mobile/react-native
+npx expo prebuild --platform ios --no-install
+cd ios && pod install
+cd ..
+xcodebuild -workspace ios/TravelOTA.xcworkspace \
+	-scheme TravelOTA \
+	-sdk iphonesimulator \
+	-destination 'generic/platform=iOS Simulator' \
+	-derivedDataPath /tmp/travel-ota-rn-derived \
+	CODE_SIGNING_ALLOWED=NO build
+```
+
+The app is `/tmp/travel-ota-rn-derived/Build/Products/Debug-iphonesimulator/TravelOTA.app`. Set `IOS_APP_PATH` to its absolute path in your test project.
+
+## Generate the test for your device
+
+Both builds use bundle ID `dev.demoota.reactnative`. The app uses the same stable test IDs as the native Android app. Ask your coding agent to adapt the [Android test configuration](/en/ui-testing/mobile-first-test-android#ask-a-coding-agent-to-generate-the-test) for the target you built:
+
+| Target | `platform` | App path variable | Device variable |
+| --- | --- | --- | --- |
+| Android Emulator | `"android"` | `ANDROID_APK_PATH` | `ANDROID_SERIAL` |
+| iPhone Simulator | `"ios"` | `IOS_APP_PATH` | `IOS_SIMULATOR_UDID` |
+
+Set `captureActions` to `false` and omit a Blackbox sink. The React Native app reads its local backend address from its build configuration. The Android Emulator uses `http://10.0.2.2:18080`; the iOS Simulator uses `http://127.0.0.1:18080`.
+
+Start the same plain Java Docker image used in the [Android tutorial](/en/ui-testing/mobile-first-test-android#start-the-java-backend) before running the generated test.
 
 | Android Emulator | iPhone Simulator |
 | --- | --- |
-| <img src="/img/ui-testing/mobile/react-native-android.png" width="265" alt="React Native on Android showing confirmation 3WF1YG."> | <img src="/img/ui-testing/mobile/react-native-ios.png" width="265" alt="React Native on iOS showing confirmation KX1ZAT."> |
+| <img src="/img/ui-testing/mobile/react-native-android.png" width="265" alt="React Native on Android showing booking confirmation 3WF1YG."> | <img src="/img/ui-testing/mobile/react-native-ios.png" width="265" alt="React Native on iOS showing booking confirmation KX1ZAT."> |
 
-The Android booking was `BK1795944067526` with confirmation `3WF1YG`; the iOS booking was `BK1795944358956` with confirmation `KX1ZAT`. Your values can differ. [Original demo screenshots](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
+These screenshots show completed demo bookings. [App versions, devices, and verification records](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
 
-If the native build fails, check the SDK versions or run `pod --version` for iOS. If the device opens the Expo development menu, check the build output for Metro connection errors. [React Native build instructions](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/react-native)
+If the Android device opens the Expo development menu, check that the debug app built successfully. If a build fails, check the SDK versions above and the [React Native build instructions](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/react-native/README.md).

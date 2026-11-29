@@ -1,46 +1,35 @@
-# Your first mobile booking test
+# Your first mobile UI test
 
-Watch Maestro book a flight from London Heathrow to Paris Charles de Gaulle. It checks for a selectable flight, chooses a fare, submits fictional traveler details, and pays with a sandbox card. The test passes when the app shows **Booking confirmed**.
+Use a coding agent to create a mobile UI test with Softprobe UI Testing. The agent reads the demo app as a reference and writes an `@softprobe/e2e/mobile` test in your test project. You review and run that test against the unchanged app and Java backend.
 
-## Set up your computer {#setup}
+## Before you start
 
-1. Install Git, Node.js, JDK 21, Docker, and the [Maestro CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli). Set `JAVA_HOME` to your JDK directory and start Docker. The recorded app runs used Node.js 26.7.0 and Maestro 2.12.1.
-2. Get the demo and check your tools in a terminal.
+Install Git, Node.js 24.8 or newer, Docker, and a coding agent that can read the demo app source. The mobile runtime also needs Android Studio and an Android emulator, or Xcode and an iOS Simulator.
 
-   ```sh
-   git clone https://github.com/softprobe/demo-ota.git
-   cd demo-ota
-   docker info
-   node --version
-   maestro --version
-   ```
+Clone the demo app source to a location your coding agent can read:
 
-3. Choose the guide for the app you want to test. If a developer has already prepared the tools and booted the emulator or simulator, start at **Run the test** on that page.
+```sh
+git clone https://github.com/softprobe/demo-ota.git
+```
 
-   | App | Device |
-   | --- | --- |
-   | [Native Android](/en/ui-testing/mobile-first-test-android) | Android Emulator |
-   | [Native iOS](/en/ui-testing/mobile-first-test-ios) | iPhone Simulator on macOS |
-   | [React Native](/en/ui-testing/mobile-first-test-react-native) | Android Emulator or iPhone Simulator |
+Keep your test project in its own directory. Give the coding agent read-only access to the demo app source. Ask it to write only test configuration and test files in your test project.
 
-## What the test uses
+## Choose an app
 
-The test command builds the demo's Java backend, starts it in Docker on an available port, and connects the app. Each run starts with a fresh local database. It asks the hosted demo airline for available flights and books one of the returned fares. Allow internet access to `spair.softprobe.ai`. Use only the supplied fictional passenger details and test card. The demo's payment sandbox handles the authorization.
+The test uses stable accessibility identifiers shared by the native Android, native iOS, and React Native apps. Build the app you want to test, then follow its guide to generate a test for that platform.
 
-Maestro follows the same scripted actions on each run. You need no model key, Blackbox account, in-app SDK, or backend tracing. No screen content goes to a model, and there are no model charges. Running the command again makes a new booking. Maestro does not read or write an `.e2e/cache` action cache.
+| App | Guide |
+| --- | --- |
+| Native Android | [Generate and run a test](/en/ui-testing/mobile-first-test-android) |
+| Native iOS | [Prepare the app and generate a test](/en/ui-testing/mobile-first-test-ios) |
+| React Native | [Prepare the app and generate a test](/en/ui-testing/mobile-first-test-react-native) |
 
-## Read the test result
+## What the generated test does
 
-The terminal prints the folder containing the test results. Open the selected target's `junit.xml` for its pass or failure, and the confirmation screenshot to see what appeared on the device. A successful booking also writes its booking ID and confirmation number to `bookings.json`. You can compare them with the results on screen.
+The coding agent reads the app's stable test IDs and writes a test that searches for a flight, selects a returned fare, enters fictional traveler details, and pays with the demo card. The test checks that the app displays **Booking confirmed**.
 
-## Watch an automated booking
+The test runner makes no model calls because the generated test uses locators instead of `agent.act`. The runner needs no model key or `.e2e/cache` files. The example config disables mobile action capture and uses no Blackbox sink. The run sends the fictional booking to the plain Java service in Docker, which requests live demo inventory from `spair.softprobe.ai` and authorizes payment through its sandbox.
 
-<video controls playsinline preload="metadata" style="max-width: 24rem; width: 100%; height: auto;">
-  <source src="/videos/ui-testing/mobile-travel-booking.mp4" type="video/mp4">
-  <track kind="captions" src="/videos/ui-testing/mobile-travel-booking.en.vtt" srclang="en" label="English" default>
-  <track kind="captions" src="/videos/ui-testing/mobile-travel-booking.zh.vtt" srclang="zh" label="中文">
-</video>
+Your coding agent reads the source files named in your prompt. Its provider may process that source and prompt under the provider's data policy. The test run itself sends no screen content to a model.
 
-The Android recording shows Maestro searching for a flight, entering traveler details, and filling in the sandbox payment form. It ends before payment submission. Each platform guide has a confirmation screenshot from a completed booking. [App versions, devices, and booking records](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
-
-The screen check ends at confirmation. To check a backend request or use a recorded session to write a test, follow the [mobile capture guide](/en/ui-testing/mobile#travel-ota-capture).
+The app guides contain screenshots from completed verification bookings. Each run creates its own booking and confirmation number.
