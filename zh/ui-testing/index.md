@@ -16,9 +16,12 @@ title: Softprobe UI Testing
 
 ## 选择起点
 
-- **尝试 Web 测试：**[搜索航班并完成预订](/zh/ui-testing/classic-web-first-test)。第一个测试只检查页面，不会向 Blackbox 发送会话。
-- **检查后端请求：**[为现有 Playwright 测试添加检查](/zh/ui-testing/web#playwright-fixture)，或查看[后端检查教程](/zh/ui-testing/tutorial)。两者都需要后端跟踪。
-- **测试移动应用：**[选择移动端工作流](/zh/ui-testing/mobile#choose-workflow)。
+从自然语言目标、已录制的会话或失败链路开始。你的编码 Agent 会通过 Blackbox MCP 的 `generate_e2e_test` 提示词按需逐步加载对应的 Playwright、后端链路或可选移动端步骤。
+
+- **从零编写：**[编写 Web UI 测试](/zh/ui-testing/classic-web-first-test)，或[用自然语言描述测试步骤（`e2e`）](/zh/ui-testing/natural-language)并缓存到 `.e2e/cache/`。
+- **从录制会话生成：**使用 Explorer 中的 **Copy test prompt** 按钮[从录制的会话生成测试](/zh/ui-testing/from-sessions)。
+- **从失败链路回归或检查后端调用：**[为 Playwright 添加检查](/zh/ui-testing/web#playwright-fixture)，或查看[后端检查教程](/zh/ui-testing/tutorial)。
+- **测试移动应用（可选扩展）：**[选择移动端工作流](/zh/ui-testing/mobile#choose-workflow)。
 
 ## 看看航班预订
 

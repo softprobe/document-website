@@ -60,7 +60,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/index.html
 
 ## 3. 使用 Blackbox MCP 生成并运行 `@playwright/test` 套件 {#step-3}
 
-在 OpenCode、Claude Code、Cursor 或 Antigravity 中连接 [Blackbox MCP 服务](/zh/blackbox/coding-agent-skills)后，让编码 Agent 根据 `SESSION_ID` 生成 `./pw-suite/tests/recorded-session.spec.ts`：
+在 OpenCode、Claude Code、Cursor 或 Antigravity 中连接 [Blackbox MCP 服务](/zh/blackbox/coding-agent-skills)后，你可以在 Softprobe Explorer 的会话页面点击 **Copy test prompt** 复制提示词，也可以带上 `SESSION_ID` 直接发送以下指令，让编码 Agent 生成 `./pw-suite/tests/recorded-session.spec.ts`：
 
 ```text
 使用 Blackbox MCP 调用 get_session_semantic_actions 查看会话 <SESSION_ID>，

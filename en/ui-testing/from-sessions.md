@@ -25,13 +25,10 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 		serviceName: "my-web",
 		captureSemanticActions: true,
 		inputCapture: "secrets-only",
-		secretSlots: {
-			'input[name="apiKey"]': "API_KEY",
-		},
 	});
 	```
 
-	Explorer's **Connect Agent** snippet enables both options by default. With `inputCapture: "secrets-only"`, standard form inputs keep their typed text for test generation. Password, payment-card, one-time-code, token, secret, and `secretSlots` inputs emit `{ kind: "secret", slot }` references for those recognized fields. Review the captured data and settings before recording sensitive information; other fields may contain sensitive data.
+	Explorer's **Connect Agent** snippet enables both options by default, and `inputCapture: "secrets-only"` redacts recognized password and payment fields. See [Manage test secrets](/en/ui-testing/secrets) for custom secret fields and runtime credentials.
 
 	If you load the UMD bundle from HTML without a bundler, pass `data-capture-semantic-actions="true"` and `data-input-capture="secrets-only"` on the `<script>` tag:
 
@@ -51,18 +48,18 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 
 Use an isolated test environment and fictional data. Captured inputs and request or response bodies may contain sensitive information, and a connected coding agent can read them. Review your capture settings and who can access the session before recording.
 
-Walk through the user flow once in your browser, then open **Sessions** in Softprobe Explorer to copy the `session_id`, or ask your coding agent to find it with `search_sessions`.
+Walk through the user flow once in your browser, then open the session in [Softprobe Explorer](https://explorer.softprobe.ai) and click **Copy test prompt**.
 
-With [Blackbox MCP](/en/blackbox/coding-agent-skills) connected in OpenCode, Claude Code, Cursor, Codex, or Antigravity, ask your coding agent to inspect the semantic action history and generate a Playwright test:
+Paste that prompt into OpenCode, Claude Code, Cursor, Codex, or Antigravity with [Blackbox MCP](/en/blackbox/coding-agent-skills) connected. You can also paste the session URL directly or invoke the `generate_e2e_test` MCP prompt with a `goal`, `session_id`, or failing `trace_id`.
 
-```text
-Use Blackbox get_session_semantic_actions on session ses_01J....
-Inspect the booking and payment traces with get_trace, prune any stray
-non-interactive clicks or retried failed requests, and write a clean
-@playwright/test + @softprobe/e2e test in ./e2e against http://127.0.0.1:3000.
-```
+The prompt inspects your repository and progressively loads only the steps you need for Playwright, optional mobile harnesses, backend `trace.outboundHttp` assertions, or missing `SP_SECRET_*` setup.
 
-`get_session_semantic_actions` returns a compact timeline segmented into user flows with CSS and WAI-ARIA locators, `[non-interactive]` noise tags, and caused `trace_id`s with HTTP status and one-line downstream summaries. Your coding agent then calls `get_trace(trace_id)` on selected traces to inspect full request and response bodies and write deterministic `trace.outboundHttp` assertions.
+<details>
+<summary>How the coding agent inspects the session under the hood</summary>
+
+Your coding agent calls `get_session_semantic_actions` to read a compact timeline segmented into user flows with CSS and WAI-ARIA locators, `[non-interactive]` noise tags, and caused `trace_id`s with HTTP status and one-line downstream summaries. It then calls `get_trace(trace_id)` on selected traces to inspect full request and response bodies and write deterministic `trace.outboundHttp` assertions.
+
+</details>
 
 Review the generated steps, assertions, cleanup, and data before running or committing the test. Run it against a test environment and check that it verifies the behavior you intended.
 
@@ -75,14 +72,15 @@ npm install -D @softprobe/e2e @playwright/test zod
 npx playwright install chromium
 ```
 
-Pass every captured secret slot as `SP_SECRET_<SLOT>` alongside your Blackbox query credentials, then run Playwright:
+Export your Blackbox query credentials and run Playwright:
 
 ```bash
 SOFTPROBE_TOKEN="YOUR_BLACKBOX_TOKEN" \
 SOFTPROBE_WORKSPACE_ID="YOUR_WORKSPACE_ID" \
-SP_SECRET_PASSWORD="YOUR_TEST_PASSWORD" \
 npx playwright test
 ```
+
+If your recorded flow fills password or API-key inputs, pass those values as `SP_SECRET_<SLOT>` environment variables as described in [Manage test secrets](/en/ui-testing/secrets).
 
 The generated `playwright.config.ts` configures `@softprobe/e2e/playwright` under `use.softprobe` so every browser request carries a correlated W3C `traceparent` header and `trace.outboundHttp` queries `BlackboxSink` with zero LLM calls and zero `.e2e/cache/` files.
 

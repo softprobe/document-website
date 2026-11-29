@@ -25,13 +25,10 @@ title: 如何从录制的会话生成 UI 测试
 		serviceName: "my-web",
 		captureSemanticActions: true,
 		inputCapture: "secrets-only",
-		secretSlots: {
-			'input[name="apiKey"]': "API_KEY",
-		},
 	});
 	```
 
-	Explorer 的 **Connect Agent** 代码片段已默认启用这两项配置。启用 `inputCapture: "secrets-only"` 后，普通表单项会保留输入文本用于生成测试。密码框、银行卡号、一次性验证码、名称含 `token` 或 `secret` 的输入框，以及匹配 `secretSlots` 选择器的输入框只生成 `{ kind: "secret", slot }` 占位引用。录制敏感信息前，请检查采集的数据和设置；其他字段也可能包含敏感信息。
+	Explorer 的 **Connect Agent** 代码片段默认启用这两项配置，`inputCapture: "secrets-only"` 会自动对已识别的密码和银行卡字段脱敏。如需配置自定义敏感字段和运行时凭据，请参阅[管理测试凭据](/zh/ui-testing/secrets)。
 
 	如果页面通过 HTML `<script>` 标签直接引入 UMD 脚本，请在标签上添加 `data-capture-semantic-actions="true"` 与 `data-input-capture="secrets-only"`：
 
@@ -51,17 +48,18 @@ title: 如何从录制的会话生成 UI 测试
 
 请使用隔离的测试环境和虚构数据。采集的输入、请求体和响应体可能包含敏感信息，已连接的编码 Agent 可以读取它们。录制前请检查采集设置以及谁可以访问会话。
 
-在浏览器中操作一次目标业务流程，随后打开 Softprobe Explorer 的 **Sessions** 页面复制对应的 `session_id`，或直接让编码 Agent 调用 `search_sessions` 检索会话。
+在浏览器中操作一次目标业务流程，随后在 [Softprobe Explorer](https://explorer.softprobe.ai) 中打开该会话并点击 **Copy test prompt**。
 
-在 OpenCode、Claude Code、Cursor、Codex 或 Antigravity 中连接 [Blackbox MCP](/zh/blackbox/coding-agent-skills) 后，让编码 Agent 检查语义动作时间线并生成 Playwright 测试：
+在 OpenCode、Claude Code、Cursor、Codex 或 Antigravity 中连接 [Blackbox MCP](/zh/blackbox/coding-agent-skills) 后，粘贴该提示词即可生成测试。你也可以直接粘贴会话 URL，或使用 `goal`、`session_id`、失败的 `trace_id` 调用 `generate_e2e_test` MCP 提示词。
 
-```text
-使用 Blackbox 的 get_session_semantic_actions 查看会话 ses_01J...，
-调用 get_trace 检查订票与支付链路，剔除多余的非交互点击与重试失败请求，
-在 ./e2e 目录下针对 http://127.0.0.1:3000 编写清晰的 @playwright/test + @softprobe/e2e 测试。
-```
+提示词会先检查当前仓库的测试配置，再按需逐步加载 Playwright、可选移动端套件、后端 `trace.outboundHttp` 断言或缺失的 `SP_SECRET_*` 凭据配置说明。
 
-`get_session_semantic_actions` 会返回按业务流程分段的紧凑时间线，包含 CSS 与 WAI-ARIA 定位器、`[non-interactive]` 噪声标记，以及触发的 `trace_id`、HTTP 状态码与单行下游调用摘要。编码 Agent 随后对关键链路调用 `get_trace(trace_id)` 读取完整请求与响应体，编写确定性的 `trace.outboundHttp` 断言。
+<details>
+<summary>编码 Agent 在底层如何读取会话与链路详情</summary>
+
+编码 Agent 会调用 `get_session_semantic_actions` 获取按业务流程分段的紧凑时间线，其中包含 CSS 与 WAI-ARIA 定位器、`[non-interactive]` 噪声标记，以及触发的 `trace_id`、HTTP 状态码与单行下游调用摘要。随后它会调用 `get_trace(trace_id)` 读取关键链路的完整请求与响应体，编写确定性的 `trace.outboundHttp` 断言。
+
+</details>
 
 运行或提交前，请审查生成的步骤、断言、清理操作和数据。在测试环境中运行，并确认测试检查的是你期望的行为。
 
@@ -74,14 +72,15 @@ npm install -D @softprobe/e2e @playwright/test zod
 npx playwright install chromium
 ```
 
-通过 `SP_SECRET_<SLOT>` 传入录制时捕获的敏感槽位，并配置 Blackbox 查询凭据后运行 Playwright：
+配置 Blackbox 查询凭据后运行 Playwright：
 
 ```bash
 SOFTPROBE_TOKEN="YOUR_BLACKBOX_TOKEN" \
 SOFTPROBE_WORKSPACE_ID="YOUR_WORKSPACE_ID" \
-SP_SECRET_PASSWORD="YOUR_TEST_PASSWORD" \
 npx playwright test
 ```
+
+如果录制的流程包含密码或 API 密钥输入，请按照[管理测试凭据](/zh/ui-testing/secrets)中的说明通过 `SP_SECRET_<SLOT>` 环境变量传入。
 
 生成的 `playwright.config.ts` 会在 `use.softprobe` 下挂载 `@softprobe/e2e/playwright`，为每次浏览器请求关联 W3C `traceparent` 请求头，并让 `trace.outboundHttp` 直接向 `BlackboxSink` 查询后端链路，全程无需任何大模型调用或 `.e2e/cache/` 缓存文件。
 
