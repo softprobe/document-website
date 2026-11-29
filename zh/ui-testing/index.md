@@ -12,7 +12,7 @@ title: Softprobe UI Testing
 
 你可以先运行 Web 示例，无需修改应用或配置后端跟踪。如果只需要检查页面，[普通 Playwright 测试](https://playwright.dev/docs/writing-tests)也是一种选择。
 
-测试移动应用？[iOS 与 Android 指南](/zh/ui-testing/mobile)介绍了 AI 辅助操作和从录制会话生成测试。当前移动端示例包含后端检查，无法作为独立演示运行。
+在 Android 或 iPhone 模拟器上，可以用脚本完成一次机票预订。请参阅[第一个移动端 UI 测试](/zh/ui-testing/mobile-first-test)。
 
 ## 选择起点
 

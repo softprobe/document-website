@@ -12,7 +12,7 @@ In the web example, the `e2e` runner uses an AI model to perform actions you des
 
 You can start with the web example without changing the app or setting up backend tracing. If your goal is only to check the screen, [ordinary Playwright tests](https://playwright.dev/docs/writing-tests) are another option.
 
-Testing a mobile app? The [iOS and Android guide](/en/ui-testing/mobile) covers AI-assisted actions and generating tests from recorded sessions. Its current example includes backend checks and is not a standalone demo.
+For mobile, run a scripted booking on an Android Emulator or iPhone Simulator. [Your first mobile UI test](/en/ui-testing/mobile-first-test)
 
 ## Choose where to start
 

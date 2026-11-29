@@ -6,7 +6,7 @@ title: 如何测试 iOS 与 Android 应用
 
 自动化运行 iOS 与 Android 移动端 UI 测试，并按需检查后端向外部服务发出的请求。运行器可以在 CI 中回放缓存的 `agent.act` 步骤。编码 Agent 也可以通过 Blackbox MCP 使用录制的移动端动作编写 `@softprobe/e2e/mobile` 或 Maestro 测试。
 
-本页使用邀请应用说明后端检查，并非可以独立运行的演示。目前还没有单独的移动端 UI 测试入门教程。
+首次运行移动端测试，可以先[在机票应用中完成预订](/zh/ui-testing/mobile-first-test)。下文用邀请应用说明如何增加后端检查和会话采集。
 
 两条移动端采集路径都可以将 `softprobe.ui.action` span 导出到已配置的接收端。宿主机采集记录测试引擎驱动的动作。应用内 SDK 路径还可以采集手动测试或真实用户会话；示例中需要为特定操作和控件接入采集。后端断言需要关联的后端跟踪。请参阅[如何选择采集路径](/zh/ui-testing/frontend-instrumentation)。
 

@@ -339,6 +339,14 @@ const uiTestingSidebarEn = [
     items: [
       { text: 'Overview', link: '/en/ui-testing/' },
       { text: 'Your first web UI test', link: '/en/ui-testing/classic-web-first-test' },
+      {
+        text: 'Your first mobile UI test', link: '/en/ui-testing/mobile-first-test', collapsed: true,
+        items: [
+          { text: 'Native Android', link: '/en/ui-testing/mobile-first-test-android' },
+          { text: 'Native iOS', link: '/en/ui-testing/mobile-first-test-ios' },
+          { text: 'React Native', link: '/en/ui-testing/mobile-first-test-react-native' },
+        ],
+      },
       { text: 'Tutorial: Build your first test', link: '/en/ui-testing/tutorial' },
     ],
   },
@@ -409,6 +417,14 @@ const uiTestingSidebarZh = [
     items: [
       { text: '概览', link: '/zh/ui-testing/' },
       { text: '第一个 Web UI 测试', link: '/zh/ui-testing/classic-web-first-test' },
+      {
+        text: '第一个移动端 UI 测试', link: '/zh/ui-testing/mobile-first-test', collapsed: true,
+        items: [
+          { text: '原生 Android', link: '/zh/ui-testing/mobile-first-test-android' },
+          { text: '原生 iOS', link: '/zh/ui-testing/mobile-first-test-ios' },
+          { text: 'React Native', link: '/zh/ui-testing/mobile-first-test-react-native' },
+        ],
+      },
       { text: '教程：构建第一个测试', link: '/zh/ui-testing/tutorial' },
     ],
   },
