@@ -19,6 +19,14 @@ title: 如何测试 iOS 与 Android 应用
 
 检查后端请求需要后端跟踪。下方示例用于说明接入方式，请根据你的应用和测试环境调整。
 
+## 在 Android 上采集 Travel OTA 会话 {#travel-ota-capture}
+
+[第一个移动端预订测试](/zh/ui-testing/mobile-first-test)仍然只检查 UI。如需检查后端请求，并根据录制的动作编写另一个测试，请使用路径 1、原生 Android 调试版应用、本地 Explorer/TheLake，以及连接到同一纯 Java 后端容器的官方 OpenTelemetry OBI 1.0.0。调试版应用可通过启动参数接收宿主机代理地址；无需在应用或后端镜像中添加采集 SDK。
+
+在 Android 15（API 35）模拟器上，`softprobeMobile` 宿主机采集保存了这次预订的 11 个 `host_agent` 动作。`get_session_semantic_actions` 将航班搜索、预订和付款动作关联到跟踪数据。OBI 将 span 发送到本地接收端后，`trace.outboundHttp` 验证了已持久化的 `POST /api/flights/search` 服务端 span，以及状态成功的下游 `/airshopping` 请求。编码 Agent 根据采集的动作时间线编写了确定性测试；测试 14 个步骤全部通过，模型调用和 token 数均为零。
+
+此示例验证请求关联和 HTTP 状态。OBI 未启用请求体采集，因此不会验证请求或响应正文。持久化会话和后端 span 需要配置接收端与后端跟踪；上方链接的 UI-only 首次测试不需要这些配置。目前仅在原生 Android 上验证了此采集流程。
+
 ## 选择采集路径 {#choose-path}
 
 根据移动应用的构建方式与运行环境选择采集路径：

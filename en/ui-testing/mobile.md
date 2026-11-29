@@ -19,6 +19,14 @@ Both mobile capture paths can export `softprobe.ui.action` spans to a configured
 
 Backend request checks require backend tracing. The examples below are integration guides, so adapt them to your app and test environment.
 
+## Optional Travel OTA capture on Android {#travel-ota-capture}
+
+The [first mobile booking test](/en/ui-testing/mobile-first-test) stays UI-only. To check its backend request and use recorded actions to draft another test, use Path 1 with the native Android debug app, local Explorer/TheLake, and official OpenTelemetry OBI 1.0.0 attached to the same plain Java backend container. The debug app accepts the host proxy URL as a launch argument; no capture SDK is added to the app or backend image.
+
+On an Android 15 (API 35) emulator, `softprobeMobile` host capture persisted 11 `host_agent` actions for the booking. `get_session_semantic_actions` linked the search, booking, and payment actions to traces. With OBI sending spans to the local sink, `trace.outboundHttp` verified a persisted `POST /api/flights/search` server span and a successful downstream `/airshopping` request. A coding agent used the captured action timeline to draft a deterministic test; the run passed all 14 steps with zero model calls or tokens.
+
+This example verifies request correlation and HTTP status. OBI body capture was disabled, so it does not verify request or response bodies. The persisted session and backend spans require a configured sink and backend tracing; the linked UI-only first test does not. These capture results were verified on native Android only.
+
 ## Choose a capture path {#choose-path}
 
 Pick the capture path that matches how your mobile app is built and where it runs:
