@@ -16,8 +16,7 @@ Testing a mobile app? The [iOS and Android guide](/en/ui-testing/mobile) covers 
 
 ## Choose where to start
 
-Start with plain-language intent, a recorded session, or a failing trace. Your coding agent loads the matching Playwright, backend trace, or optional mobile steps on demand through the Blackbox MCP `generate_e2e_test` prompt.
-
+- **Start with a coding agent (recommended):** [Pick a one-sentence prompt](/en/ui-testing/agent-quickstart) for web UI, mobile UI, backend API validation, or recorded sessions (`generate_e2e_test`).
 - **Author from scratch:** [Write a web UI test](/en/ui-testing/classic-web-first-test) or [describe steps in plain English (`e2e`)](/en/ui-testing/natural-language) with deterministic `.e2e/cache/` replay.
 - **Author from a recorded session:** [Generate a test from recorded sessions](/en/ui-testing/from-sessions) using Explorer's **Copy test prompt** button.
 - **Author from a failing trace or check backend calls:** [Add checks to Playwright](/en/ui-testing/web#playwright-fixture) or follow the [backend-check tutorial](/en/ui-testing/tutorial).
