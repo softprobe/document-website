@@ -27,8 +27,8 @@ Maestro selects a flight from **Available flights** and chooses a fare. After th
 
 | Android Emulator | iPhone Simulator |
 | --- | --- |
-| <img src="/img/ui-testing/mobile/react-native-android.png" width="265" alt="React Native on Android showing confirmation W4IGIV."> | <img src="/img/ui-testing/mobile/react-native-ios.png" width="265" alt="React Native on iOS showing confirmation A4D20D."> |
+| <img src="/img/ui-testing/mobile/react-native-android.png" width="265" alt="React Native on Android showing confirmation 3WF1YG."> | <img src="/img/ui-testing/mobile/react-native-ios.png" width="265" alt="React Native on iOS showing confirmation KX1ZAT."> |
 
-The Android booking was `BK1795941734152` with confirmation `W4IGIV`; the iOS booking was `BK1795941967961` with confirmation `A4D20D`. Your values can differ. [Original demo screenshots](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
+The Android booking was `BK1795944067526` with confirmation `3WF1YG`; the iOS booking was `BK1795944358956` with confirmation `KX1ZAT`. Your values can differ. [Original demo screenshots](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
 
 If the native build fails, check the SDK versions or run `pod --version` for iOS. If the device opens the Expo development menu, check the build output for Metro connection errors. [React Native build instructions](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/react-native)

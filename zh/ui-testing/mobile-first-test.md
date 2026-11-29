@@ -41,6 +41,6 @@ Maestro 每次都按脚本操作。无需模型密钥、Blackbox 账号、应用
   <track kind="captions" src="/videos/ui-testing/mobile-travel-booking.en.vtt" srclang="en" label="English">
 </video>
 
-录屏中，Maestro 驱动应用搜索航班、选择票价、填写旅客资料并用测试卡付款，直到屏幕显示预订确认。各平台指南中的确认截图来自各自的预订记录。[查看应用版本、模拟器和预订结果](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
+这段 Android 录屏展示 Maestro 搜索航班、填写旅客资料和输入沙盒付款信息，录屏在提交付款前结束。各平台指南中的确认截图来自已完成的预订。[查看应用版本、模拟器和预订结果](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
 
-如果还需要检查后端请求，或想根据录制的会话编写测试，请参阅[移动端采集指南](/zh/ui-testing/mobile#choose-workflow)。
+如果还需要检查后端请求，或想根据录制的会话编写测试，请参阅[移动端采集指南](/zh/ui-testing/mobile#travel-ota-capture)。

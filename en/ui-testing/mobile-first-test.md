@@ -41,6 +41,6 @@ The terminal prints the folder containing the test results. Open the selected ta
   <track kind="captions" src="/videos/ui-testing/mobile-travel-booking.zh.vtt" srclang="zh" label="中文">
 </video>
 
-Maestro drives the app through flight search, fare selection, traveler details, sandbox payment, and the confirmation screen. Each platform guide includes a confirmation screenshot from a separate recorded booking. [App versions, devices, and booking records](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
+The Android recording shows Maestro searching for a flight, entering traveler details, and filling in the sandbox payment form. It ends before payment submission. Each platform guide has a confirmation screenshot from a completed booking. [App versions, devices, and booking records](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/verification.md)
 
-The screen check ends at confirmation. To check a backend request or use a recorded session to write a test, follow the [mobile capture guide](/en/ui-testing/mobile#choose-workflow).
+The screen check ends at confirmation. To check a backend request or use a recorded session to write a test, follow the [mobile capture guide](/en/ui-testing/mobile#travel-ota-capture).

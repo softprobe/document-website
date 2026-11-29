@@ -6,7 +6,7 @@ title: How to test iOS and Android apps
 
 Automate iOS and Android UI tests and optionally check what your backend sent to downstream services. The runner can replay cached `agent.act` steps in CI. A coding agent can also use recorded mobile actions through Blackbox MCP to write `@softprobe/e2e/mobile` or Maestro tests.
 
-For a first test, [book a flight in the mobile travel app](/en/ui-testing/mobile-first-test). The invitation app examples below cover optional backend checks and session capture.
+For a first test, [book a flight in the mobile travel app](/en/ui-testing/mobile-first-test). The verified Travel OTA example below adds an optional backend check and session capture; the invitation app examples show the same setup with a different app.
 
 Both mobile capture paths can export `softprobe.ui.action` spans to a configured sink. Host capture observes actions driven by the test engine. The in-app SDK path can also capture manual or real-user sessions; its examples instrument specific actions and controls. Backend assertions require correlated backend telemetry. See [how to choose a capture path](/en/ui-testing/frontend-instrumentation) for a comparison.
 

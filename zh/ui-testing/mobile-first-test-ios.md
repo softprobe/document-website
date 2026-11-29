@@ -16,8 +16,8 @@ node scripts/mobile-booking-test.mjs --target native-ios
 
 命令会构建并安装 SwiftUI 应用。Maestro 搜索航班，并选择搜索结果中的票价。沙盒支付成功后，应用显示 **Booking confirmed**、确认号和预订编号。
 
-<img src="/img/ui-testing/mobile/native-ios.png" width="300" alt="原生 iOS 应用的预订确认页，显示确认号 1HKIA9 和预订编号。">
+<img src="/img/ui-testing/mobile/native-ios.png" width="300" alt="原生 iOS 应用的预订确认页，显示确认号 7OVS6J 和预订编号。">
 
-图中这次 iPhone 预订的确认号是 `1HKIA9`，预订编号是 `BK1795941582257`。运行测试时会生成新的编号。[示例应用原始截图](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
+图中这次 iPhone 预订的确认号是 `7OVS6J`，预订编号是 `BK1795943870183`。运行测试时会生成新的编号。[示例应用原始截图](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
 
 如果 `xcrun` 找不到 `simctl`，请在 **Xcode > Settings > Locations > Command Line Tools** 中选中已安装的 Xcode。如果搜索失败，请检查 Docker 能否访问演示航空服务。[后端与网络配置](https://github.com/softprobe/demo-ota/blob/main/apps/mobile/backend-contract.md)

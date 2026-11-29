@@ -27,8 +27,8 @@ Maestro 在 **Available flights** 中选择航班和票价。应用接收虚构�
 
 | Android 模拟器 | iPhone 模拟器 |
 | --- | --- |
-| <img src="/img/ui-testing/mobile/react-native-android.png" width="265" alt="Android 版 React Native 应用显示预订确认号 W4IGIV。"> | <img src="/img/ui-testing/mobile/react-native-ios.png" width="265" alt="iOS 版 React Native 应用显示预订确认号 A4D20D。"> |
+| <img src="/img/ui-testing/mobile/react-native-android.png" width="265" alt="Android 版 React Native 应用显示预订确认号 3WF1YG。"> | <img src="/img/ui-testing/mobile/react-native-ios.png" width="265" alt="iOS 版 React Native 应用显示预订确认号 KX1ZAT。"> |
 
-Android 预订编号为 `BK1795941734152`，确认号为 `W4IGIV`；iOS 预订编号为 `BK1795941967961`，确认号为 `A4D20D`。实际运行时编号可能不同。[示例应用原始截图](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
+Android 预订编号为 `BK1795944067526`，确认号为 `3WF1YG`；iOS 预订编号为 `BK1795944358956`，确认号为 `KX1ZAT`。实际运行时编号可能不同。[示例应用原始截图](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/screenshots)
 
 如果原生项目构建失败，请检查 Android SDK 版本，或在 iOS 上用 `pod --version` 核对 CocoaPods 版本。如果设备停在 Expo 开发菜单，请查看构建输出中的 Metro 连接错误。[React Native 构建说明](https://github.com/softprobe/demo-ota/tree/main/apps/mobile/react-native)
