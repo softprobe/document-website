@@ -14,9 +14,9 @@ Softprobe UI Testing 支持面向 Web 和移动应用的 AI 辅助端到端测�
 
 ## 选择起点
 
+- **使用 coding agent（推荐）：**[按任务选择一句话指令](/zh/ui-testing/agent-quickstart)，覆盖 Web、移动端、后端 API 校验与录制会话生成（`generate_e2e_test`）。
 - **测试 Web 应用：**[编写第一个 AI 辅助 Web 测试](/zh/ui-testing/classic-web-first-test)，搜索航班并完成预订。
 - **测试移动应用：**在 Android 模拟器或 iPhone 模拟器中[生成并运行第一个移动端 UI 测试](/zh/ui-testing/mobile-first-test)。
-- **使用 coding agent：**[按任务选择一句话指令](/zh/ui-testing/agent-quickstart)，覆盖 Web、移动端、后端 API 校验与录制会话生成（`generate_e2e_test`）。
 - **检查后端请求：**[为现有 Playwright 测试添加检查](/zh/ui-testing/web#playwright-fixture)，或查看[后端检查教程](/zh/ui-testing/tutorial)。
 - **从录制会话开始：**使用 Explorer 中的 **Copy test prompt** 按钮[从录制的会话生成测试](/zh/ui-testing/from-sessions)。
 

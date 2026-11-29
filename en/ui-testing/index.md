@@ -14,9 +14,9 @@ Start with a web or mobile UI test without setting up backend tracing. Add backe
 
 ## Choose where to start
 
+- **Use a coding agent (recommended):** [Pick a one-sentence prompt](/en/ui-testing/agent-quickstart) for web, mobile, backend API validation, or recorded sessions (`generate_e2e_test`).
 - **Test a web app:** [Write your first AI-assisted web test](/en/ui-testing/classic-web-first-test) to search for flights and complete a booking.
 - **Test a mobile app:** [Generate and run your first mobile UI test](/en/ui-testing/mobile-first-test) on an Android Emulator or iPhone Simulator.
-- **Use a coding agent:** [Pick a one-sentence prompt](/en/ui-testing/agent-quickstart) for web, mobile, backend API validation, or recorded sessions (`generate_e2e_test`).
 - **Check backend requests:** [Add checks to an existing Playwright test](/en/ui-testing/web#playwright-fixture) or follow the [backend-check tutorial](/en/ui-testing/tutorial).
 - **Start from a recorded session:** [Generate a test from recorded sessions](/en/ui-testing/from-sessions) using Explorer's **Copy test prompt** button.
 
