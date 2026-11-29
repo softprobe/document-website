@@ -35,8 +35,8 @@ npx skills add softprobe/softprobe-plugin -g -y
 
 | 任务类型 | 实现方式 | 一句话指令 | 是否需要账号 |
 |---|---|---|---|
-| **测试 Web UI** | 无需改动应用，用自然语言 `agent.act()`（可缓存到 `.e2e/cache/`）或 Playwright 测试核心流程 | `"Write and run a Softprobe UI test for <你的业务流程，例如登录或结账>"` | 无需账号 |
-| **测试移动端 UI** | 使用 `@softprobe/e2e/mobile` 或 Maestro 编写无埋点移动端流程测试 | `"Write and run a Softprobe mobile UI test for <你的业务流程>"` | 无需账号 |
+| **测试 Web UI** | 无需改动应用，用自然语言 `agent.act()`（可缓存到 `.e2e/cache/`）或 Playwright 测试核心流程 | `"Test this web app with Softprobe"` | 无需账号 |
+| **测试移动端 UI** | 使用 `@softprobe/e2e/mobile` 或 Maestro 编写无埋点移动端流程测试 | `"Test this mobile app with Softprobe"` | 无需账号 |
 | **同时校验 UI 与后端 API** | 通过 `trace.outboundHttp` 断言下游 API 调用的 UI 测试 | `"Set up Blackbox UI tests with backend API validation for this repo"` | 一键 OAuth |
 | **从录制会话生成测试** | 基于 Explorer 会话生成确定性 Playwright 或移动端测试 | `"Generate an E2E test from https://explorer.softprobe.ai?session=ses_..."` | 一键 OAuth |
 | **追踪后端 API** | 使用 `obi.yaml` 或 OTLP 采集完整请求与响应载荷 | `"Set up Blackbox API tracing for this backend"` | 一键 OAuth |
@@ -44,7 +44,7 @@ npx skills add softprobe/softprobe-plugin -g -y
 
 ## 编码 Agent 会自动完成什么
 
-- **无埋点 UI 任务：** 编码 Agent 会分析页面路由，安装 `@softprobe/e2e` 或移动端测试依赖，为你的真实业务流程编写并运行首个测试，并在结束后提示下一步能力（扩展更多自然语言用例、接入 `trace.outboundHttp` 后端校验或从录制会话生成测试）。
+- **无埋点 UI 任务：** 编码 Agent 会自动分析页面路由并挑选一个核心用户流程（无需预先指定流程），安装 `@softprobe/e2e` 或移动端测试依赖，编写并运行真实测试，并在结束后展示如何继续扩展更多自然语言用例、接入 `trace.outboundHttp` 后端校验或从录制会话生成测试。
 - **Cloud Blackbox 任务：** 检查 MCP 登录状态，必要时引导完成一键浏览器登录，调用 `bootstrap_project` 创建或复用工作区与 Agent，检查 `.gitignore` 后将 `INGESTION_KEY` 写入 `.env.local`，自动接入对应 SDK 或 `obi.yaml`，并立即通过真实请求或连通性检测验证数据上报。
 
 ## 相关指南

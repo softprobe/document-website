@@ -12,7 +12,7 @@ You will test a demo website without changing its code. This example checks the 
 
 With `softprobe/softprobe-plugin` installed in Claude Code, Cursor, Codex, OpenCode, or Antigravity, your coding agent handles dependency installation, `e2e.config.ts`, test authoring, and local execution in one turn:
 
-1. Ask your coding agent: `"Write and run a Softprobe UI test for <your flow, e.g. flight search and booking>"` (no Explorer account or `INGESTION_KEY` required).
+1. Ask your coding agent: `"Test this web app with Softprobe"` (no Explorer account or `INGESTION_KEY` required).
 2. If you also want to assert downstream backend API calls, ask: `"Set up Blackbox UI tests with backend API validation for this repo"`.
 3. See [Start with a coding agent](/en/ui-testing/agent-quickstart) for all task prompts and Softprobe capabilities.
 
