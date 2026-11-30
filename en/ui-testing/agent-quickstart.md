@@ -35,8 +35,8 @@ Open your project repository in your coding agent and send the prompt for your t
 
 | Task | How it works | Prompt | Account needed |
 |---|---|---|---|
-| **Test web UI** | Plain-English `agent.act()` steps cached in `.e2e/cache/` or Playwright, no app changes | `"Test this web app with Softprobe"` | None |
-| **Test mobile UI** | Plain-English or deterministic mobile UI tests with `@softprobe/e2e/mobile` or Maestro | `"Test this mobile app with Softprobe"` | None |
+| **Test web UI** | Plain-English `agent.act()` steps cached in `.e2e/cache/` or Playwright, no app changes | `"Write and run a real UI test with Softprobe for this app's primary user flow"` | None |
+| **Test mobile UI** | Plain-English or deterministic mobile UI tests with `@softprobe/e2e/mobile` or Maestro | `"Write and run a real mobile UI test with Softprobe for this app's primary user flow"` | None |
 | **Validate UI and backend APIs** | UI tests that also assert downstream HTTP calls with `trace.outboundHttp` | `"Set up Blackbox UI tests with backend API validation for this repo"` | 1-click OAuth |
 | **Generate a test from a recorded session** | Deterministic Playwright or mobile test built from an Explorer session | `"Generate an E2E test from https://explorer.softprobe.ai?session=ses_..."` | 1-click OAuth |
 | **Trace backend APIs** | Full-payload backend HTTP and database tracing with `obi.yaml` or OTLP | `"Set up Blackbox API tracing for this backend"` | 1-click OAuth |
