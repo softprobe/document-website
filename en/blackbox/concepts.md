@@ -40,11 +40,13 @@ Assign a distinct `serviceName` or `OTEL_SERVICE_NAME` to each browser app, AI a
 
 ## Finding
 
-A **Finding** is a policy or review signal attached to a Session or its Steps. Findings route to Slack when a channel is attached to the Agent.
+A **Finding** is a policy or review signal attached to a Session or its Steps. Findings route to Slack when a channel is connected for the workspace or target rule.
 
-## Agent
+## Workspace Ingestion Key, service, and agent discovery
 
-In Explorer, an **Agent** is the named capture target you connect. It holds the integration type, environment label, capture status, optional Slack channel, assigned Policies, and an ingest-only **Ingestion Key** (`spk_...`).
+- **Workspace Ingestion Key (`spk_...`).** Every workspace receives an ingest-only key automatically for sending OTLP telemetry. Keys do not require pre-registering services or agents and cannot read Sessions or modify workspace settings.
+- **Services (`service.name`).** Browser apps, backend services, and AI servers appear automatically from their OpenTelemetry `service.name` resource attribute.
+- **Agents (`agent.name`).** AI agents appear automatically in Explorer (`list_agents`) when spans include `agent.name` (`gen_ai.agent.name` or Softprobe `agentName` / `SOFTPROBE_AGENT_NAME`).
 
 ## Related guides
 

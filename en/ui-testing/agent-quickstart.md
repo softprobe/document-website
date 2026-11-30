@@ -45,7 +45,7 @@ Open your project repository in your coding agent and send the prompt for your t
 ## What the agent does
 
 - **For UI-only tasks:** The agent inspects your routes and screens, picks a primary user flow automatically, installs `@softprobe/e2e` or mobile test dependencies, writes and runs a real test, and shows how to add more flows, backend `trace.outboundHttp` checks, or recorded-session tests next.
-- **For Cloud Blackbox tasks:** The agent checks MCP login, guides a 1-click browser sign-in if needed, provisions a workspace and agent with `bootstrap_project`, saves `INGESTION_KEY` to `.env.local` after checking `.gitignore`, configures the detected SDK or `obi.yaml`, and verifies ingestion with a live request or connectivity check.
+- **For Cloud Blackbox tasks:** The agent checks MCP login, guides a 1-click browser sign-in if needed, ensures your workspace and retrieves the Workspace Ingestion Key with `bootstrap_project` (or `get_ingestion_key`), saves `INGESTION_KEY` to `.env.local` after checking `.gitignore`, configures the detected SDK or `obi.yaml` with `service.name` and optional `agent.name`, and verifies ingestion with a live request or connectivity check.
 
 ## Related guides
 

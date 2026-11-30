@@ -44,12 +44,13 @@ const client = SoftprobeClient.fromEnv({ serviceName: "my-agent" });
 
 | 选项 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `ingestionKey` | `string` | 必填 | Agent Ingestion Key（`spk_...`） |
+| `ingestionKey` | `string` | 必填 | Workspace Ingestion Key（`spk_...`） |
 | `baseUrl` | `string` | `https://explorer.softprobe.ai/api/thelake` | 评分 API 基础地址，不会改变 OTLP trace 导出地址 |
 | `otlp` | `OtlpExportOptions` | `{}` | `{ endpoint?, tracesEndpoint?, protocol?, headers? }` |
 | `otlpEndpoint` | `string` | 生产环境 traces URL | `otlp.tracesEndpoint` 的兼容别名 |
 | `resourceAttributes` | `Record<string, ResourceAttributeValue>` | `{}` | 附加的 OpenTelemetry 资源属性 |
 | `serviceName` | `string` | `"softprobe-app"` | 设置 OpenTelemetry `service.name` |
+| `agentName` | `string` | `undefined` | 可选，写入 Span 的 OpenTelemetry `agent.name` 属性，供 Explorer 自动发现 Agent |
 | `serviceVersion` | `string` | `undefined` | 设置 OpenTelemetry `service.version` |
 | `environment` | `string` | `undefined` | 设置 `deployment.environment.name` |
 | `release` | `string` | `undefined` | Observation 默认发布版本标签 |

@@ -40,11 +40,13 @@ Blackbox 在 `https://explorer.softprobe.ai/api/thelake/v1/traces` 原生接收�
 
 ## Finding
 
-**Finding** 是附加在 Session 或其内部 Steps 上的策略或审查信号。为 Agent 绑定 Slack 频道后，Findings 可自动发送至该频道。
+**Finding** 是附加在 Session 或其内部 Steps 上的策略或审查信号。当工作区或规则绑定 Slack 频道时，Findings 会自动路由到对应频道。
 
-## Agent
+## Workspace Ingestion Key、服务与 Agent 自动发现
 
-在 Explorer 中，**Agent** 是你连接的命名采集目标，包含集成类型、环境标签、采集状态、可选 Slack 频道、已绑定策略，以及仅限遥测写入的 Ingestion Key（`spk_...`）。
+- **Workspace Ingestion Key（`spk_...`）。** 每个工作区都会自动获得一把仅限遥测写入（ingest-only）的密钥用于上报 OTLP 数据，无需预先注册服务或 Agent，且该密钥无法读取 Session 或修改工作区设置。
+- **服务（`service.name`）。** 浏览器前端、AI Agent 服务与后端服务会根据 OpenTelemetry `service.name` 资源属性自动出现。
+- **Agent（`agent.name`）。** 当遥测 Span 携带 `agent.name`（`gen_ai.agent.name` 或 SDK 中的 `agentName` / `SOFTPROBE_AGENT_NAME`）时，AI Agent 会自动出现在 Explorer（`list_agents`）中。
 
 ## 相关指南
 

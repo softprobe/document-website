@@ -13,7 +13,7 @@ title: 如何从录制的会话生成 UI 测试
 
 ## 开启语义动作采集 {#enable-capture}
 
-1. 在 [Softprobe Explorer](https://explorer.softprobe.ai) 中打开 **Agents**，点击 **+ Connect agent**，复制面向前端与后端应用的 **Connect Agent** 配置提示。
+1. 在 [Softprobe Explorer](https://explorer.softprobe.ai) 中打开 **Settings → Ingestion Keys**（或 **Setup**），复制面向前端与后端应用的 Workspace Ingestion Key 与配置提示（也可在编码 Agent 中调用 `bootstrap_project`）。
 
 2. 在前端入口初始化 [`@softprobe/web-record`](/zh/blackbox/reference/softprobe-js#softprobe-web-record)，开启 `captureSemanticActions: true` 与 `inputCapture: "secrets-only"`：
 
@@ -28,7 +28,7 @@ title: 如何从录制的会话生成 UI 测试
 	});
 	```
 
-	Explorer 的 **Connect Agent** 代码片段默认启用这两项配置，`inputCapture: "secrets-only"` 会自动对已识别的密码和银行卡字段脱敏。如需配置自定义敏感字段和运行时凭据，请参阅[管理测试凭据](/zh/ui-testing/secrets)。
+	Explorer 提供的配置代码片段默认启用这两项配置，`inputCapture: "secrets-only"` 会自动对已识别的密码和银行卡字段脱敏。如需配置自定义敏感字段和运行时凭据，请参阅[管理测试凭据](/zh/ui-testing/secrets)。
 
 	如果页面通过 HTML `<script>` 标签直接引入 UMD 脚本，请在标签上添加 `data-capture-semantic-actions="true"` 与 `data-input-capture="secrets-only"`：
 

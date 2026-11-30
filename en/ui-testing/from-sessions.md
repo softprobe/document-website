@@ -13,7 +13,7 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 
 ## Enable semantic action capture {#enable-capture}
 
-1. In [Softprobe Explorer](https://explorer.softprobe.ai), open **Agents** and click **+ Connect agent**. Copy the **Connect Agent** setup prompt for your web application and backend.
+1. In [Softprobe Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** (or **Setup**) to copy your Workspace Ingestion Key and setup snippet (or ask your coding agent to call `bootstrap_project`).
 
 2. Initialize [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) in your browser entrypoint with `captureSemanticActions: true` and `inputCapture: "secrets-only"`:
 
@@ -28,7 +28,7 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 	});
 	```
 
-	Explorer's **Connect Agent** snippet enables both options by default, and `inputCapture: "secrets-only"` redacts recognized password and payment fields. See [Manage test secrets](/en/ui-testing/secrets) for custom secret fields and runtime credentials.
+	Explorer's setup snippet enables both options by default, and `inputCapture: "secrets-only"` redacts recognized password and payment fields. See [Manage test secrets](/en/ui-testing/secrets) for custom secret fields and runtime credentials.
 
 	If you load the UMD bundle from HTML without a bundler, pass `data-capture-semantic-actions="true"` and `data-input-capture="secrets-only"` on the `<script>` tag:
 

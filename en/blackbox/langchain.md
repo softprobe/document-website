@@ -37,12 +37,13 @@ export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 
 | Variable | Required | Meaning |
 |----------|----------|---------|
-| `INGESTION_KEY` | Yes | Ingestion Key (`spk_...`) from Explorer **Agents**, sent in the standard OTLP `Authorization` header |
+| `INGESTION_KEY` | Yes | Workspace Ingestion Key (`spk_...`) from Explorer **Settings → Ingestion Keys**, sent in the standard OTLP `Authorization` header |
 | `SOFTPROBE_BASE_URL` | No | Optional API base for explicit score writes. It does not select the trace destination. |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | No | Full traces URL, used as written. If omitted, Softprobe uses its production endpoint. A generic `OTEL_EXPORTER_OTLP_ENDPOINT` base instead gets `/v1/traces` appended. |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | Yes | Standard OTLP headers; trace-specific headers override `OTEL_EXPORTER_OTLP_HEADERS`. |
 | `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | No | Use `http/protobuf`; trace-specific protocol overrides the generic OTLP protocol. |
 | `OTEL_SERVICE_NAME` | No | OpenTelemetry `service.name` for this agent service so multi-tier traces stay distinct in **Graph** and **Span Detail** |
+| `SOFTPROBE_AGENT_NAME` | No | Optional `agent.name` attribute stamped onto spans so Explorer discovers this AI agent automatically |
 | `OTEL_RESOURCE_ATTRIBUTES` | No | Additional resource attributes, such as `deployment.environment.name=staging` |
 | `SOFTPROBE_LANGCHAIN` | No | Set to `0` or `false` to disable auto-instrumentation |
 | `SOFTPROBE_SESSION_ID` | No | Fallback only when the run has no thread, session, or chat ID |
@@ -109,9 +110,9 @@ Blackbox natively ingests OpenTelemetry GenAI (`gen_ai.*`), Arize OpenInference 
 ## Verify
 
 1. Run one agent turn that calls a tool.
-2. In Explorer, click **Check connection** under **Agents** or open **Sessions**.
+2. Open **Sessions** in Explorer (or call `search_sessions` via Blackbox MCP).
 
-Sessions match the Agent through the Ingestion Key in the standard OTLP `Authorization` header and group Steps by your thread, session, or chat ID.
+Sessions route to the workspace authenticated by your Workspace Ingestion Key (`spk_...`), group Steps by your thread, session, or chat ID, and populate **Services** and **Agents** automatically from `service.name` and optional `agent.name`.
 
 ## What is traced
 

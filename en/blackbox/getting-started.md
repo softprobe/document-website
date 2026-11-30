@@ -4,7 +4,7 @@ title: Quick start
 
 # Quick start
 
-Create a Blackbox Agent in [Softprobe Explorer](https://explorer.softprobe.ai) (Managed Cloud), connect Blackbox MCP in your coding agent, apply the setup prompt or point an existing OpenTelemetry exporter at Blackbox, and verify your first captured Session.
+Get your Workspace Ingestion Key from [Softprobe Explorer](https://explorer.softprobe.ai) (Managed Cloud) or `bootstrap_project` via Blackbox MCP, apply the setup prompt or point an existing OpenTelemetry exporter at Blackbox with `service.name` and optional `agent.name`, and verify your first captured Session.
 
 To run Blackbox on your own machine with `docker compose up -d` and `AUTH_MODE=local` instead of Managed Cloud, follow [Self-host Blackbox](/en/blackbox/self-hosting).
 
@@ -12,7 +12,7 @@ To run Blackbox on your own machine with `docker compose up -d` and `AUTH_MODE=l
 
 1. Install the `softprobe-blackbox` plugin in Claude Code, Cursor, Codex, OpenCode, or Antigravity (see [Investigate with a coding agent](/en/blackbox/coding-agent-skills)).
 2. Run `/blackbox:setup` or ask: `"Set up Blackbox for this repo"` (for AI agents and full apps) or `"Set up Blackbox API tracing for this backend"` (for backend services).
-3. Complete the 1-click browser sign-in if prompted. The agent provisions your workspace and agent, saves `INGESTION_KEY` to `.env.local`, wires your SDK or `obi.yaml`, and prints a clickable Explorer link.
+3. Complete the 1-click browser sign-in if prompted. The agent ensures your workspace and retrieves its Workspace Ingestion Key (`INGESTION_KEY`) to `.env.local`, wires your SDK or `obi.yaml` with `service.name` and optional `agent.name`, and prints a clickable Explorer link.
 
 See [Start with a coding agent](/en/ui-testing/agent-quickstart) for all Tester and Developer one-sentence prompts. If you prefer manual dashboard setup, follow the steps below.
 
@@ -20,7 +20,7 @@ See [Start with a coding agent](/en/ui-testing/agent-quickstart) for all Tester 
 
 ```mermaid
 flowchart LR
-  explorer["Explorer · Create Blackbox Agent"]
+  explorer["Explorer · Copy Workspace Ingestion Key"]
   mcp["Add Blackbox MCP + OAuth"]
   prompt["Copy setup prompt"]
   paste["Paste into coding agent"]
@@ -28,11 +28,11 @@ flowchart LR
   explorer --> mcp --> prompt --> paste --> verify
 ```
 
-## 1. Create a Blackbox Agent
+## 1. Copy your Workspace Ingestion Key
 
-In Softprobe Explorer, open **Agents** and click **+ Connect agent**. Name the Agent, select the environment, and choose the app integration (**Traditional web app**, **LangChain**, **Vercel AI**, or **OpenCode**).
+Every workspace automatically includes an ingest-only **Workspace Ingestion Key** (`spk_...`) with zero mandatory agent registration. In Softprobe Explorer, open **Settings → Ingestion Keys** (or **Setup**) to copy the active key, or ask your coding agent to call `get_ingestion_key` or `bootstrap_project`.
 
-Softprobe issues an **Ingestion Key** (`spk_...`) for telemetry ingestion. It can send OTLP telemetry to `https://explorer.softprobe.ai/api/thelake/v1/traces`. It cannot read Sessions or manage Agents.
+A Workspace Ingestion Key can send OTLP telemetry to `https://explorer.softprobe.ai/api/thelake/v1/traces`. It cannot read Sessions or manage workspace keys. Services and AI agents appear automatically in Explorer when spans include `service.name` and optional `agent.name`.
 
 ## 2. Add Blackbox MCP and sign in
 
@@ -42,7 +42,7 @@ See [Investigate with a coding agent](/en/blackbox/coding-agent-skills) for clie
 
 ## 3. Configure telemetry capture
 
-Copy the generated Blackbox setup prompt from the Agent's **Actions** menu with **Copy Blackbox setup prompt**, or from the **Connect Blackbox Agent** page. Paste it into your application repository in your coding agent. The prompt includes your Ingestion Key, `@softprobe/web-record` browser configuration, official OpenTelemetry OBI v1.0.0 (`obi.yaml`) backend configuration, and AI framework setup with distinct OpenTelemetry `service.name` values per tier:
+Copy a Blackbox setup prompt from Explorer **Setup** or generate one with the `bootstrap_project` MCP tool (`project_name`, `framework`, `environment`), then paste it into your application repository in your coding agent. The prompt includes your Workspace Ingestion Key, `@softprobe/web-record` browser configuration, official OpenTelemetry OBI v1.0.0 (`obi.yaml`) backend configuration, and AI framework setup with distinct OpenTelemetry `service.name` and optional `agent.name` values per tier:
 
 | App integration | What the setup prompt configures |
 |-----------------|----------------------------------|

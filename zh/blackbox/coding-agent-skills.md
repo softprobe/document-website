@@ -4,9 +4,9 @@ title: 用编码 Agent 排查
 
 # 在编码 Agent 中使用 Blackbox
 
-通过 Softprobe 插件市场（[`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)）安装 Blackbox 插件（`softprobe-blackbox@softprobe`），即可将你的 AI 编码 Agent 连接到 Softprobe Explorer，并在浏览器中使用现有 Explorer 账号完成登录。Blackbox 为编码 Agent 提供 19 个 MCP 工具与排查技能，可用于查询 Session、检查 Span 与 Trace、查看关联日志、读取紧凑的语义动作时间线、管理 Agent 应用，以及在明确请求时获取 Ingestion Key。
+通过 Softprobe 插件市场（[`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)）安装 Blackbox 插件（`softprobe-blackbox@softprobe`），即可将你的 AI 编码 Agent 连接到 Softprobe Explorer，并在浏览器中使用现有 Explorer 账号完成登录。Blackbox 为编码 Agent 提供 25 个 MCP 工具与排查技能，可用于查询 Session、检查 Span 与 Trace、查看关联日志、读取紧凑的语义动作时间线、自动发现服务与 Agent、管理 Workspace Ingestion Key、管理 Lisa 分诊实例并生成项目接入配置。
 
-这与**捕获**（`@softprobe/web-record` 浏览器 SDK、OBI 或 AI 框架 SDK）不同。捕获负责记录 Session。Blackbox 插件与 MCP 工具让编码 Agent **管理 Agent 并排查 Session**。
+这与**捕获**（`@softprobe/web-record` 浏览器 SDK、OBI 或 AI 框架 SDK）不同。捕获负责记录 Session。Blackbox 插件与 MCP 工具让编码 Agent **管理工作区接入密钥、配置项目并排查 Session**。
 
 ## 1. 安装 Blackbox 插件（推荐）
 
@@ -98,25 +98,26 @@ opencode mcp auth blackbox
 
 ## 3. 可用的 Blackbox MCP 工具
 
-Blackbox 提供 19 个 MCP 工具，涵盖账号与工作区、遥测排查、E2E 测试生成与 Agent 管理：
+Blackbox 提供 25 个 MCP 工具，涵盖账号与工作区、遥测排查、E2E 测试生成、工作区接入密钥管理与 Lisa 实例管理：
 
 | 分类 | 工具 | 用途 |
 |------|------|------|
 | **账号与工作区** | `whoami`、`list_workspaces`、`select_workspace` | 查看当前登录用户、列出可用工作区、切换当前工作区 |
-| **Session 与 E2E 测试** | `search_sessions`、`get_session`、`get_session_spans`、`get_session_semantic_actions` | 按 Agent、状态或时间范围检索 Session，读取 Session 元数据与 Span，并读取带定位器与触发 `trace_id` 的紧凑语义动作时间线以生成 E2E 测试 |
+| **Session 与 E2E 测试** | `search_sessions`、`get_session`、`get_session_spans`、`get_session_semantic_actions` | 按服务、Agent、状态或时间范围检索 Session，读取 Session 元数据与 Span，并读取带定位器与触发 `trace_id` 的紧凑语义动作时间线以生成 E2E 测试 |
 | **Span 与 Trace 排查** | `search_spans`、`get_span`、`search_traces`、`get_trace`、`list_trace_tags`、`list_trace_tag_values` | 筛选 GenAI、工具调用与 HTTP Span，查看完整分布式 Trace，并发现 Trace 标签键与标签值 |
 | **日志排查** | `logs_by_session`、`logs_by_trace` | 读取与指定 Session 或 Trace 关联的结构化日志 |
-| **Agent 与密钥管理** | `list_agents`、`create_agent`、`get_ingestion_key`、`bootstrap_project` | 列出 Agent 应用、创建新 Agent 应用、在明确请求时读取 Agent 的 Ingestion Key，并生成项目接入配置提示词 |
+| **服务、Agent 与密钥管理** | `list_services`、`list_agents`、`list_ingestion_keys`、`create_ingestion_key`、`get_ingestion_key`、`rotate_ingestion_key`、`bootstrap_project` | 从遥测中自动发现服务（`service.name`）与 AI Agent（`agent.name`）、管理 Workspace Ingestion Key，并生成项目接入配置提示词 |
+| **Lisa 分诊实例** | `list_lisa_instances`、`provision_lisa_instance`、`manage_lisa_instance` | 列出、开通与管理工作区的 Lisa 策略分诊实例 |
 
 ## 4. 向 Agent 提问
 
 示例：
 
 - 用 Blackbox：为什么 session `sess_…` 失败了？检查工具错误、关联日志和最后一次 generation。
-- Blackbox：列出过去 24 小时内 agent `my-agent` 有错误的 Session。
+- Blackbox：列出过去 24 小时内服务 `my-agent` 有错误的 Session。
 - Blackbox：打开 trace `…`，总结工具结果与模型最终回答是否一致。
 - Blackbox：对会话 `sess_…` 调用 `get_session_semantic_actions`，用 `get_trace` 检查订票与支付链路，剔除多余点击并编写断言确认邮件调用的 `@playwright/test` + `@softprobe/e2e` 测试。
-- Blackbox：创建一个名为 `checkout-bot` 的 Agent 应用并输出它的 Ingestion Key。
+- Blackbox：创建一个名为 `checkout-bot` 的 Workspace Ingestion Key 并生成 Vercel AI 的接入配置提示。
 
 Agent 会在回答中引用 `session_id`、`trace_id` 或 `span_id`，并附上 Explorer 链接：
 
@@ -276,7 +277,7 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 
 - 托管 MCP 使用你的 Softprobe 用户登录（OAuth）。令牌留在你的 MCP 客户端。
 - Session、Span、Trace 与日志工具均为只读。
-- Agent 管理工具基于你当前选择的工作区成员身份运行。`create_agent` 创建 Agent 应用，`get_ingestion_key` 仅在请求时返回对应 Agent 的 Ingestion Key。
+- 服务发现（`list_services`、`list_agents`）、密钥管理（`list_ingestion_keys`、`create_ingestion_key`、`get_ingestion_key`、`rotate_ingestion_key`）与项目配置工具基于你当前选择的工作区成员身份运行。`get_ingestion_key` 仅在请求时返回仅限遥测写入的 Workspace Ingestion Key。
 - Ingestion Key 仅限遥测写入（ingest-only），无法调用 MCP 或读取 Session。
 
 ## 排障
@@ -286,10 +287,10 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 | 浏览器鉴权循环 | 在 Softprobe 同意页完成 Allow，并确认已登录 Explorer |
 | 工作区选择器 / 409 | 在 Explorer 侧边栏底部选择工作区，或让 Agent 调用 `list_workspaces` 与 `select_workspace` |
 | 缺少 MCP 工具 | 从 `softprobe/softprobe-plugin` 重新安装 `softprobe-blackbox@softprobe`，或手动添加 `https://explorer.softprobe.ai/mcp` 并完成浏览器登录授权 |
-| 与 OpenCode 捕获混淆 | 捕获使用连接 Agent 流程中的 `@softprobe/opencode-plugin`。Blackbox（`@softprobe/opencode-blackbox` 与 MCP）负责管理 Agent 记录与排查 Session，不负责采集遥测 |
+| 与 OpenCode 捕获混淆 | 捕获通过 `@softprobe/opencode-plugin` 与 Workspace Ingestion Key 上报。Blackbox（`@softprobe/opencode-blackbox` 与 MCP）负责工作区初始化与排查 Session，不负责采集遥测 |
 
 ## 下一步
 
-- [快速开始](/zh/blackbox/getting-started)：连接 Agent 并验证捕获
+- [快速开始](/zh/blackbox/getting-started)：获取 Workspace Ingestion Key 并验证捕获
 - [概念](/zh/blackbox/concepts)：Session 与 observation 形态
 - [Explorer](https://explorer.softprobe.ai)

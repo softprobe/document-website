@@ -133,9 +133,9 @@ All three tiers export telemetry using the same Ingestion Key (`spk_...`) and jo
 
 You need Docker, a [Softprobe Explorer](https://explorer.softprobe.ai) workspace, and a Google Gemini API key. Use only synthetic travel details in this demo.
 
-### 1. Create an Agent in Explorer
+### 1. Get your Workspace Ingestion Key in Explorer
 
-In [Explorer](https://explorer.softprobe.ai), open **Agents** and click **+ Connect agent**. Name the Agent `travel-ota-demo`, choose **Vercel AI**, set the environment to **demo**, and copy its Ingestion Key (`spk_...`).
+In [Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** (or **Setup**) and copy your Workspace Ingestion Key (`spk_...`), or call `get_ingestion_key` / `bootstrap_project` in Blackbox MCP. Keep a service name such as `travel-ota-demo` in mind for filtering Sessions.
 
 ### 2. Start the pre-instrumented container
 

@@ -45,7 +45,7 @@ npx skills add softprobe/softprobe-plugin -g -y
 ## 编码 Agent 会自动完成什么
 
 - **无埋点 UI 任务：** 编码 Agent 会自动分析页面路由并挑选一个核心用户流程（无需预先指定流程），安装 `@softprobe/e2e` 或移动端测试依赖，编写并运行真实测试，并在结束后展示如何继续扩展更多自然语言用例、接入 `trace.outboundHttp` 后端校验或从录制会话生成测试。
-- **Cloud Blackbox 任务：** 检查 MCP 登录状态，必要时引导完成一键浏览器登录，调用 `bootstrap_project` 创建或复用工作区与 Agent，检查 `.gitignore` 后将 `INGESTION_KEY` 写入 `.env.local`，自动接入对应 SDK 或 `obi.yaml`，并立即通过真实请求或连通性检测验证数据上报。
+- **Cloud Blackbox 任务：** 检查 MCP 登录状态，必要时引导完成一键浏览器登录，调用 `bootstrap_project`（或 `get_ingestion_key`）确认工作区并获取 Workspace Ingestion Key，检查 `.gitignore` 后将 `INGESTION_KEY` 写入 `.env.local`，自动接入对应 SDK 或 `obi.yaml`（设置 `service.name` 与可选 `agent.name`），并立即通过真实请求或连通性检测验证数据上报。
 
 ## 相关指南
 

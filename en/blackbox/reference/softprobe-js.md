@@ -44,12 +44,13 @@ Creates a client from an explicit `SoftprobeClientOptions` object.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ingestionKey` | `string` | Required | Agent Ingestion Key (`spk_...`) |
+| `ingestionKey` | `string` | Required | Workspace Ingestion Key (`spk_...`) |
 | `baseUrl` | `string` | `https://explorer.softprobe.ai/api/thelake` | Score API base URL. Does not change the OTLP trace endpoint. |
 | `otlp` | `OtlpExportOptions` | `{}` | `{ endpoint?, tracesEndpoint?, protocol?, headers? }` |
 | `otlpEndpoint` | `string` | Production traces URL | Legacy alias for `otlp.tracesEndpoint` |
 | `resourceAttributes` | `Record<string, ResourceAttributeValue>` | `{}` | Additional OpenTelemetry resource attributes |
 | `serviceName` | `string` | `"softprobe-app"` | Sets OpenTelemetry `service.name` |
+| `agentName` | `string` | `undefined` | Optional OpenTelemetry `agent.name` attribute for Explorer agent discovery |
 | `serviceVersion` | `string` | `undefined` | Sets OpenTelemetry `service.version` |
 | `environment` | `string` | `undefined` | Sets `deployment.environment.name` |
 | `release` | `string` | `undefined` | Default release tag on observations |
@@ -238,8 +239,9 @@ const telemetry = initVercelAiTelemetry({
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ingestionKey` | `string` | `INGESTION_KEY` or OTLP header | Agent Ingestion Key (`spk_...`) |
+| `ingestionKey` | `string` | `INGESTION_KEY` or OTLP header | Workspace Ingestion Key (`spk_...`) |
 | `serviceName` | `string` | `OTEL_SERVICE_NAME` or `"softprobe-app"` | OpenTelemetry `service.name` for the AI server |
+| `agentName` | `string` | `SOFTPROBE_AGENT_NAME` | Optional OpenTelemetry `agent.name` attribute for Explorer agent discovery |
 | `otlp` | `OtlpExportOptions` | Env OTLP vars or production URL | Trace exporter endpoint, protocol, and headers |
 | `resourceAttributes` | `ResourceAttributes` | Env `OTEL_RESOURCE_ATTRIBUTES` | Additional OpenTelemetry resource attributes |
 | `environment` | `string` | `SOFTPROBE_ENVIRONMENT` | Sets `deployment.environment.name` |
