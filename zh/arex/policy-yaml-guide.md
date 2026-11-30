@@ -83,7 +83,7 @@ sp-backend 内置 priority 0 的 `default-global-*-policy.yaml`；用户策略�
 YAML → 解析 → 校验 → Mongo → 解析合并 → 编译 → PolicyCache（fresh 60s，stale 24h）
 ```
 
-Mongo 加载超时时安全降级（录制：不录；Mock：透传）。
+Mongo 加载超时时安全降级（录制：不录；Mock：未命中报错）。
 
 ### 编写建议
 
@@ -209,8 +209,7 @@ Mock 策略。
 | `multiServiceDependencies` | `downstreamApp` | string | 下游应用 ID |
 | `multiServiceDependencies` | `operations` | string[] | 精确下游操作 |
 | `multiServiceDependencies` | `operationPatterns` | string[] | Glob（`operations` 与 `operationPatterns` 至少填一项） |
-| `fallback` | `strategy` | enum | `FAIL`（默认）、`PASS_THROUGH`、`RETURN_DEFAULT` |
-| `fallback` | `defaultResponse` | object | `RETURN_DEFAULT` 时必填：`statusCode`、`contentType`、`body`、`headers` |
+| `fallback` | `strategy` | enum | `FAIL`（默认，唯一支持的值） |
 
 ### `skipMock` / `forceMock` 的依赖分类 {#mock-categories}
 
@@ -273,45 +272,6 @@ spec:
       operationPatterns: ["/reserve", "/release"]
   fallback:
     strategy: FAIL
-```
-
-### 透传回退示例
-
-```yaml
-apiVersion: softprobe.ai/v1
-kind: MockPolicy
-metadata:
-  name: order-service-isolated-replay
-  priority: 100
-selector:
-  appIds: [order-service]
-spec:
-  fallback:
-    strategy: PASS_THROUGH
-```
-
-### `RETURN_DEFAULT` 回退示例
-
-```yaml
-apiVersion: softprobe.ai/v1
-kind: MockPolicy
-metadata:
-  name: order-service-default-mock
-  priority: 100
-selector:
-  appIds: [order-service]
-spec:
-  operations:
-    forceMock:
-      - "HttpClient:/legacy/ping"
-  fallback:
-    strategy: RETURN_DEFAULT
-    defaultResponse:
-      statusCode: 200
-      contentType: application/json
-      body: '{"status":"ok"}'
-      headers:
-        x-mock: "true"
 ```
 
 ---

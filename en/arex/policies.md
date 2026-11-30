@@ -70,7 +70,8 @@ During replay, whether external dependencies (databases, caches, third-party end
 
 - **Default mock**: when on, every dependency is answered from the recording and real services aren't touched; when off, dependencies call the real service by default.
 - **Exceptions**: with default mock on, set individual dependencies to make real calls (**Real-request exceptions**); with it off, set individual dependencies to be mocked (**Mock exceptions**). Set them per type (such as all Redis) or per dependency.
-- **Mock miss strategy**: what happens when a call has no matching result in the recording. The default, **Mark failed (default, safest)**, is the safest; you can also **Call real service** (may really reach external systems — only in an isolated test environment) or **Return preset response** (an HTTP status code and body).
+
+When a mocked call has no matching result in the recording, it fails instead of calling the real service.
 
 Calls for system time and random numbers are always answered from the recording; exceptions and the default mock switch don't apply to them.
 
