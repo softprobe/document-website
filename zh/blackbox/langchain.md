@@ -37,11 +37,12 @@ export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 
 | 变量 | 必填 | 含义 |
 |------|------|------|
-| `INGESTION_KEY` | 是 | Explorer **Agents** 页面签发的 Ingestion Key（`spk_...`），作为标准 OTLP `Authorization` bearer 值 |
+| `INGESTION_KEY` | 是 | Explorer **Settings → Ingestion Keys** 签发的 Workspace Ingestion Key（`spk_...`），作为标准 OTLP `Authorization` bearer 值 |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | 否 | 完整 traces URL，按原样使用；省略时 SDK 使用 production endpoint。通用 `OTEL_EXPORTER_OTLP_ENDPOINT` 会追加 `/v1/traces` |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | 是 | 标准 OTLP headers；`Authorization` 使用 Ingestion Key |
 | `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | 否 | 使用 `http/protobuf`；trace-specific protocol 优先于通用 OTLP protocol |
 | `OTEL_SERVICE_NAME` | 否 | 当前 Agent 服务的 OpenTelemetry `service.name`，用于在 **Graph** 与 **Span Detail** 中区分多层服务 |
+| `SOFTPROBE_AGENT_NAME` | 否 | 可选，写入 span 的 `agent.name` 属性，让 Explorer 自动发现该 AI Agent |
 | `OTEL_RESOURCE_ATTRIBUTES` | 否 | OpenTelemetry resource attributes，例如 `deployment.environment.name=staging` |
 | `SOFTPROBE_BASE_URL` | 否 | 仅为显式 score API 请求选择 API base；不控制 trace 导出 |
 | `SOFTPROBE_LANGCHAIN` | 否 | 设为 `0` 或 `false` 可关闭自动埋点 |
@@ -109,9 +110,9 @@ Blackbox 原生接收 OpenTelemetry GenAI（`gen_ai.*`）、Arize OpenInference�
 ## 验证
 
 1. 运行一轮会调用工具的 Agent 对话。
-2. 在 Explorer 的 **Agents** 页面点击 **Check connection**，或打开 **Sessions** 查看记录。
+2. 在 Explorer 打开 **Sessions** 查看记录，或在编码 Agent 中调用 Blackbox MCP `search_sessions`。
 
-Session 通过 Ingestion Key 关联到对应 Agent，并按应用的 thread、session 或 chat ID 归组 Steps。
+Session 通过标准 OTLP `Authorization` 请求头中的 Workspace Ingestion Key 归入工作区，按应用的 thread、session 或 chat ID 归组 Steps，并根据 `service.name` 与可选的 `agent.name` 自动归类服务与 Agent。
 
 ## 追踪内容
 
@@ -129,7 +130,7 @@ Generation span 会自动采集 `ChatOpenAI`（含流式输出）、`ChatAnthrop
 | 现象 | 检查项 |
 |------|--------|
 | 没有 Session | 确认凭证位于同一进程，在 Agent 运行前已导入 Softprobe 或调用 `instrument()`，且 `SOFTPROBE_LANGCHAIN` 不为 `0` |
-| 鉴权错误 | 确认标准 OTLP `Authorization` header 中的 Ingestion Key 与 **+ Connect agent** 中一致 |
+| 鉴权错误 | 确认标准 OTLP `Authorization` header 中的 Workspace Ingestion Key 与 Explorer **Settings → Ingestion Keys** 一致 |
 | 只有 generation | 运行一轮至少调用一次工具的对话 |
 | Session 被拆分 | 跨轮次复用同一个应用 thread 或 chat ID |
 

@@ -55,18 +55,19 @@ Create `opencode-softprobe.json` in the OpenCode config directory (this is a **S
 
 | Field | Required | Meaning |
 |-------|----------|---------|
-| `ingestionKey` | Yes | Ingestion Key (`spk_…`) from Explorer **Agents → + Connect agent** |
+| `ingestionKey` | Yes | Workspace Ingestion Key (`spk_…`) from Explorer **Settings → Ingestion Keys** (or `bootstrap_project`) |
 | `baseUrl` | No | Optional score API base. It does not select the trace destination. |
 | `otlp.tracesEndpoint` | No | Full OTLP traces URL, used as written. If omitted, Softprobe uses its production endpoint. `otlp.endpoint` can instead hold a generic OTLP base URL, which gets `/v1/traces` appended. |
 | `otlp.protocol` | No | The Softprobe exporter supports `http/protobuf`. |
 | `otlp.headers` | No | Additional OTLP request headers; these are not sent to the score API. |
-| `resourceAttributes` | No | OpenTelemetry resource attributes, such as `deployment.environment.name: staging` |
+| `resourceAttributes` | No | OpenTelemetry resource attributes, such as `deployment.environment.name: staging` and optional `agent.name` |
 | `userId` | No | Optional end-user id on spans |
 
 Server SDK environment variables can configure the same OTLP settings. The Ingestion Key is sent through standard OTLP headers:
 
 ```bash
 export INGESTION_KEY="spk_…"
+export SOFTPROBE_AGENT_NAME="opencode"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer-staging.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
@@ -77,11 +78,11 @@ Explicit fields in `opencode-softprobe.json` override environment values; enviro
 
 ## 3. Verify
 
-1. **You** restart OpenCode (required so the plugin loads in your interactive session). Restart is a user step — the Connect Agent paste prompt does not ask the coding agent to restart.
+1. **You** restart OpenCode (required so the plugin loads in your interactive session). Restart is a user step — the setup prompt does not ask the coding agent to restart.
 2. Ensure a Session was traced: the install prompt has OpenCode run `opencode run "What is 1+2?"`, or run one real chat turn yourself (with tools if you use them).
-3. In Explorer, open **Agents → + Connect agent** and **Check connection**, or browse **Sessions** for the new Session (range filter defaults to the last 7 days).
+3. In Explorer, browse **Sessions** for the new Session (range filter defaults to the last 7 days) or use Blackbox MCP `search_sessions`.
 
-Sessions are matched to the Explorer Agent via the Ingestion Key; you do not set an agent name in credentials.
+Sessions ingest into the workspace authenticated by the Workspace Ingestion Key; optional `agent.name` (`SOFTPROBE_AGENT_NAME`) or `service.name` populates the discovered agent and service filters automatically.
 
 ## What is traced
 

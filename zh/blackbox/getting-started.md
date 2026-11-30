@@ -4,13 +4,13 @@ title: 快速开始
 
 # 快速开始
 
-在 Softprobe Explorer 中创建 Blackbox Agent，在编码 Agent 中连接 Blackbox MCP，应用设置提示或将现有 OpenTelemetry Exporter 指向 Blackbox，并验证首个采集到的 Session。
+在 [Softprobe Explorer](https://explorer.softprobe.ai) 中获取工作区的 **Workspace Ingestion Key**，或在编码 Agent 中连接 Blackbox MCP 并调用 `bootstrap_project`，配置 `service.name` 与可选的 `agent.name` 上报遥测，并验证首个采集到的 Session。
 
 ## 最快方式：在编码 Agent 中一句话完成配置
 
 1. 在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中安装 `softprobe-blackbox` 插件（参见 [用编码 Agent 排查](/zh/blackbox/coding-agent-skills)）。
 2. 运行 `/blackbox:setup`，或直接输入 `"Set up Blackbox for this repo"`（用于 AI Agent 与全栈应用）或 `"Set up Blackbox API tracing for this backend"`（用于后端服务）。
-3. 如弹出浏览器授权窗口，点击完成登录。编码 Agent 会自动创建工作区与 Agent、将 `INGESTION_KEY` 写入 `.env.local`、接入对应 SDK 或 `obi.yaml`，并返回可点击的 Explorer 会话链接。
+3. 如弹出浏览器授权窗口，点击完成登录。编码 Agent 会确认工作区、将 Workspace Ingestion Key（`INGESTION_KEY`）写入 `.env.local`、接入对应 SDK 或 `obi.yaml`（设置 `service.name` 与可选 `agent.name`），并返回可点击的 Explorer 会话链接。
 
 完整角色与任务提示映射见 [用编码 Agent 快速开始](/zh/ui-testing/agent-quickstart)。如需在控制台手动配置，请按下方步骤操作。
 
@@ -18,7 +18,7 @@ title: 快速开始
 
 ```mermaid
 flowchart LR
-  explorer["Explorer · 创建 Blackbox Agent"]
+  explorer["Explorer · 获取 Workspace Ingestion Key"]
   mcp["添加 Blackbox MCP + OAuth"]
   prompt["复制设置提示"]
   paste["粘贴到编码 Agent"]
@@ -26,11 +26,11 @@ flowchart LR
   explorer --> mcp --> prompt --> paste --> verify
 ```
 
-## 1. 创建 Blackbox Agent
+## 1. 获取 Workspace Ingestion Key
 
-在 Softprobe Explorer 打开 **Agents**，点击 **+ Connect agent**。命名 Agent、选择环境，并选择应用集成类型（**Traditional web app**、**LangChain**、**Vercel AI** 或 **OpenCode**）。
+每个工作区都会自动配备仅限遥测写入的 **Workspace Ingestion Key**（`spk_...`），无需预先手动注册 Agent。在 Softprobe Explorer 中打开 **Settings → Ingestion Keys**（或 **Setup**）即可复制或创建密钥，也可让编码 Agent 调用 `get_ingestion_key` 或 `bootstrap_project`。
 
-Softprobe 会签发一把仅限遥测写入的 **Ingestion Key**（`spk_...`）。该密钥可向 `https://explorer.softprobe.ai/api/thelake/v1/traces` 上报 OTLP 遥测数据，无法读取 Session 或管理 Agent。
+Workspace Ingestion Key 仅可向 `https://explorer.softprobe.ai/api/thelake/v1/traces` 上报 OTLP 遥测数据，无法读取 Session 或管理密钥。服务（`service.name`）与 AI Agent（`agent.name`）会在收到遥测 Span 后自动出现在 Explorer 中。
 
 ## 2. 添加 Blackbox MCP 并登录
 
@@ -40,7 +40,7 @@ Softprobe 会签发一把仅限遥测写入的 **Ingestion Key**（`spk_...`）�
 
 ## 3. 配置遥测采集
 
-从 Agent 的 **Actions** 菜单中选择 **Copy Blackbox setup prompt**，或从 **Connect Blackbox Agent** 页面复制 Blackbox 设置提示，再将其粘贴到应用仓库中的编码 Agent。该提示包含 Ingestion Key、`@softprobe/web-record` 浏览器配置、官方 OpenTelemetry OBI v1.0.0（`obi.yaml`）后端配置，以及各层具有独立 OpenTelemetry `service.name` 的 AI 框架埋点：
+在 Explorer **Setup** 页面复制设置提示，或通过 `bootstrap_project` MCP 工具按项目名、集成框架和环境生成 Blackbox 设置提示，再将其粘贴到应用仓库中的编码 Agent。该提示包含 Workspace Ingestion Key、`@softprobe/web-record` 浏览器配置、官方 OpenTelemetry OBI v1.0.0（`obi.yaml`）后端配置，以及各层具有独立 OpenTelemetry `service.name` 与可选 `agent.name` 的 AI 框架埋点：
 
 | 应用集成 | 设置提示配置的内容 |
 |----------|--------------------|

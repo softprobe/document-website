@@ -27,10 +27,11 @@ Explorer starts in `AUTH_MODE=local` and opens directly into a local workspace a
 
 ## 2. Send telemetry to your local Explorer
 
-Open `http://127.0.0.1:8787`, go to **Agents**, and create an Agent to get an Ingestion Key (`spk_...`). Point your OpenTelemetry trace exporter at the local ingest endpoint:
+Open `http://127.0.0.1:8787`, go to **Settings → Ingestion Keys** (or call `get_ingestion_key` / `bootstrap_project` on local MCP), and copy your Workspace Ingestion Key (`spk_...`). Point your OpenTelemetry trace exporter at the local ingest endpoint:
 
 ```bash
 export OTEL_SERVICE_NAME="my-agent"
+export SOFTPROBE_AGENT_NAME="my-agent"
 export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"

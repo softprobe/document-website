@@ -41,12 +41,13 @@ Keyword-only constructor options:
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `ingestion_key` | `str \| None` | `None` | Agent Ingestion Key (`spk_...`) |
+| `ingestion_key` | `str \| None` | `None` | Workspace Ingestion Key (`spk_...`) |
 | `base_url` | `str` | `"https://explorer.softprobe.ai/api/thelake"` | Score API base URL. Does not change the OTLP trace endpoint. |
 | `otlp_endpoint` | `str \| None` | `None` | Legacy alias for `otlp["traces_endpoint"]` |
 | `otlp` | `Mapping[str, Any] \| None` | `None` | Keys: `endpoint`, `traces_endpoint`, `protocol` (`"http/protobuf"`), `headers` |
 | `resource_attributes` | `Mapping[str, Any] \| None` | `None` | Additional OpenTelemetry resource attributes |
 | `service_name` | `str` | `"softprobe-app"` | OpenTelemetry `service.name` |
+| `agent_name` | `str \| None` | `None` | Optional OpenTelemetry `agent.name` (`SOFTPROBE_AGENT_NAME`) for Explorer agent discovery |
 | `service_version` | `str \| None` | `None` | OpenTelemetry `service.version` |
 | `environment` | `str \| None` | `None` | Sets `deployment.environment.name` |
 | `release` | `str \| None` | `None` | Default release tag on observations |

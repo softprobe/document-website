@@ -4,9 +4,9 @@ title: Investigate with a coding agent
 
 # Use Blackbox with a coding agent
 
-Install the Blackbox plugin (`softprobe-blackbox@softprobe`) from the Softprobe plugin marketplace ([`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)) to connect your AI coding agent to Softprobe Explorer. Sign in through the browser with your existing Explorer account. Blackbox gives your agent 19 MCP tools and investigation skills to query Sessions, inspect spans and traces, read correlated logs, inspect compact semantic action timelines, manage Agent apps, and retrieve Ingestion Keys when requested.
+Install the Blackbox plugin (`softprobe-blackbox@softprobe`) from the Softprobe plugin marketplace ([`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)) to connect your AI coding agent to Softprobe Explorer. Sign in through the browser with your existing Explorer account. Blackbox gives your agent 25 MCP tools and investigation skills to query Sessions, inspect spans and traces, read correlated logs, inspect compact semantic action timelines, discover telemetry services and agents, manage Workspace Ingestion Keys, inspect Lisa triage instances, and bootstrap projects.
 
-This is separate from **capture** (the `@softprobe/web-record` browser SDK, OBI, or AI framework SDKs). Capture records Sessions. The Blackbox plugin lets your coding agent **manage Agents and investigate Sessions**.
+This is separate from **capture** (the `@softprobe/web-record` browser SDK, OBI, or AI framework SDKs). Capture records Sessions. The Blackbox plugin lets your coding agent **manage Workspace Ingestion Keys, bootstrap projects, and investigate Sessions**.
 
 ## 1. Install the Blackbox plugin (Recommended)
 
@@ -98,25 +98,26 @@ Then ask your coding agent to call `whoami` or `list_workspaces` to confirm acce
 
 ## 3. Available Blackbox MCP tools
 
-Blackbox exposes 19 MCP tools across account context, telemetry investigation, test generation, and Agent management:
+Blackbox exposes 25 MCP tools across account context, telemetry investigation, test generation, Workspace Ingestion Keys, and Lisa instances:
 
 | Category | Tools | Purpose |
 |----------|-------|---------|
 | **Account & workspace** | `whoami`, `list_workspaces`, `select_workspace` | Check signed-in user, list accessible workspaces, and switch the active workspace |
-| **Sessions & E2E tests** | `search_sessions`, `get_session`, `get_session_spans`, `get_session_semantic_actions` | Search Sessions by agent, status, or time range, inspect Session metadata and spans, and read a compact semantic action timeline with locators and caused `trace_id`s for AI-driven E2E test generation |
+| **Sessions & E2E tests** | `search_sessions`, `get_session`, `get_session_spans`, `get_session_semantic_actions` | Search Sessions by service, agent, status, or time range, inspect Session metadata and spans, and read a compact semantic action timeline with locators and caused `trace_id`s for AI-driven E2E test generation |
 | **Spans & traces** | `search_spans`, `get_span`, `search_traces`, `get_trace`, `list_trace_tags`, `list_trace_tag_values` | Filter GenAI, tool, and HTTP spans, inspect full distributed traces, and discover trace tag keys and values |
 | **Logs** | `logs_by_session`, `logs_by_trace` | Read structured logs correlated to a Session or trace |
-| **Agents & keys** | `list_agents`, `create_agent`, `get_ingestion_key`, `bootstrap_project` | List Agent apps, create a new Agent app, reveal an Agent's Ingestion Key when requested, and generate project instrumentation prompts |
+| **Services, agents & keys** | `list_services`, `list_agents`, `list_ingestion_keys`, `create_ingestion_key`, `get_ingestion_key`, `rotate_ingestion_key`, `bootstrap_project` | Discover telemetry-emitted services (`service.name`) and AI agents (`agent.name`), manage Workspace Ingestion Keys, and generate project instrumentation prompts |
+| **Lisa triage** | `list_lisa_instances`, `provision_lisa_instance`, `manage_lisa_instance` | List, provision, and manage workspace Lisa policy-triage instances |
 
 ## 4. Ask your agent
 
 Examples:
 
 - Use Blackbox: why did session `sess_…` fail? Check tool errors, logs, and the last generation.
-- Blackbox: list Sessions from the last 24 hours with errors for agent `my-agent`.
+- Blackbox: list Sessions from the last 24 hours with errors for service `my-agent`.
 - Blackbox: open trace `…` and summarize tool results versus the model's final answer.
 - Blackbox: call `get_session_semantic_actions` on session `sess_…`, inspect the booking and payment traces with `get_trace`, and write a `@playwright/test` + `@softprobe/e2e` test that skips stray clicks and asserts the confirmation email call.
-- Blackbox: create an Agent app named `checkout-bot` and show its Ingestion Key.
+- Blackbox: create a Workspace Ingestion Key named `checkout-bot` and generate a setup prompt for Vercel AI.
 
 The agent cites `session_id`, `trace_id`, or `span_id` and links directly to Explorer:
 
@@ -280,7 +281,7 @@ If you run Blackbox locally with `docker compose up -d` (`AUTH_MODE=local`), con
 
 - Hosted MCP uses your Softprobe user login (OAuth). Tokens stay with your MCP client.
 - Session, span, trace, and log tools are read-only.
-- Agent tools use your selected workspace membership. `create_agent` adds an Agent app, and `get_ingestion_key` returns that Agent's Ingestion Key only when requested.
+- Service discovery (`list_services`, `list_agents`), key management (`list_ingestion_keys`, `create_ingestion_key`, `get_ingestion_key`, `rotate_ingestion_key`), and project bootstrapping use your selected workspace membership. `get_ingestion_key` returns an ingest-only key only when requested.
 - Ingestion Keys can only send telemetry. They cannot use MCP or read Sessions.
 
 ## Troubleshoot
@@ -290,10 +291,10 @@ If you run Blackbox locally with `docker compose up -d` (`AUTH_MODE=local`), con
 | Browser auth loop | Finish Allow on the Softprobe consent page and confirm you are signed into Explorer |
 | Workspace picker / 409 | Use the workspace picker at the bottom of Explorer's sidebar, or ask the agent to call `list_workspaces` and `select_workspace` |
 | MCP tools missing | Reinstall `softprobe-blackbox@softprobe` from `softprobe/softprobe-plugin` or add `https://explorer.softprobe.ai/mcp` manually, then complete browser sign-in |
-| Confused with OpenCode capture | Capture uses `@softprobe/opencode-plugin` from Connect agent. Blackbox (`@softprobe/opencode-blackbox` and MCP) manages Agent records and investigates Sessions without capturing telemetry |
+| Confused with OpenCode capture | Capture uses `@softprobe/opencode-plugin` with a Workspace Ingestion Key. Blackbox (`@softprobe/opencode-blackbox` and MCP) manages workspace setup and investigates Sessions without capturing telemetry |
 
 ## Next
 
-- [Quick start](/en/blackbox/getting-started): connect an agent and verify capture
+- [Quick start](/en/blackbox/getting-started): copy a Workspace Ingestion Key and verify capture
 - [Concepts](/en/blackbox/concepts): Session and observation shape
 - [Explorer](https://explorer.softprobe.ai)
