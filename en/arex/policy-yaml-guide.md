@@ -83,7 +83,7 @@ Priority-0 `default-global-*-policy.yaml` files ship inside sp-backend; set `pri
 YAML → parse → validate → Mongo → resolve + merge → compile → PolicyCache (fresh 60s, stale 24h)
 ```
 
-If the cache cannot load from Mongo in time, callers degrade safely (recording: do not record; mock: pass-through).
+If the cache cannot load from Mongo in time, callers degrade safely (recording: do not record; mock: miss fails).
 
 ### Authoring tips
 
@@ -208,8 +208,7 @@ Controls **replay-time** dependency mocking: which calls use recorded data vs re
 | `multiServiceDependencies` | `downstreamApp` | string | Other app id |
 | `multiServiceDependencies` | `operations` | string[] | Exact downstream ops to mock from session |
 | `multiServiceDependencies` | `operationPatterns` | string[] | Globs (one of `operations` or `operationPatterns` required) |
-| `fallback` | `strategy` | enum | `FAIL` (default), `PASS_THROUGH`, `RETURN_DEFAULT` |
-| `fallback` | `defaultResponse` | object | Required when `RETURN_DEFAULT`: `statusCode`, `contentType`, `body`, `headers` |
+| `fallback` | `strategy` | enum | `FAIL` (default; only supported value) |
 
 ### Dependency categories for `skipMock` / `forceMock` {#dependency-categories}
 
@@ -272,45 +271,6 @@ spec:
       operationPatterns: ["/reserve", "/release"]
   fallback:
     strategy: FAIL
-```
-
-### Pass-through fallback example
-
-```yaml
-apiVersion: softprobe.ai/v1
-kind: MockPolicy
-metadata:
-  name: order-service-isolated-replay
-  priority: 100
-selector:
-  appIds: [order-service]
-spec:
-  fallback:
-    strategy: PASS_THROUGH
-```
-
-### `RETURN_DEFAULT` fallback example
-
-```yaml
-apiVersion: softprobe.ai/v1
-kind: MockPolicy
-metadata:
-  name: order-service-default-mock
-  priority: 100
-selector:
-  appIds: [order-service]
-spec:
-  operations:
-    forceMock:
-      - "HttpClient:/legacy/ping"
-  fallback:
-    strategy: RETURN_DEFAULT
-    defaultResponse:
-      statusCode: 200
-      contentType: application/json
-      body: '{"status":"ok"}'
-      headers:
-        x-mock: "true"
 ```
 
 ---
