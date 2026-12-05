@@ -213,15 +213,20 @@ Agent 不修改服务的任何文件，也不在服务器上留下常驻进程�
 
 排查完请去掉，调试日志量很大。
 
-### 日志直接发给 Vector {#vector}
+### 分离 OTLP 上报地址 {#vector}
 
-默认情况下，Agent 的日志经后端（`{sp.api.url}/v1/logs`）转给日志管道，不需要单独配置。要绕过后端直接发给 Vector 时：
+默认情况下，Agent 将 Trace 发往 `{sp.api.url}/v1/traces`，将日志发往 `{sp.api.url}/v1/logs`，不需要单独配置。当遥测采集入口部署在独立地址（例如独立的 `ingest` 节点或 Vector）时，可以设置 OTLP 基础地址或按信号单独覆盖：
 
 ```bash
--Dsp.otel.exporter.otlp.log.endpoint=http://<vector-host>:4320/v1/logs
+# 同时覆盖 Trace（/v1/traces）和日志（/v1/logs）：
+-Dsp.otel.exporter.otlp.endpoint=https://<ingest-host>
+
+# 或按信号单独覆盖（同样支持标准环境变量 OTEL_EXPORTER_OTLP_*）：
+-Dsp.otel.exporter.otlp.traces.endpoint=http://<ingest-host>/v1/traces
+-Dsp.otel.exporter.otlp.logs.endpoint=http://<ingest-host>/v1/logs
 ```
 
-它不能代替 `-Dsp.api.url`：没有后端地址时 Agent 仍然不会启动。
+Trace 地址按 `-Dsp.otel.exporter.otlp.traces.endpoint`、`OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`、`-Dsp.otel.exporter.otlp.endpoint`、`OTEL_EXPORTER_OTLP_ENDPOINT`、`{sp.api.url}/v1/traces` 的顺序生效；日志优先使用历史参数 `-Dsp.otel.exporter.otlp.log.endpoint`，其次是 `.logs.endpoint` / `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` 以及 `.endpoint` / `OTEL_EXPORTER_OTLP_ENDPOINT`。它们不能代替 `-Dsp.api.url`：没有后端地址时 Agent 仍然不会启动。
 
 ### 按执行路径去重 {#execution-path-dedup}
 

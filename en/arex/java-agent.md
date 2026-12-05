@@ -213,15 +213,20 @@ Separate several prefixes with commas.
 
 Remove it when you're done; debug logging is very verbose.
 
-### Send logs straight to Vector {#vector}
+### OTLP ingest endpoints {#vector}
 
-By default the agent's logs go through the backend (`{sp.api.url}/v1/logs`) to the log pipeline, with nothing extra to configure. To bypass the backend and send them to Vector directly:
+By default the agent sends traces to `{sp.api.url}/v1/traces` and logs to `{sp.api.url}/v1/logs`, with nothing extra to configure. When telemetry ingestion runs at a separate URL (for example an isolated ingest endpoint or Vector), set the base OTLP endpoint or per-signal endpoints:
 
 ```bash
--Dsp.otel.exporter.otlp.log.endpoint=http://<vector-host>:4320/v1/logs
+# Override both traces and logs (/v1/traces and /v1/logs):
+-Dsp.otel.exporter.otlp.endpoint=https://<ingest-host>
+
+# Or override per signal (standard env vars OTEL_EXPORTER_OTLP_* also apply):
+-Dsp.otel.exporter.otlp.traces.endpoint=http://<ingest-host>/v1/traces
+-Dsp.otel.exporter.otlp.logs.endpoint=http://<ingest-host>/v1/logs
 ```
 
-It doesn't replace `-Dsp.api.url`: without a backend URL the agent still won't start.
+Precedence order for traces is `-Dsp.otel.exporter.otlp.traces.endpoint`, `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, `-Dsp.otel.exporter.otlp.endpoint`, `OTEL_EXPORTER_OTLP_ENDPOINT`, and `{sp.api.url}/v1/traces` (for logs, legacy `-Dsp.otel.exporter.otlp.log.endpoint` takes highest precedence, followed by `.logs.endpoint` / `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`, then `.endpoint` / `OTEL_EXPORTER_OTLP_ENDPOINT`). They don't replace `-Dsp.api.url`: without a backend URL the agent still won't start.
 
 ### Execution-path deduplication {#execution-path-dedup}
 
