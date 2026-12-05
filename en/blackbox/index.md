@@ -30,6 +30,16 @@ Blackbox connects browser frontends ([`@softprobe/web-record`](/en/blackbox/refe
 
 After your app sends telemetry, connect [Blackbox MCP](/en/blackbox/coding-agent-skills) in Claude Code, Codex, Cursor, OpenCode, or Antigravity to query Sessions, spans, and traces over OAuth. You can also [generate UI tests from recorded sessions](/en/ui-testing/from-sessions) in `@playwright/test` or `e2e` and verify backend outbound HTTP calls in CI.
 
+## Label sessions
+
+Open a session and select the **Labels** tab to record what happened and what should have happened. Open a label card, or use **Manage labels** to define a question, value type, choices or numeric bounds. The latest saved value for each configured field is the current session label. Expand **Add note or evidence** to add a note, then select **Save label**. Each label is saved individually.
+
+Existing definitions also appear as labels. Changing a definition creates a new version; existing scores keep their original definition. Saved annotations appear with their target and any recorded author. Labels describe the recording; an expected result describes what the reviewer believes should happen. Neither runs an evaluation.
+
+For example, label a session's outcome as **Failed** and record `lookup_order` as the expected tool. A failed outcome helps find regression examples; the expected tool gives an evaluation a concrete behavior to check. When testing a new agent run, supply any necessary test data or mocks as part of your own evaluation.
+
+Use the SQL page to query and export score records for your own evaluation workflow. That export contains query results; it does not create a frozen dataset. Review exported data for sensitive content before sharing it.
+
 ## Other Softprobe products
 
 | Product | Use when |
