@@ -315,6 +315,7 @@ const agentQaSidebarEn = [
       { text: 'Vercel AI SDK', link: '/en/blackbox/vercel-ai-sdk' },
       { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
       { text: 'OpenCode', link: '/en/blackbox/opencode' },
+      { text: 'Pi', link: '/en/blackbox/pi' },
     ],
   },
   {
