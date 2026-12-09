@@ -40,6 +40,38 @@ Use the shell to print hello world, then tell me what it printed.
 
 Wait for the reply and open **Sessions** in Explorer. Open the new session associated with your Ingestion Key and inspect the agent turn, model response, and tool input and output. If it does not appear, check the time range, the key, and the traces endpoint. Restart Pi after changing configuration.
 
+## Trace Pi agent core without changing code
+
+For an unbundled Node.js application using Pi agent core 0.80.10, install `@softprobe/pi` and `@opentelemetry/auto-instrumentations-node` in the application environment. Node.js 22.19 or later is required. Make both packages available in the runtime environment. For example, install them without changing `package.json`:
+
+```sh
+npm install --no-save @softprobe/pi @opentelemetry/auto-instrumentations-node
+```
+
+Run the following commands from the application directory so Node.js can resolve both packages. Replace the placeholder with an Explorer Ingestion Key. Encode spaces in OTLP header values as `%20`.
+
+```sh
+export INGESTION_KEY="<Ingestion Key>"
+export OTEL_SERVICE_NAME="my-agent"
+export OTEL_RESOURCE_ATTRIBUTES="agent.name=my-agent"
+export OTEL_TRACES_EXPORTER=otlp
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer%20${INGESTION_KEY}"
+export NODE_OPTIONS="--import @opentelemetry/auto-instrumentations-node/register --import @softprobe/pi/register"
+node app.js
+```
+
+If the application already starts the OpenTelemetry SDK, keep that setup and add `--import @softprobe/pi/register` before the application starts. The existing SDK owns export and shutdown. Do not register a second OpenTelemetry SDK.
+
+For `AgentHarness`, the adapter groups turns using the ID in Pi's `Session` metadata. Pi generates session IDs by default. Application-supplied IDs must be unique within the Blackbox workspace.
+
+For a lower-level `Agent`, the adapter automatically groups turns using `agent.sessionId`. Pi passes this optional ID to the model provider and does not guarantee that it identifies a chat. To group chats correctly, the application must use the same nonempty ID for every turn in a chat and a different ID for each chat within the Blackbox workspace. Reusing an ID for separate chats combines their traces. If the ID is missing or invalid, the adapter skips tracing and reports the invalid ID.
+
+The preload does not trace bundled copies of Pi or direct calls to the low-level `agentLoop` functions.
+
+Open **Sessions** in Explorer and search for the Pi session ID. Check the prompts, model responses, and tool calls for the chat. The same capture and redaction limitations described below apply.
+
 ## Trace a Pi agent core application
 
 If your application uses `@earendil-works/pi-agent-core` directly, use the core adapter from the same `@softprobe/pi` package. This adapter supports agent core 0.80.10. It does not require `pi-coding-agent`. The coding-agent extension supports version 1.8.x; using coding-agent 0.80.10 alongside this package can cause an npm peer dependency conflict.
