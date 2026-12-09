@@ -69,7 +69,7 @@ try {
 }
 ```
 
-A run records the user input, model context and response, and tool arguments and results. The captured model context is the context passed to Pi's stream function; provider HTTP payloads can differ. The application owns the client, so shut it down only after every agent using it has finished. Attach and detach while the agent is idle. If you replace `agent.streamFn`, detach first and attach again after the replacement.
+A run records the user input, model context and response, token usage, and tool arguments and results. Generation duration ends when the model response completes; tool execution is measured separately. Cost values depend on the model rates configured in Pi. The captured model context is the context passed to Pi's stream function; provider HTTP payloads can differ. The application owns the client, so shut it down only after every agent using it has finished. Attach and detach while the agent is idle. If you replace `agent.streamFn`, detach first and attach again after the replacement.
 
 ## Embedded Pi
 
