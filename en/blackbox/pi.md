@@ -4,15 +4,15 @@ title: Pi
 
 # Trace Pi sessions
 
-Use the Softprobe Pi extension to send coding-agent sessions to Blackbox. The extension captures prompts, assistant messages, and tool inputs and outputs. Only enable it where you are allowed to send that content to your Blackbox workspace. Secrets in free text are not reliably redacted.
+Use `@softprobe/pi` to send Pi coding-agent sessions or embedded Pi agent-core runs to Blackbox. The integration captures prompts, assistant messages, and tool inputs and outputs. Only enable it where you are allowed to send that content to your Blackbox workspace. Secrets in free text are not reliably redacted.
 
 ## Before you begin
 
-- Install Pi 1.8.0 and configure a model.
+- For the coding-agent extension, install Pi 1.8.0 and configure a model. For a direct agent-core application, use version 0.80.10.
 - Create an Ingestion Key in Explorer under **Agents → + Connect agent**.
 - Have Node.js 22.19 or later available.
 
-## Install and configure
+## Install and configure the coding-agent extension
 
 After the package is published, install it with:
 
@@ -39,6 +39,37 @@ Use the shell to print hello world, then tell me what it printed.
 ```
 
 Wait for the reply and open **Sessions** in Explorer. Open the new session associated with your Ingestion Key and inspect the agent turn, model response, and tool input and output. If it does not appear, check the time range, the key, and the traces endpoint. Restart Pi after changing configuration.
+
+## Trace a Pi agent core application
+
+If your application uses `@earendil-works/pi-agent-core` directly, use the core adapter from the same `@softprobe/pi` package. This adapter supports agent core 0.80.10. It does not require `pi-coding-agent`. The coding-agent extension supports version 1.8.x; using coding-agent 0.80.10 alongside this package can cause an npm peer dependency conflict.
+
+```sh
+npm install @softprobe/pi @softprobe/tracing @earendil-works/pi-agent-core@0.80.10
+```
+
+Configure the OTLP environment variables above before starting your application. Attach the adapter before the first prompt, and use the same stable ID for all runs in a conversation:
+
+```ts
+import { Agent } from "@earendil-works/pi-agent-core";
+import { SoftprobeClient } from "@softprobe/tracing";
+import { attachPiAgent } from "@softprobe/pi/core";
+
+// Configure the model and tools for your application.
+const agent = new Agent({ /* your existing agent options */ });
+const client = SoftprobeClient.fromEnv({ serviceName: "my-agent" });
+const tracing = attachPiAgent(agent, { client, sessionId: "conversation-123" });
+
+try {
+  await agent.prompt("Hello");
+} finally {
+  await agent.waitForIdle();
+  tracing.detach();
+  await client.shutdown();
+}
+```
+
+A run records the user input, model context and response, and tool arguments and results. The captured model context is the context passed to Pi's stream function; provider HTTP payloads can differ. The application owns the client, so shut it down only after every agent using it has finished. Attach and detach while the agent is idle. If you replace `agent.streamFn`, detach first and attach again after the replacement.
 
 ## Embedded Pi
 
