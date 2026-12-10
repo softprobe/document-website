@@ -4,17 +4,18 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-Capture full-stack web and AI agent sessions into [Softprobe Explorer](https://explorer.softprobe.ai). Inspect browser DOM replay, HTTP request and response bodies, LLM generations, tool calls, and Findings in one place.
+Capture full-stack web, CLI, and AI agent sessions locally or in [Softprobe Explorer](https://explorer.softprobe.ai). Inspect browser DOM replay, HTTP request and response bodies, LLM generations, tool calls, and Findings in one place, and replay captured traces as deterministic regression cases.
 
-Blackbox connects browser frontends ([`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record)), Linux backends (OpenTelemetry eBPF Instrumentation), and AI frameworks ([Vercel AI SDK](/en/blackbox/vercel-ai-sdk), [LangChain and LangGraph](/en/blackbox/langchain), [OpenCode](/en/blackbox/opencode), OpenAI, and standard OpenTelemetry GenAI) so every user journey becomes a correlated Session.
+Blackbox ships as a single executable (`blackbox`) backed by DuckLake/Parquet and embeds the Explorer UI, OTLP ingest (`:4318` / `:4317`), MCP server (`/mcp` and `blackbox mcp`), and portable YAML trace replay (`blackbox pull` / `blackbox replay`), alongside [Managed Cloud](https://explorer.softprobe.ai) and multi-role Kubernetes deployments.
 
 ## Start here
 
-1. **[Quick start](/en/blackbox/getting-started).** Install `softprobe-blackbox` and run `/blackbox:setup` in your coding agent for 1-click OAuth, `.env.local` provisioning, and SDK wiring.
-2. **[Start with a coding agent](/en/ui-testing/agent-quickstart).** Pick a one-sentence prompt by task (UI testing, API tracing, or AI agent observability).
-3. **[Self-host Blackbox](/en/blackbox/self-hosting).** Run Explorer locally with `docker compose up -d` (`AUTH_MODE=local`) and connect local MCP at `http://127.0.0.1:8787/mcp`.
-4. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
-5. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
+1. **[Quick start](/en/blackbox/getting-started).** Install `blackbox`, start a zero-auth local daemon with `blackbox up`, run commands via `blackbox run`, or connect Managed Cloud with `softprobe-blackbox`.
+2. **[Self-host Blackbox](/en/blackbox/self-hosting).** Run the zero-auth local binary (`blackbox up`), Docker Compose, or the role-split Kubernetes Helm chart (`deploy/helm/sp-backend`).
+3. **[Investigate with a coding agent](/en/blackbox/coding-agent-skills).** Connect `blackbox mcp` (`stdio` or `/mcp`) or `softprobe-blackbox` across Claude Code, Codex, Cursor, OpenCode, and Antigravity.
+4. **[Start with a coding agent](/en/ui-testing/agent-quickstart).** Pick a one-sentence prompt by task (UI testing, API tracing, or AI agent observability).
+5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
+6. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
 
 ## Instrument your app
 

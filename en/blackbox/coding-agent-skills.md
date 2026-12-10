@@ -273,9 +273,22 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 
 Sign in to `blackbox-staging` with the same client command using `blackbox-staging` as the server name (for example, `codex mcp login blackbox-staging`, `opencode mcp auth blackbox-staging`, or `/mcp` in Claude Code or Antigravity).
 
-### Self-hosted local MCP (`blackbox-local`)
+### Self-hosted local MCP (`blackbox-local` and `blackbox mcp`)
 
-If you run Blackbox locally with `docker compose up -d` (`AUTH_MODE=local`), connect your coding agent to `http://127.0.0.1:8787/mcp` without OAuth login. See [Self-host Blackbox](/en/blackbox/self-hosting#_3-connect-local-mcp) for copy-pasteable client snippets.
+If you run Blackbox locally with `blackbox up` (`http://127.0.0.1:8090/mcp`) or Docker Compose (`http://127.0.0.1:8787/mcp`), connect your coding agent without OAuth login. Any client that supports `stdio` MCP servers can also invoke `blackbox mcp`, which automatically targets your active `~/.blackbox/config.toml` profile (`local` or `cloud` via `blackbox use`):
+
+```json
+{
+  "mcpServers": {
+    "blackbox": {
+      "command": "blackbox",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+See [Self-host Blackbox](/en/blackbox/self-hosting#_4-connect-local-mcp) for copy-pasteable HTTP MCP client snippets.
 
 ## Privacy
 

@@ -4,9 +4,41 @@ title: 快速开始
 
 # 快速开始
 
-在 [Softprobe Explorer](https://explorer.softprobe.ai) 中获取工作区的 **Workspace Ingestion Key**，或在编码 Agent 中连接 Blackbox MCP 并调用 `bootstrap_project`，配置 `service.name` 与可选的 `agent.name` 上报遥测，并验证首个采集到的 Session。
+你可以使用单可执行文件 `blackbox` 在**本地零鉴权**启动（SQLite DuckLake + 本地 Parquet + 内嵌 Explorer UI + MCP），或在 [Softprobe Explorer](https://explorer.softprobe.ai) 中获取工作区的 **Workspace Ingestion Key** 上报到托管云端。
 
-## 最快方式：在编码 Agent 中一句话完成配置
+## 最快本地方式：单文件 `blackbox`（无需鉴权）
+
+安装独立的 `blackbox` 可执行文件并启动本地守护进程（默认将 SQLite Catalog 与 Parquet 存储于 `~/.blackbox`）：
+
+```bash
+curl -fsSL https://install.softprobe.ai/install.sh | bash -s -- --product blackbox
+# macOS / Linux 也可通过 Homebrew 安装：
+# brew install softprobe/tap/blackbox
+
+blackbox up
+```
+
+`blackbox up` 会在 `http://127.0.0.1:8090` 启动 Explorer UI、API 与 `/mcp`，并在 `:4318`（OTLP/HTTP）与 `:4317`（OTLP/gRPC）接收遥测，无需登录或配置密钥。
+
+捕获任意进程或服务、检索链路并将其导出为可本地回放的 `.blackbox/cases/*.yaml`：
+
+```bash
+# 运行目标进程并自动注入 OTLP 环境变量（或挂载 sp-agent-java / OBI）
+blackbox run --service checkout-api -- node server.js
+
+# 查询本地捕获的 Session、Trace 与日志（支持 --json 输出）
+blackbox sessions search
+blackbox traces search --service checkout-api
+blackbox logs search --query '{service_name="checkout-api"}'
+
+# 将捕获的 trace 转为 .blackbox/cases/checkout-smoke.yaml 并在本地回放校验
+blackbox pull <trace_id> --name checkout-smoke
+blackbox replay .blackbox/cases/checkout-smoke.yaml --target http://127.0.0.1:8080
+```
+
+如需将 CLI 或 `blackbox mcp` 指向托管云端，可运行 `blackbox login --url https://softprobe.ai --token <token>` 保存配置，并通过 `blackbox use cloud` / `blackbox use local` 一键切换环境。
+
+## 最快云端方式：在编码 Agent 中一句话完成配置
 
 1. 在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中安装 `softprobe-blackbox` 插件（参见 [用编码 Agent 排查](/zh/blackbox/coding-agent-skills)）。
 2. 运行 `/blackbox:setup`，或直接输入 `"Set up Blackbox for this repo"`（用于 AI Agent 与全栈应用）或 `"Set up Blackbox API tracing for this backend"`（用于后端服务）。
