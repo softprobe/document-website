@@ -273,6 +273,21 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 
 使用相同的客户端命令并以 `blackbox-staging` 作为服务名完成登录授权（例如 `codex mcp login blackbox-staging`、`opencode mcp auth blackbox-staging`，或在 Claude Code、Antigravity 中运行 `/mcp`）。
 
+### 本地单文件与自托管 MCP（`blackbox-local` / `blackbox mcp`）
+
+如果使用 `blackbox up`（`http://127.0.0.1:8090/mcp`）或 Docker Compose（`http://127.0.0.1:8787/mcp`）运行本地 Blackbox，编码 Agent 无需 OAuth 登录即可连接。支持 `stdio` MCP 的客户端也可以直接启动 `blackbox mcp`，它会自动连接 `~/.blackbox/config.toml` 中当前激活的 `local` 或 `cloud` 环境（通过 `blackbox use` 切换）：
+
+```json
+{
+  "mcpServers": {
+    "blackbox": {
+      "command": "blackbox",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
 ## 隐私
 
 - 托管 MCP 使用你的 Softprobe 用户登录（OAuth）。令牌留在你的 MCP 客户端。

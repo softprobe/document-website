@@ -4,11 +4,43 @@ title: Quick start
 
 # Quick start
 
-Get your Workspace Ingestion Key from [Softprobe Explorer](https://explorer.softprobe.ai) (Managed Cloud) or `bootstrap_project` via Blackbox MCP, apply the setup prompt or point an existing OpenTelemetry exporter at Blackbox with `service.name` and optional `agent.name`, and verify your first captured Session.
+Run Blackbox **locally with zero auth** using the single `blackbox` executable (SQLite DuckLake + local Parquet + Explorer UI + MCP), or connect to [Softprobe Explorer](https://explorer.softprobe.ai) (Managed Cloud) using your Workspace Ingestion Key.
 
-To run Blackbox on your own machine with `docker compose up -d` and `AUTH_MODE=local` instead of Managed Cloud, follow [Self-host Blackbox](/en/blackbox/self-hosting).
+For production Docker Compose or role-split Kubernetes clusters, see [Self-host Blackbox](/en/blackbox/self-hosting).
 
-## Fastest path: one-sentence setup with a coding agent
+## Fastest local path: single-binary `blackbox` (no auth required)
+
+Install the standalone `blackbox` executable and start a local daemon storing traces and Parquet files in `~/.blackbox`:
+
+```bash
+curl -fsSL https://install.softprobe.ai/install.sh | bash -s -- --product blackbox
+# or on macOS / Linux with Homebrew:
+# brew install softprobe/tap/blackbox
+
+blackbox up
+```
+
+`blackbox up` opens Explorer UI + API + `/mcp` on `http://127.0.0.1:8090`, OTLP/HTTP on `:4318`, and OTLP/gRPC on `:4317` with zero login setup.
+
+Capture any command or service, query telemetry, and replay a captured trace as a deterministic test case:
+
+```bash
+# Run a workload with automatic OTLP wiring (or sp-agent-java / OBI attachment)
+blackbox run --service checkout-api -- node server.js
+
+# Query Sessions, Traces, and Logs from CLI (add --json for automation)
+blackbox sessions search
+blackbox traces search --service checkout-api
+blackbox logs search --query '{service_name="checkout-api"}'
+
+# Promote a trace to .blackbox/cases/checkout-smoke.yaml and replay it locally
+blackbox pull <trace_id> --name checkout-smoke
+blackbox replay .blackbox/cases/checkout-smoke.yaml --target http://127.0.0.1:8080
+```
+
+When you are ready to switch CLI queries or `blackbox mcp` between local and Softprobe Cloud, save a profile with `blackbox login --url https://softprobe.ai --token <token>` and toggle profiles with `blackbox use cloud` or `blackbox use local`.
+
+## Fastest cloud path: one-sentence setup with a coding agent
 
 1. Install the `softprobe-blackbox` plugin in Claude Code, Cursor, Codex, OpenCode, or Antigravity (see [Investigate with a coding agent](/en/blackbox/coding-agent-skills)).
 2. Run `/blackbox:setup` or ask: `"Set up Blackbox for this repo"` (for AI agents and full apps) or `"Set up Blackbox API tracing for this backend"` (for backend services).
