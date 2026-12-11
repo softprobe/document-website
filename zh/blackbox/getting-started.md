@@ -4,9 +4,25 @@ title: 快速开始
 
 # 快速开始
 
-在 [Softprobe Explorer](https://explorer.softprobe.ai) 中获取工作区的 **Workspace Ingestion Key**，或在编码 Agent 中连接 Blackbox MCP 并调用 `bootstrap_project`，配置 `service.name` 与可选的 `agent.name` 上报遥测，并验证首个采集到的 Session。
+可以在本机运行 Blackbox 可执行文件，也可以将遥测发送到托管云端的 [Softprobe Explorer](https://explorer.softprobe.ai)。两种方式都支持通过 Explorer 与 MCP 查看会话。
 
-## 最快方式：在编码 Agent 中一句话完成配置
+## 在本机运行 {#run-on-your-machine}
+
+登录 GitHub，从 [Blackbox CI](https://github.com/softprobe/blackbox/actions/workflows/ci.yml) 的一次成功的 `main` 运行中下载 Linux amd64 预览构建，产物名为 `blackbox-linux-amd64`。带版本号的压缩包发布在 [Blackbox Releases](https://github.com/softprobe/blackbox/releases)。
+
+解压产物中的 `blackbox-linux-amd64.tar.gz`，然后在解压目录中运行以下命令。保留包中的 `bin/` 和 `lib/` 目录结构。
+
+```bash
+./bin/blackbox up
+```
+
+首次启动会使用系统 CA 证书，通过 HTTPS 下载 DuckDB 的 HTTPFS 和 SQLite 扩展。
+
+打开[本机的 Explorer](http://127.0.0.1:8090)。将已埋点应用的遥测发送到 `http://127.0.0.1:4318`（OTLP/HTTP）或 `127.0.0.1:4317`（OTLP/gRPC）。默认回环地址提供无需登录的单个工作区。用 `./bin/blackbox sessions search` 在终端查询会话，或让 MCP 客户端连接 `http://127.0.0.1:8090/mcp`。
+
+命令示例和连接配置见 [CLI 与配置](/zh/blackbox/cli)。如需使用 PostgreSQL Catalog 运行 `serve`，参见[自托管 Blackbox](/zh/blackbox/self-hosting)。
+
+## 通过编码 Agent 接入托管云端
 
 1. 在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中安装 `softprobe-blackbox` 插件（参见 [用编码 Agent 排查](/zh/blackbox/coding-agent-skills)）。
 2. 运行 `/blackbox:setup`，或直接输入 `"Set up Blackbox for this repo"`（用于 AI Agent 与全栈应用）或 `"Set up Blackbox API tracing for this backend"`（用于后端服务）。

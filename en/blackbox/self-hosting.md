@@ -4,16 +4,41 @@ title: Self-host Blackbox
 
 # Self-host Blackbox
 
-Run Blackbox Explorer locally with Docker Compose in `AUTH_MODE=local`. No Supabase project or Cloudflare account is required.
+Use `blackbox up` for [local development](/en/blackbox/getting-started#run-on-your-machine). Use `blackbox serve` when you want to configure storage and run Blackbox as a service. Both serve Explorer, telemetry ingestion, the query API, and MCP from one process.
 
-If you want a managed setup with team workspaces, OAuth sign-in, and zero infrastructure to maintain, use [Softprobe Explorer Cloud](https://explorer.softprobe.ai) instead.
+## Run one server with PostgreSQL
 
-| Option | Endpoint | Auth | Best for |
-|--------|----------|------|----------|
-| **Managed Cloud** | `https://explorer.softprobe.ai` | Browser OAuth and team workspaces | Zero-ops teams and shared production debugging |
-| **Self-hosted** | `http://127.0.0.1:8787` | `AUTH_MODE=local` (single local workspace) | Local evaluation, air-gapped CI, and self-managed hosts |
+This example runs one Blackbox workspace on loopback. It uses a PostgreSQL database for the DuckLake catalog and a persistent directory for Parquet files. Use the executable from the [Quick start](/en/blackbox/getting-started#run-on-your-machine) and a PostgreSQL database that the Blackbox process can reach.
 
-## 1. Start the local stack
+Save this as `blackbox.yaml`. Replace the example database credentials and warehouse path with your own.
+
+```yaml
+ducklake:
+  metadata_path: "host=127.0.0.1 port=5432 dbname=blackbox user=blackbox password=REPLACE_ME"
+  data_path: "/var/lib/blackbox/warehouse/"
+  workspace_scope_mode: isolated
+query:
+  cache_dir: null
+```
+
+Give the Blackbox process write access to the warehouse directory and restrict access to the configuration file if it contains a database password. Start the server from the unpacked Blackbox directory.
+
+```bash
+CONFIG_FILE=/absolute/path/to/blackbox.yaml \
+  AUTH_MODE=local \
+  SOFTPROBE_LISTEN_ADDR=127.0.0.1:8090 \
+  ./bin/blackbox serve --roles all
+```
+
+Open `http://127.0.0.1:8090` for Explorer, use `http://127.0.0.1:8090/mcp` for MCP, and point OTLP/HTTP trace exporters at `http://127.0.0.1:8090/v1/traces`. This command serves all three on the same HTTP listener.
+
+The server accepts SQLite with isolated workspace storage, or PostgreSQL with isolated or shared workspace storage. Isolated storage gives each workspace its own Parquet location. Use `AUTH_MODE=local` on loopback for single-workspace access without sign-in. For network access, configure `AUTH_MODE=supabase` with your Supabase project and serve the endpoint over HTTPS. See [CLI and configuration](/en/blackbox/cli#save-a-connection-profile) to connect the CLI to a hosted instance.
+
+## Run Explorer with Docker Compose
+
+The Explorer repository also provides a local Docker Compose setup with one workspace in `AUTH_MODE=local`.
+
+### 1. Start the local stack
 
 Clone the repository and start Explorer with Docker Compose:
 
@@ -25,7 +50,7 @@ docker compose up -d
 
 Explorer starts in `AUTH_MODE=local` and opens directly into a local workspace at `http://127.0.0.1:8787` without a login screen.
 
-## 2. Send telemetry to your local Explorer
+### 2. Send telemetry to your local Explorer
 
 Open `http://127.0.0.1:8787`, go to **Settings → Ingestion Keys** (or call `get_ingestion_key` / `bootstrap_project` on local MCP), and copy your Workspace Ingestion Key (`spk_...`). Point your OpenTelemetry trace exporter at the local ingest endpoint:
 
@@ -40,7 +65,7 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 
 Run your application or agent, then open `http://127.0.0.1:8787` to inspect captured Sessions, spans, and traces.
 
-## 3. Connect local MCP
+### 3. Connect local MCP
 
 Connect your coding agent to the local MCP server at `http://127.0.0.1:8787/mcp` under `blackbox-local`:
 

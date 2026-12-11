@@ -28,10 +28,12 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 
 ## 从这里开始
 
-1. **[快速开始](/zh/blackbox/getting-started)。** 安装 `softprobe-blackbox` 并运行 `/blackbox:setup`，通过一键 OAuth 自动完成工作区配置、`.env.local` 写入与 SDK 接入。
+1. **[快速开始](/zh/blackbox/getting-started)。** 在本机启动 Blackbox 可执行文件，或将应用连接到托管云端。
 2. **[用编码 Agent 快速开始](/zh/ui-testing/agent-quickstart)。** 按任务类型选择一句话指令（UI 测试、API 追踪或 AI Agent 观测）。
-3. **[OpenCode 安装](/zh/blackbox/opencode)。** 插件、凭证与排障。
-4. **[LangChain 安装](/zh/blackbox/langchain)。** Callback Handler（Python / TypeScript）。
-5. **[用编码 Agent 排查](/zh/blackbox/coding-agent-skills)。** 在 Cursor、Claude Code、Codex、OpenCode 中诊断 Session。
-6. **[概念](/zh/blackbox/concepts)。** Session 与 observation 形态。
-7. **[从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)。** 将录制的浏览器会话编译为 `@playwright/test` 或 `e2e` 测试并校验后端出站 HTTP 调用。
+3. **[CLI 与配置](/zh/blackbox/cli)。** 查询会话、保存回放用例与切换服务连接。
+4. **[自托管 Blackbox](/zh/blackbox/self-hosting)。** 用同一个可执行文件启动使用 PostgreSQL Catalog 的服务。
+5. **[OpenCode 安装](/zh/blackbox/opencode)。** 插件、凭证与排障。
+6. **[LangChain 安装](/zh/blackbox/langchain)。** Callback Handler（Python / TypeScript）。
+7. **[用编码 Agent 排查](/zh/blackbox/coding-agent-skills)。** 在 Cursor、Claude Code、Codex、OpenCode 中诊断 Session。
+8. **[概念](/zh/blackbox/concepts)。** Session 与 observation 形态。
+9. **[从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)。** 将录制的浏览器会话编译为 `@playwright/test` 或 `e2e` 测试并校验后端出站 HTTP 调用。
