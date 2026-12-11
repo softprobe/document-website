@@ -8,6 +8,8 @@ title: Softprobe Blackbox
 
 When a user session goes wrong, start with what the user saw and follow it to the request that failed. In [Softprobe Explorer](https://explorer.softprobe.ai), replay the browser session, inspect model inputs and outputs, and follow tool calls into backend traces with full HTTP request and response bodies.
 
+Send traces and logs from your existing OpenTelemetry-compatible instrumentation over OTLP, directly or through a Collector. Blackbox uses `session.id` to group a user journey and trace IDs to connect the calls across services in Session Graph.
+
 The clue you need is often in a request body or a model response. Keeping that level of detail at scale can be expensive, so many tracing tools sample traces or drop payloads. Blackbox builds on [thelake](https://github.com/softprobe/thelake), an open-source real-time data lake that makes full-fidelity session storage practical with compressed Parquet.
 
 The **Trajectory** shows what happened in order. The **Session Graph** connects browser actions, agent steps, and backend calls. Follow the evidence across every instrumented layer and open the exact response behind a failure, even when you revisit the session days later.
@@ -23,7 +25,7 @@ Follow a flight search from the traveler's browser to the airline's response. Th
 
 ## Use your existing tools {#use-your-existing-tools}
 
-- **Keep your OpenTelemetry setup.** Use your existing SDKs and add Blackbox as an OTLP destination for traces and logs alongside the exporters you already run. [OpenTelemetry Collector pipelines](https://opentelemetry.io/docs/collector/architecture/#exporters)
+- **Keep your OpenTelemetry setup.** [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) · [Forward with a Collector](/en/blackbox/how-to/send-otlp-with-collector)
 - **Keep using Grafana.** Explore Blackbox traces and logs with Grafana's Tempo and Loki data sources through the compatible query APIs. [Loki and Tempo compatibility](https://github.com/softprobe/thelake/tree/main/docs/compat)
 - **Use your analytics stack.** With access to your DuckLake catalog, query session data in DuckDB. Export the results as Parquet for analysis in engines such as Apache Spark or Trino. [Query DuckLake with DuckDB](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [Export to Parquet](https://duckdb.org/docs/stable/guides/file_formats/parquet_export)
 

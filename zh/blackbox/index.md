@@ -8,6 +8,8 @@ title: Softprobe Blackbox
 
 用户会话出问题时，从用户看到的画面入手，沿着会话找到失败的请求。在 [Softprobe Explorer](https://explorer.softprobe.ai) 中回看浏览器操作，查看模型输入与生成内容，并沿着工具调用检查后端 trace 中完整的 HTTP 请求体与响应体。
 
+保留现有兼容 OpenTelemetry 的埋点，通过 OTLP 直接上报 trace 和日志，也可以由 Collector 转发。Blackbox 用 `session.id` 把同一次用户操作过程归入一个会话，用 trace ID 在 Session Graph 中连接跨服务调用。
+
 排查问题时，关键线索往往藏在请求体或模型响应中。大规模保留这些细节可能带来高昂的成本，因此许多追踪工具会对 trace 采样或省略消息体。Blackbox 构建于开源实时数据湖 [thelake](https://github.com/softprobe/thelake) 之上，借助压缩的 Parquet 降低全保真会话的存储成本。
 
 **Trajectory** 按顺序呈现会话中的活动。**Session Graph** 关联浏览器操作、Agent 步骤与后端调用。即使几天后再回查，也能沿着各个已接入追踪的环节找到证据，打开故障背后的具体响应。
@@ -23,7 +25,7 @@ title: Softprobe Blackbox
 
 ## 沿用现有工具 {#use-your-existing-tools}
 
-- **继续使用现有的 OpenTelemetry 配置。** 保留当前的 SDK 和 exporter，将 Blackbox 作为另一个 OTLP 目的地接收 trace 与日志。[OpenTelemetry Collector pipeline](https://opentelemetry.io/docs/collector/architecture/#exporters)
+- **保留现有的 OpenTelemetry 配置。** [直接上报 OTLP](/zh/blackbox/how-to/send-otlp-directly) · [通过 Collector 转发](/zh/blackbox/how-to/send-otlp-with-collector)
 - **继续使用 Grafana。** 通过兼容的查询 API，使用 Grafana 的 Tempo 和 Loki 数据源查看 Blackbox 中的 trace 与日志。[Loki 与 Tempo 兼容性](https://github.com/softprobe/thelake/tree/main/docs/compat)
 - **接入现有分析工具。** 有权访问 DuckLake Catalog 时，可以用 DuckDB 查询会话数据，并将结果导出为 Parquet，交给 Apache Spark 或 Trino 等引擎分析。[使用 DuckDB 查询 DuckLake](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [导出为 Parquet](https://duckdb.org/docs/stable/guides/file_formats/parquet_export)
 
