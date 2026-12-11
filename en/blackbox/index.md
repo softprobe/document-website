@@ -4,15 +4,15 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-Capture full-stack web and AI agent sessions into [Softprobe Explorer](https://explorer.softprobe.ai). Inspect browser DOM replay, HTTP request and response bodies, LLM generations, tool calls, and Findings in one place.
+**Full-fidelity, end-to-end session tracing for AI agents, web apps, and backend services.**
 
-Blackbox connects browser frontends ([`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record)), Linux backends (OpenTelemetry eBPF Instrumentation), and AI frameworks ([Vercel AI SDK](/en/blackbox/vercel-ai-sdk), [LangChain and LangGraph](/en/blackbox/langchain), [OpenCode](/en/blackbox/opencode), OpenAI, and standard OpenTelemetry GenAI) so every user journey becomes a correlated Session.
+In [Softprobe Explorer](https://explorer.softprobe.ai), replay the captured browser session, see what the model received and generated, and follow tool calls through to backend traces with full HTTP request and response bodies. Blackbox connects this evidence in one session and stores captured payloads in compressed Parquet for efficient long-term retention.
 
 ## Start here
 
 1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.
 2. **[Start with a coding agent](/en/ui-testing/agent-quickstart).** Pick a one-sentence prompt by task (UI testing, API tracing, or AI agent observability).
-3. **[CLI and configuration](/en/blackbox/cli).** Query sessions and switch between server profiles.
+3. **[Blackbox how-tos](/en/blackbox/workflows).** Follow a failed request from first capture to investigation and sharing.
 4. **[Self-host Blackbox](/en/blackbox/self-hosting).** Use the same executable as a server with a PostgreSQL catalog.
 5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
 6. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
@@ -25,7 +25,7 @@ Blackbox connects browser frontends ([`@softprobe/web-record`](/en/blackbox/refe
 | **Vercel AI SDK (Node.js)** | [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) | [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk) |
 | **LangChain or LangGraph** | [LangChain and LangGraph](/en/blackbox/langchain) | [`@softprobe/langchain`](/en/blackbox/reference/softprobe-js#softprobe-langchain), [`softprobe.langchain`](/en/blackbox/reference/softprobe-py#langchain-and-langgraph-softprobe-langchain) |
 | **OpenCode** | [OpenCode](/en/blackbox/opencode) | [`@softprobe/opencode-plugin`](/en/blackbox/reference/softprobe-js#softprobe-opencode-plugin) |
-| **Custom JS, Python, or OpenAI apps** | [Quick start](/en/blackbox/getting-started#direct-otlp-export-for-existing-opentelemetry-apps) | [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing), [`softprobe-py`](/en/blackbox/reference/softprobe-py) |
+| **Custom JS, Python, or OpenAI apps** | [OpenTelemetry configuration](/en/blackbox/configuration#send-telemetry) | [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing), [`softprobe-py`](/en/blackbox/reference/softprobe-py) |
 
 ## Investigate Sessions
 

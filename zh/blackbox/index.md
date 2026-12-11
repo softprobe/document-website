@@ -4,9 +4,9 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-**捕获全栈 Web 与 Agent 会话，审查步骤、HTTP 消息体与 Findings，用生产证据改进应用与 Agent。**
+**面向 AI Agent、Web 应用和后端服务的端到端全保真会话追踪。**
 
-Blackbox 将 Web 应用（`@softprobe/web-record` 与官方 OpenTelemetry OBI）和 AI Agent（OpenCode、LangChain / LangGraph 与 Vercel AI）接入 Softprobe Explorer，使每次浏览器请求、后端 span、模型调用与工具使用都以关联 Session 形式落入 Explorer，便于检查。
+在 [Softprobe Explorer](https://explorer.softprobe.ai) 中回看浏览器操作，查看模型输入和生成内容，并沿着工具调用查看后端 trace 中完整的 HTTP 请求与响应体。Blackbox 将这些证据关联到同一个会话，并以压缩的 Parquet 格式保存采集到的消息体，便于长期保留。
 
 ## Blackbox 能做什么
 
@@ -30,7 +30,7 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 
 1. **[快速开始](/zh/blackbox/getting-started)。** 在本机启动 Blackbox 可执行文件，或将应用连接到托管云端。
 2. **[用编码 Agent 快速开始](/zh/ui-testing/agent-quickstart)。** 按任务类型选择一句话指令（UI 测试、API 追踪或 AI Agent 观测）。
-3. **[CLI 与配置](/zh/blackbox/cli)。** 查询会话与切换服务连接。
+3. **[Blackbox 操作指南](/zh/blackbox/workflows)。** 从采集首条请求到排查故障和分享证据。
 4. **[自托管 Blackbox](/zh/blackbox/self-hosting)。** 用同一个可执行文件启动使用 PostgreSQL Catalog 的服务。
 5. **[OpenCode 安装](/zh/blackbox/opencode)。** 插件、凭证与排障。
 6. **[LangChain 安装](/zh/blackbox/langchain)。** Callback Handler（Python / TypeScript）。

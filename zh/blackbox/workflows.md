@@ -17,7 +17,7 @@ title: Blackbox 操作指南
 
 ## 确认应用的首个会话 {#confirm-your-first-session}
 
-1. 将应用的 OpenTelemetry exporter 指向 Blackbox。本机 OTLP/HTTP 的基础地址是 `http://127.0.0.1:4318`。接入托管云端时，使用[快速开始](/zh/blackbox/getting-started)中的 exporter 配置和工作区采集密钥。
+1. 将应用的 OpenTelemetry exporter 指向 Blackbox。使用[与你的部署方式对应的 exporter 配置](/zh/blackbox/configuration#send-telemetry)。
 2. 为各个已接入的服务设置不同的 `service.name`。在要关联的用户操作、Agent 和后端服务之间传递相同的会话 ID。参见[会话](/zh/blackbox/concepts#session)。
 3. 执行一次便于辨认的操作，例如提交结账请求或让 Agent 预订行程。在 Explorer 中打开 **Sessions**，点击 **Refresh**，然后打开刚才产生的会话。
 4. 检查刚才的请求或 Agent 轮次。如果接入了多个部分，确认它们的活动出现在同一个会话中。打开一个后端 span，查看响应状态和已采集的消息体。
@@ -49,4 +49,4 @@ title: Blackbox 操作指南
 3. 将 Agent 连接到同一服务的 `/mcp`，让它按 ID 查找这条 trace，并确认它能读取响应状态。
 4. 用同一个 Catalog 和存储目录重启服务后，再次打开该 trace 链接。应能看到之前采集的 span。
 
-如果要部署给团队使用，请先配置服务端鉴权和 HTTPS，再分享 Explorer 和 MCP 地址。应用通过配置好的接收地址上报，并使用工作区采集密钥。
+如果要部署给团队使用，请先配置服务端鉴权和 HTTPS，再分享 Explorer 和 MCP 地址。启用采集鉴权后，给应用配置工作区采集密钥。

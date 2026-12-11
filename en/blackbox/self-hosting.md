@@ -8,7 +8,7 @@ Use `blackbox up` for [local development](/en/blackbox/getting-started#run-on-yo
 
 ## Run one server with PostgreSQL
 
-This example runs one Blackbox workspace on loopback. It uses a PostgreSQL database for the DuckLake catalog and a persistent directory for Parquet files. Use the executable from the [Quick start](/en/blackbox/getting-started#run-on-your-machine) and a PostgreSQL database that the Blackbox process can reach.
+Start with one workspace on loopback and send telemetry directly to it. Blackbox uses a PostgreSQL database for the DuckLake catalog and a persistent directory for Parquet files. Use the executable from [Quick start](/en/blackbox/getting-started#run-on-your-machine) and a PostgreSQL database that the Blackbox process can reach.
 
 Save this as `blackbox.yaml`. Replace the example database credentials and warehouse path with your own.
 
@@ -33,7 +33,9 @@ CONFIG_FILE=/absolute/path/to/blackbox.yaml \
 
 This example uses only the Blackbox HTTP listener. Open `http://127.0.0.1:8090` for Explorer, use `http://127.0.0.1:8090/mcp` for MCP, and point OTLP/HTTP trace exporters at `http://127.0.0.1:8090/v1/traces`.
 
-The server accepts SQLite with isolated workspace storage, or PostgreSQL with isolated or shared workspace storage. Isolated storage gives each workspace its own Parquet location. Use `AUTH_MODE=local` on loopback for single-workspace access without sign-in. For network access, configure `AUTH_MODE=supabase` with your Supabase project and serve the endpoint over HTTPS. See [CLI and configuration](/en/blackbox/cli#save-a-connection-profile) to connect the CLI to a hosted instance.
+With `AUTH_MODE=local`, apps send telemetry directly and users open Explorer and MCP without signing in. For a deployment reachable by your team, configure `AUTH_MODE=supabase` with your Supabase project and serve the endpoint over HTTPS. See [Configuration](/en/blackbox/configuration#save-a-connection-profile) for terminal access to an authenticated instance.
+
+The server accepts SQLite with isolated workspace storage, or PostgreSQL with isolated or shared workspace storage. Isolated storage gives each workspace its own Parquet location.
 
 ## Run Explorer with Docker Compose
 
@@ -53,14 +55,12 @@ Explorer starts in `AUTH_MODE=local` and opens directly into a local workspace a
 
 ### 2. Send telemetry to your local Explorer
 
-Open `http://127.0.0.1:8787`, go to **Settings → Ingestion Keys** (or call `get_ingestion_key` / `bootstrap_project` on local MCP), and copy your Workspace Ingestion Key (`spk_...`). Point your OpenTelemetry trace exporter at the local ingest endpoint:
+Point your OpenTelemetry trace exporter at the local ingest endpoint.
 
 ```bash
 export OTEL_SERVICE_NAME="my-agent"
 export SOFTPROBE_AGENT_NAME="my-agent"
-export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"
-export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 

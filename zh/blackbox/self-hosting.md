@@ -33,4 +33,6 @@ CONFIG_FILE=/absolute/path/to/blackbox.yaml \
 
 此示例只启用 Blackbox 的 HTTP 监听端口。在浏览器打开 `http://127.0.0.1:8090` 访问 Explorer，通过 `http://127.0.0.1:8090/mcp` 连接 MCP，并将 OTLP/HTTP trace exporter 指向 `http://127.0.0.1:8090/v1/traces`。
 
-SQLite 支持隔离的工作区存储。PostgreSQL 支持隔离或共享的工作区存储。隔离模式为各工作区分配独立的 Parquet 存储位置。`AUTH_MODE=local` 用于本机回环地址上的免登录单工作区访问。如需从网络访问，请配置 Supabase 项目与 `AUTH_MODE=supabase`，并使用 HTTPS。将 CLI 连接到托管实例的步骤见[保存连接配置](/zh/blackbox/cli#save-a-connection-profile)。
+`AUTH_MODE=local` 下，应用可直接上报遥测，用户无需登录即可访问 Explorer 和 MCP。如需通过网络向团队提供服务，请配置 Supabase 项目与 `AUTH_MODE=supabase`，并使用 HTTPS。通过终端连接已启用鉴权的实例，参见[保存连接配置](/zh/blackbox/configuration#save-a-connection-profile)。
+
+SQLite 支持隔离的工作区存储。PostgreSQL 支持隔离或共享的工作区存储。隔离模式为各工作区分配独立的 Parquet 存储位置。

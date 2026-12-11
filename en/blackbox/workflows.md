@@ -17,7 +17,7 @@ If you opened Explorer before sending the sample, open **Traces** and select **R
 
 ## Confirm your app's first session {#confirm-your-first-session}
 
-1. Point your app's OpenTelemetry exporter at Blackbox. For local OTLP/HTTP, use `http://127.0.0.1:4318` as the base endpoint. For Managed Cloud, use the exporter settings and Workspace Ingestion Key in [Quick start](/en/blackbox/getting-started).
+1. Point your app's OpenTelemetry exporter at Blackbox. Use the [exporter settings for your deployment](/en/blackbox/configuration#send-telemetry).
 2. Give each instrumented service a distinct `service.name` and propagate the same session ID across the parts of the user journey you want to see together. See [Session](/en/blackbox/concepts#session).
 3. Run one action you can recognize later, such as submitting a checkout or asking your agent to book a trip. In Explorer, open **Sessions**, select **Refresh**, and open the session from that run.
 4. Check the request or agent turn you just made. If you instrumented multiple parts, check that their activity appears in the same session. Open a backend span and check its response status and any captured payload.
@@ -49,4 +49,4 @@ If the agent finds no matching session, check the workspace and session ID in Ex
 3. Connect your agent to `/mcp` on the same server. Ask it to find that trace by ID and confirm that it can read the response status.
 4. After restarting the server with the same catalog and warehouse, reopen the trace URL. The recorded spans should still be available.
 
-For a team deployment, configure server authentication and HTTPS before sharing the Explorer and MCP URLs. Send telemetry from apps to the configured ingest endpoint with a Workspace Ingestion Key.
+For a team deployment, configure server authentication and HTTPS before sharing the Explorer and MCP URLs. When you enable authenticated ingestion, give apps a Workspace Ingestion Key.
