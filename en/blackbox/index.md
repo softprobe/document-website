@@ -6,7 +6,9 @@ title: Softprobe Blackbox
 
 **Full-fidelity, end-to-end session tracing for AI agents, web apps, and backend services.**
 
-In [Softprobe Explorer](https://explorer.softprobe.ai), replay the captured browser session, see what the model received and generated, and follow tool calls through to backend traces with full HTTP request and response bodies. Blackbox connects this evidence in one session and stores captured payloads in compressed Parquet for efficient long-term retention.
+When a user session goes wrong, start with what the user saw and follow it to the request that failed. In [Softprobe Explorer](https://explorer.softprobe.ai), replay the browser session, inspect model inputs and outputs, and follow tool calls into backend traces with full HTTP request and response bodies.
+
+The **Trajectory** shows what happened in order. The **Session Graph** shows how browser actions, agent steps, and backend calls connect, so you can open the exact response behind a failure. Blackbox stores captured payloads in compressed Parquet so complete sessions are practical to keep and investigate later.
 
 ## Start here
 

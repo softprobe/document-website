@@ -6,7 +6,9 @@ title: Softprobe Blackbox
 
 **面向 AI Agent、Web 应用和后端服务的端到端全保真会话追踪。**
 
-在 [Softprobe Explorer](https://explorer.softprobe.ai) 中回看浏览器操作，查看模型输入和生成内容，并沿着工具调用查看后端 trace 中完整的 HTTP 请求与响应体。Blackbox 将这些证据关联到同一个会话，并以压缩的 Parquet 格式保存采集到的消息体，便于长期保留。
+用户会话出问题时，从用户看到的画面入手，沿着会话找到失败的请求。在 [Softprobe Explorer](https://explorer.softprobe.ai) 中回看浏览器操作，查看模型输入与生成内容，并沿着工具调用检查后端 trace 中完整的 HTTP 请求体与响应体。
+
+**Trajectory** 按顺序呈现会话中的活动。**Session Graph** 展示浏览器操作、Agent 步骤与后端调用之间的关联，帮助你打开故障背后的具体响应。Blackbox 使用压缩的 Parquet 格式保存采集内容，便于长期保留完整会话并在需要时回查。
 
 ## Blackbox 能做什么
 
