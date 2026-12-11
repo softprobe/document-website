@@ -40,7 +40,7 @@ Follow a flight search from the traveler's browser to the airline's response. Th
 
 ## Instrument your app {#instrument-your-app}
 
-[Choose an instrumentation method](/en/blackbox/instrumentation/) for your language SDK, automatic instrumentation, OBI, browser, or AI framework. Each path shows how to get your first session into Explorer.
+[Choose an instrumentation method](/en/blackbox/instrumentation/) for your AI framework, browser, language SDK, automatic instrumentation, or OBI. Each path shows how to get your first session into Explorer.
 
 ## Investigate Sessions
 

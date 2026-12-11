@@ -61,4 +61,4 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 
 ## 为应用接入埋点 {#instrument-your-app}
 
-[选择埋点方式](/zh/blackbox/instrumentation/)，查看各语言 SDK、自动埋点、OBI、浏览器和 AI 框架的接入方法。
+[选择埋点方式](/zh/blackbox/instrumentation/)，查看 AI 框架、浏览器、各语言 SDK、自动埋点和 OBI 的接入方法。

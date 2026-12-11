@@ -312,6 +312,16 @@ const agentQaSidebarEn = [
     ],
   },
   {
+    text: 'AI and browser integrations',
+    items: [
+      { text: 'Vercel AI SDK', link: '/en/blackbox/vercel-ai-sdk' },
+      { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
+      { text: 'OpenCode', link: '/en/blackbox/opencode' },
+      { text: 'Pi', link: '/en/blackbox/pi' },
+      { text: 'Browser recording', link: '/en/blackbox/reference/softprobe-js#softprobe-web-record' },
+    ],
+  },
+  {
     text: 'How-tos',
     link: '/en/blackbox/workflows',
     collapsed: false,
@@ -349,15 +359,6 @@ const agentQaSidebarEn = [
           { text: 'Swift', link: '/en/blackbox/instrumentation/swift' },
         ],
       },
-    ],
-  },
-  {
-    text: 'Browser and AI frameworks',
-    items: [
-      { text: 'Vercel AI SDK', link: '/en/blackbox/vercel-ai-sdk' },
-      { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
-      { text: 'OpenCode', link: '/en/blackbox/opencode' },
-      { text: 'Pi', link: '/en/blackbox/pi' },
     ],
   },
   {
@@ -437,6 +438,14 @@ const agentQaSidebarZh = [
     ],
   },
   {
+    text: 'AI 与浏览器集成',
+    items: [
+      { text: 'OpenCode', link: '/zh/blackbox/opencode' },
+      { text: 'LangChain', link: '/zh/blackbox/langchain' },
+      { text: '浏览器录制', link: '/zh/blackbox/reference/softprobe-js#softprobe-web-record' },
+    ],
+  },
+  {
     text: '操作指南',
     link: '/zh/blackbox/workflows',
     collapsed: false,
@@ -474,13 +483,6 @@ const agentQaSidebarZh = [
           { text: 'Swift', link: '/zh/blackbox/instrumentation/swift' },
         ],
       },
-    ],
-  },
-  {
-    text: '浏览器与 AI 框架',
-    items: [
-      { text: 'OpenCode', link: '/zh/blackbox/opencode' },
-      { text: 'LangChain', link: '/zh/blackbox/langchain' },
     ],
   },
   {

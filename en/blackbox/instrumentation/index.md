@@ -8,12 +8,20 @@ Choose how to produce spans, then send them to Blackbox over OTLP.
 
 | Your starting point | Where to begin |
 | --- | --- |
+| You want framework-specific AI capture or browser replay | [Pick an AI or browser integration](#browser-and-ai-frameworks). |
 | Your app already emits OTLP | [Send traces directly](/en/blackbox/how-to/send-otlp-directly) or [add Blackbox to your Collector](/en/blackbox/how-to/send-otlp-with-collector). |
 | You want to instrument application code or attach a runtime agent | [Pick your language](#language-guides). The guides show where to add session IDs and optional payloads. |
 | You want to observe a running Linux service | [Use OpenTelemetry eBPF Instrumentation (OBI)](/en/blackbox/instrumentation/obi). |
-| You want browser replay or framework-specific AI capture | [Pick a browser or AI integration](#browser-and-ai-frameworks). |
 
 [Add a session ID and optional payloads](/en/blackbox/instrumentation/session-attributes) to group related traces into a user journey and inspect what crossed each boundary.
+
+## AI and browser integrations {#browser-and-ai-frameworks}
+
+- [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) captures model calls and tool activity in Node.js.
+- [LangChain and LangGraph](/en/blackbox/langchain) capture runs, model calls, and tool calls in Python or JavaScript.
+- [OpenCode](/en/blackbox/opencode) and [Pi](/en/blackbox/pi) capture coding-agent sessions.
+- [Python SDK](/en/blackbox/reference/softprobe-py) covers OpenAI and custom Python apps. [GenAI payload attributes](/en/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads) work with compatible instrumentation.
+- [Browser recording](/en/blackbox/reference/softprobe-js#softprobe-web-record) captures DOM replay and browser requests.
 
 ## Language guides {#language-guides}
 
@@ -50,11 +58,3 @@ For your own server or Managed Cloud, use the [endpoint and authentication for y
 For a local gRPC traces exporter, use `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=grpc` and `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:4317`. Use the HTTP endpoint for Managed Cloud.
 
 On Kubernetes, the OpenTelemetry Operator can inject language agents into your pods. For example, set your Collector’s base URL in `Instrumentation.spec.exporter.endpoint` and add `instrumentation.opentelemetry.io/inject-java: "true"` to the Java workload’s pod template annotations. Keep the [session attribute](/en/blackbox/instrumentation/session-attributes) in the application or propagate it from an upstream service. [Operator configuration](https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/)
-
-## Browser and AI frameworks {#browser-and-ai-frameworks}
-
-- [Browser recording](/en/blackbox/reference/softprobe-js#softprobe-web-record) captures DOM replay and browser requests.
-- [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) captures model calls and tool activity in Node.js.
-- [LangChain and LangGraph](/en/blackbox/langchain) capture runs, model calls, and tool calls in Python or JavaScript.
-- [OpenCode](/en/blackbox/opencode) and [Pi](/en/blackbox/pi) capture coding-agent sessions.
-- [Python SDK](/en/blackbox/reference/softprobe-py) covers OpenAI and custom Python apps. [GenAI payload attributes](/en/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads) work with compatible instrumentation.
