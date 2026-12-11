@@ -58,3 +58,7 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 7. **[用编码 Agent 排查](/zh/blackbox/coding-agent-skills)。** 在 Cursor、Claude Code、Codex、OpenCode 中诊断 Session。
 8. **[概念](/zh/blackbox/concepts)。** Session 与 observation 形态。
 9. **[从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)。** 将录制的浏览器会话编译为 `@playwright/test` 或 `e2e` 测试并校验后端出站 HTTP 调用。
+
+## 为应用接入埋点 {#instrument-your-app}
+
+[选择埋点方式](/zh/blackbox/instrumentation/)，查看各语言 SDK、自动埋点、OBI、浏览器和 AI 框架的接入方法。

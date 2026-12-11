@@ -38,15 +38,9 @@ Follow a flight search from the traveler's browser to the airline's response. Th
 5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
 6. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
 
-## Instrument your app
+## Instrument your app {#instrument-your-app}
 
-| Stack | Integration guide | SDK / API reference |
-|-------|-------------------|---------------------|
-| **Browser + backend HTTP bodies** | [End-to-end session tracing](/en/blackbox/end-to-end-session-tracing#use-your-own-app) | [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) |
-| **Vercel AI SDK (Node.js)** | [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) | [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk) |
-| **LangChain or LangGraph** | [LangChain and LangGraph](/en/blackbox/langchain) | [`@softprobe/langchain`](/en/blackbox/reference/softprobe-js#softprobe-langchain), [`softprobe.langchain`](/en/blackbox/reference/softprobe-py#langchain-and-langgraph-softprobe-langchain) |
-| **OpenCode** | [OpenCode](/en/blackbox/opencode) | [`@softprobe/opencode-plugin`](/en/blackbox/reference/softprobe-js#softprobe-opencode-plugin) |
-| **Custom JS, Python, or OpenAI apps** | [OpenTelemetry configuration](/en/blackbox/configuration#send-telemetry) | [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing), [`softprobe-py`](/en/blackbox/reference/softprobe-py) |
+[Choose an instrumentation method](/en/blackbox/instrumentation/) for your language SDK, automatic instrumentation, OBI, browser, or AI framework. Each path shows how to get your first session into Explorer.
 
 ## Investigate Sessions
 

@@ -1,0 +1,38 @@
+---
+title: Python 的 OpenTelemetry 埋点
+---
+
+# Python 的 OpenTelemetry 埋点
+
+## 配置上报
+
+安装 `opentelemetry-sdk` 和 `opentelemetry-exporter-otlp-proto-http`。应用启动时，用 `trace.set_tracer_provider` 注册一个 `TracerProvider`，并使用 SDK 和 HTTP exporter 添加 `BatchSpanProcessor(OTLPSpanExporter())`。 [官方 SDK 指南](https://opentelemetry.io/docs/languages/python/exporters/)
+
+为目标服务配置 [Blackbox OTLP 地址](/zh/blackbox/instrumentation/#set-the-otlp-destination)。既可以直接上报，也可以先发送给 Collector，由它转发到 Blackbox。
+
+如果当前没有 span，请用 `with trace.get_tracer("travel-api").start_as_current_span("review-credit"):` 包裹请求处理函数。
+
+## 添加会话 ID 和可选消息体
+
+在请求中取得应用的会话或对话 ID 后，给 span 添加属性。如果是自己创建的 span，请在它结束前设置。可选消息体属性仅用于应用已采集且允许保留的内容。[会话和消息体格式](/zh/blackbox/instrumentation/session-attributes)
+
+```python
+from opentelemetry import trace
+
+span = trace.get_current_span()
+span.set_attribute("session.id", session_id)
+# Optional. These are approved, serialized JSON strings.
+span.set_attribute("http.request.body", request_json)
+span.set_attribute("http.response.body", response_json)
+```
+
+## 自动埋点 {#automatic-instrumentation}
+
+在应用运行环境中安装 `opentelemetry-distro` 和 `opentelemetry-exporter-otlp-proto-http`。运行 bootstrap 安装与各库对应的自动埋点。由启动器安装 SDK 后，可直接在请求处理函数中使用上面的代码。 [官方配置指南](https://opentelemetry.io/docs/zero-code/python/)
+
+```bash
+opentelemetry-bootstrap -a install
+opentelemetry-instrument python app.py
+```
+
+执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。

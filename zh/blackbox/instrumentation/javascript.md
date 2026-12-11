@@ -1,0 +1,49 @@
+---
+title: JavaScript / TypeScript 的 OpenTelemetry 埋点
+---
+
+# JavaScript / TypeScript 的 OpenTelemetry 埋点
+
+## 配置上报
+
+在 Node.js 中安装 `@opentelemetry/sdk-node` 和 `@opentelemetry/exporter-trace-otlp-proto`。启动时调用 `new NodeSDK({ traceExporter: new OTLPTraceExporter() }).start()`，使用 HTTP protobuf exporter。在应用导入服务器库之前加载初始化代码。 [官方 SDK 指南](https://opentelemetry.io/docs/languages/js/exporters/)
+
+为目标服务配置 [Blackbox OTLP 地址](/zh/blackbox/instrumentation/#set-the-otlp-destination)。既可以直接上报，也可以先发送给 Collector，由它转发到 Blackbox。
+
+如果当前没有 span，请用 `trace.getTracer("travel-api").startActiveSpan(...)` 包裹请求处理函数，并在处理结束时关闭 span。
+
+## 添加会话 ID 和可选消息体
+
+在请求中取得应用的会话或对话 ID 后，给 span 添加属性。如果是自己创建的 span，请在它结束前设置。可选消息体属性仅用于应用已采集且允许保留的内容。[会话和消息体格式](/zh/blackbox/instrumentation/session-attributes)
+
+```javascript
+import { trace } from "@opentelemetry/api";
+
+const span = trace.getActiveSpan();
+span?.setAttribute("session.id", sessionId);
+// Optional. These are approved, serialized JSON strings.
+span?.setAttribute("http.request.body", requestJson);
+span?.setAttribute("http.response.body", responseJson);
+```
+
+浏览器 trace 可使用 [OpenTelemetry Web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/)，在创建的 span 上设置同一属性。HTTP exporter 需要浏览器可访问且允许你所在来源的地址。工作区凭证应保存在自己的代理服务端。如需 DOM 回放，请使用 [Blackbox 浏览器录制集成](/zh/blackbox/instrumentation/#browser-and-ai-frameworks)。
+
+## 自动埋点 {#automatic-instrumentation}
+
+安装 `@opentelemetry/api` 和 `@opentelemetry/auto-instrumentations-node`，在应用之前加载注册模块。使用上面的代码为已埋点的请求处理函数标记当前服务端 span。 [官方配置指南](https://opentelemetry.io/docs/zero-code/js/)
+
+::: code-group
+
+```bash [CommonJS]
+node --require @opentelemetry/auto-instrumentations-node/register app.cjs
+```
+
+```bash [ESM]
+npm install @opentelemetry/instrumentation
+node --experimental-loader=@opentelemetry/instrumentation/hook.mjs \
+  --require @opentelemetry/auto-instrumentations-node/register app.mjs
+```
+
+:::
+
+执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。

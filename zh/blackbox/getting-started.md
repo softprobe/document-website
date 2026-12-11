@@ -26,7 +26,7 @@ title: 快速开始
 
 Blackbox 接收任何兼容的 SDK、自动埋点工具或 Collector 上报的 OTLP trace。它用 `session.id` 把同一次用户操作过程归入一个会话，用 trace ID 在 Session Graph 中连接跨服务调用。[了解会话关联方式](/zh/blackbox/concepts#session)
 
-Explorer 启动时工作区为空。接入应用期间，可以先[查看已录制的会话](/zh/blackbox/how-to/investigate-a-failure)。
+如果应用尚未埋点，请[选择对应的技术栈指南](/zh/blackbox/instrumentation/)。Explorer 启动时工作区为空。接入应用期间，可以先[查看已录制的会话](/zh/blackbox/how-to/investigate-a-failure)。
 
 ### 将编码 Agent 连接到本机 MCP {#connect-local-mcp}
 
@@ -175,7 +175,7 @@ opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
 为这个应用设置 Blackbox 采集。通过 Blackbox MCP 调用 get_ingestion_key，获取当前工作区的默认密钥。把密钥存入应用的本地环境，并为应用使用的埋点配置上报。
 ```
 
-手动接入时，如果还未为应用埋点，请查看[各技术栈的接入说明](/zh/blackbox/)。Exporter 选项见[配置](/zh/blackbox/configuration#send-telemetry)。
+手动接入时，如果还未为应用埋点，请查看[各技术栈的埋点指南](/zh/blackbox/instrumentation/)。Exporter 选项见[配置](/zh/blackbox/configuration#send-telemetry)。
 
 ### 确认首条数据
 

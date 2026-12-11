@@ -26,7 +26,7 @@ Follow a request from the browser or agent into the backend, all the way to the 
 
 Blackbox accepts OTLP traces from any compatible SDK, auto-instrumentation, or Collector. It uses `session.id` to group a user journey and trace IDs to connect the calls across services in Session Graph. [How sessions are correlated](/en/blackbox/concepts#session)
 
-Explorer starts with an empty workspace. While you connect your app, [see what a captured session looks like](/en/blackbox/how-to/investigate-a-failure).
+If your app needs instrumentation, [pick a guide for your stack](/en/blackbox/instrumentation/). Explorer starts with an empty workspace. While you connect your app, [see what a captured session looks like](/en/blackbox/how-to/investigate-a-failure).
 
 ### Connect a coding agent to local MCP {#connect-local-mcp}
 
@@ -175,7 +175,7 @@ For the agent path, complete browser sign-in from your client. Then send this pr
 Set up Blackbox capture for this app. Use Blackbox MCP to call get_ingestion_key for the Default key in my workspace. Put the key in my app's local environment and configure export for the instrumentation this app uses.
 ```
 
-For the manual path, use the [integration guide for your stack](/en/blackbox/#instrument-your-app) if you still need to instrument the app. See [Configuration](/en/blackbox/configuration#send-telemetry) for exporter settings.
+For the manual path, use the [instrumentation guide for your stack](/en/blackbox/instrumentation/) if you still need to instrument the app. See [Configuration](/en/blackbox/configuration#send-telemetry) for exporter settings.
 
 ### Confirm the first capture
 

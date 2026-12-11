@@ -18,3 +18,5 @@ Keep your existing OpenTelemetry-compatible SDK or auto-instrumentation and poin
 3. Use a distinct `service.name` for each service, preserve W3C `traceparent` between services, and set `session.id` on spans where the app knows the session. Run an app action and [check the correlated session in Explorer](/en/blackbox/how-to/confirm-first-session).
 
 To copy traces to Blackbox alongside your existing backend, [add Blackbox to your Collector pipeline](/en/blackbox/how-to/send-otlp-with-collector).
+
+For SDK and automatic instrumentation examples, [choose your language](/en/blackbox/instrumentation/#language-guides). For the expected attribute format, see [Session IDs and payloads](/en/blackbox/instrumentation/session-attributes).

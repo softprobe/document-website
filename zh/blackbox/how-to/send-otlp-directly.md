@@ -18,3 +18,5 @@ title: 从应用直接上报 trace
 3. 为各服务设置不同的 `service.name`，在跨服务调用中传递 W3C `traceparent`，并在应用已知会话 ID 的 span 上设置 `session.id`。发起一次操作，在 Explorer 中[确认会话已正确关联](/zh/blackbox/how-to/confirm-first-session)。
 
 如需同时将 trace 发送给 Blackbox 和已有的后端，可[在 Collector pipeline 中添加 Blackbox](/zh/blackbox/how-to/send-otlp-with-collector)。
+
+如需 SDK 和自动埋点示例，请[选择应用语言](/zh/blackbox/instrumentation/#language-guides)。属性的格式见[会话 ID 和消息体](/zh/blackbox/instrumentation/session-attributes)。

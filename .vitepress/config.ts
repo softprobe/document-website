@@ -328,6 +328,32 @@ const agentQaSidebarEn = [
   {
     text: 'Instrument your app',
     items: [
+      { text: 'Choose an instrumentation method', link: '/en/blackbox/instrumentation/' },
+      { text: 'Session IDs and payloads', link: '/en/blackbox/instrumentation/session-attributes' },
+      { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/en/blackbox/instrumentation/obi' },
+      {
+        text: 'OpenTelemetry language guides',
+        collapsed: true,
+        items: [
+          { text: 'JavaScript / TypeScript', link: '/en/blackbox/instrumentation/javascript' },
+          { text: 'Python', link: '/en/blackbox/instrumentation/python' },
+          { text: 'Java', link: '/en/blackbox/instrumentation/java' },
+          { text: '.NET', link: '/en/blackbox/instrumentation/dotnet' },
+          { text: 'Go', link: '/en/blackbox/instrumentation/go' },
+          { text: 'PHP', link: '/en/blackbox/instrumentation/php' },
+          { text: 'C++', link: '/en/blackbox/instrumentation/cpp' },
+          { text: 'Erlang / Elixir', link: '/en/blackbox/instrumentation/erlang-elixir' },
+          { text: 'Kotlin', link: '/en/blackbox/instrumentation/kotlin' },
+          { text: 'Ruby', link: '/en/blackbox/instrumentation/ruby' },
+          { text: 'Rust', link: '/en/blackbox/instrumentation/rust' },
+          { text: 'Swift', link: '/en/blackbox/instrumentation/swift' },
+        ],
+      },
+    ],
+  },
+  {
+    text: 'Browser and AI frameworks',
+    items: [
       { text: 'Vercel AI SDK', link: '/en/blackbox/vercel-ai-sdk' },
       { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
       { text: 'OpenCode', link: '/en/blackbox/opencode' },
@@ -425,7 +451,33 @@ const agentQaSidebarZh = [
     ],
   },
   {
-    text: '集成',
+    text: '为应用接入埋点',
+    items: [
+      { text: '选择埋点方式', link: '/zh/blackbox/instrumentation/' },
+      { text: '会话 ID 和消息体', link: '/zh/blackbox/instrumentation/session-attributes' },
+      { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/zh/blackbox/instrumentation/obi' },
+      {
+        text: 'OpenTelemetry 语言指南',
+        collapsed: true,
+        items: [
+          { text: 'JavaScript / TypeScript', link: '/zh/blackbox/instrumentation/javascript' },
+          { text: 'Python', link: '/zh/blackbox/instrumentation/python' },
+          { text: 'Java', link: '/zh/blackbox/instrumentation/java' },
+          { text: '.NET', link: '/zh/blackbox/instrumentation/dotnet' },
+          { text: 'Go', link: '/zh/blackbox/instrumentation/go' },
+          { text: 'PHP', link: '/zh/blackbox/instrumentation/php' },
+          { text: 'C++', link: '/zh/blackbox/instrumentation/cpp' },
+          { text: 'Erlang / Elixir', link: '/zh/blackbox/instrumentation/erlang-elixir' },
+          { text: 'Kotlin', link: '/zh/blackbox/instrumentation/kotlin' },
+          { text: 'Ruby', link: '/zh/blackbox/instrumentation/ruby' },
+          { text: 'Rust', link: '/zh/blackbox/instrumentation/rust' },
+          { text: 'Swift', link: '/zh/blackbox/instrumentation/swift' },
+        ],
+      },
+    ],
+  },
+  {
+    text: '浏览器与 AI 框架',
     items: [
       { text: 'OpenCode', link: '/zh/blackbox/opencode' },
       { text: 'LangChain', link: '/zh/blackbox/langchain' },

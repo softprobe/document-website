@@ -61,6 +61,8 @@ When a Softprobe SDK sends scores, set `SOFTPROBE_BASE_URL` to its API base, suc
 
 ### Configure the OBI exporter
 
+[Set up OBI for your service](/en/blackbox/instrumentation/obi) to configure process selection, trace propagation, and optional body capture.
+
 In OBI Config v2, reference the full endpoint explicitly in `obi.yaml`. For Managed Cloud, add the `Authorization` header shown below. For a local workspace in `AUTH_MODE=local`, omit the `headers` list.
 
 ```yaml

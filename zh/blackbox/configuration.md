@@ -59,7 +59,9 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 
 使用 Softprobe SDK 上报评分时，将 `SOFTPROBE_BASE_URL` 设为 API 基础地址，例如托管云的 `https://explorer.softprobe.ai/api/thelake`。Trace 上报地址通过 OTLP 设置单独配置。
 
-### 配置 OBI exporter
+### 配置 OBI exporter {#configure-the-obi-exporter}
+
+参见 [OBI 埋点指南](/zh/blackbox/instrumentation/obi)，配置进程选择、trace 上下文传递和可选消息体采集。
 
 OBI Config v2 需要在 `obi.yaml` 中显式引用完整的上报地址。接入托管云时，添加下方的 `Authorization` 请求头。使用 `AUTH_MODE=local` 的本机工作区时，省略 `headers` 列表。
 
