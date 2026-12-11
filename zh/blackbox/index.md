@@ -9,7 +9,7 @@ title: Softprobe Blackbox
 会话出问题时，从用户看到的内容入手，沿着证据找到问题对应的具体调用。
 
 - **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
-- **沿用现有的 OpenTelemetry 配置。** 通过 OTLP 直接上报 trace 和日志，或由 Collector 转发。Blackbox 用 `session.id` 将相关活动归入同一个会话，用 trace ID 关联跨服务调用。
+- **沿用现有工具。** 用已有的 OpenTelemetry 埋点通过 OTLP 直接上报 trace 和日志，或由 Collector 转发。使用 DuckDB 查询 DuckLake 中的数据，也可将结果导出为 Parquet，交给 Spark 或 Trino 分析。
 - **保留曾因成本而舍弃的证据。** 为了控制存储成本，团队会对 trace 采样或丢弃消息体，有时也会丢掉排查所需的关键细节。Blackbox 借助 [thelake](https://github.com/softprobe/thelake) 的压缩 Parquet 存储，降低大规模保留完整 HTTP 消息体、模型消息和工具结果的成本。
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
