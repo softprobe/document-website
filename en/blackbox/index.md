@@ -10,6 +10,15 @@ When a user session goes wrong, start with what the user saw and follow it to th
 
 The **Trajectory** shows what happened in order. The **Session Graph** shows how browser actions, agent steps, and backend calls connect, so you can open the exact response behind a failure. Blackbox stores captured payloads in compressed Parquet so complete sessions are practical to keep and investigate later.
 
+## Watch a session in Explorer {#watch-a-session-in-explorer}
+
+Follow a flight search from the traveler's browser to the airline's response. The recording shows what the traveler saw, Trajectory exposes the model's input and tool results, and Session Graph opens the HTTP request and response behind the search.
+
+<video controls playsinline preload="none" poster="/videos/blackbox/session-walkthrough.webp" aria-label="Blackbox flight-search walkthrough" style="display: block; width: 100%; height: auto; border-radius: 8px;">
+  <source src="/videos/blackbox/session-walkthrough.mp4" type="video/mp4">
+  <track kind="captions" src="/videos/blackbox/session-walkthrough.en.vtt" srclang="en" label="English" default>
+</video>
+
 ## Start here
 
 1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.

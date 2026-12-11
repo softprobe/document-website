@@ -10,6 +10,15 @@ title: Softprobe Blackbox
 
 **Trajectory** 按顺序呈现会话中的活动。**Session Graph** 展示浏览器操作、Agent 步骤与后端调用之间的关联，帮助你打开故障背后的具体响应。Blackbox 使用压缩的 Parquet 格式保存采集内容，便于长期保留完整会话并在需要时回查。
 
+## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
+
+跟踪一次航班搜索，从旅客的浏览器操作一直看到航空公司的响应。浏览器回放还原旅客看到的内容，Trajectory 展示模型输入和工具结果，Session Graph 则呈现这次搜索背后的 HTTP 请求与响应。
+
+<video controls playsinline preload="none" poster="/videos/blackbox/session-walkthrough.webp" aria-label="Blackbox 航班搜索演示" style="display: block; width: 100%; height: auto; border-radius: 8px;">
+  <source src="/videos/blackbox/session-walkthrough.mp4" type="video/mp4">
+  <track kind="captions" src="/videos/blackbox/session-walkthrough.zh.vtt" srclang="zh" label="中文" default>
+</video>
+
 ## Blackbox 能做什么
 
 - **用 Explorer 里的一条提示完成安装** — 粘贴到编码 Agent（Cursor、Claude Code、Codex 或 OpenCode）

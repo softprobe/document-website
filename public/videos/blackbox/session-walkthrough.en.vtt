@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.467
+Web Replay
+See the flight search and booking as the traveler saw them.
+
+00:00:05.467 --> 00:00:10.050
+Trajectory
+Inspect the model input and the flight-search tool's results.
+
+00:00:10.050 --> 00:00:12.200
+The failed travel_prepare call shows the error returned to the agent.
+
+00:00:12.200 --> 00:00:17.100
+Session Graph
+Follow the travel_search tool into the backend flight-search call.
+
+00:00:17.100 --> 00:00:20.233
+Open the HTTP request and response to see what the airline returned.
