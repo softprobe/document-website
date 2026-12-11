@@ -18,7 +18,7 @@ title: 快速开始
 
 首次启动会使用系统 CA 证书，通过 HTTPS 下载 DuckDB 的 HTTPFS 和 SQLite 扩展。
 
-打开[本机的 Explorer](http://127.0.0.1:8090)。将已埋点应用的遥测发送到 `http://127.0.0.1:4318`（OTLP/HTTP）或 `127.0.0.1:4317`（OTLP/gRPC）。默认回环地址提供无需登录的单个工作区。用 `./bin/blackbox sessions search` 在终端查询会话，或让 MCP 客户端连接 `http://127.0.0.1:8090/mcp`。
+打开[本机的 Explorer](http://127.0.0.1:8090)，或将编码 Agent 连接到 `http://127.0.0.1:8090/mcp`。两者都使用无需登录的本机工作区。将已埋点应用的遥测发送到 `http://127.0.0.1:4318`（OTLP/HTTP）或 `127.0.0.1:4317`（OTLP/gRPC）。
 
 命令示例和连接配置见 [CLI 与配置](/zh/blackbox/cli)。如需使用 PostgreSQL Catalog 运行 `serve`，参见[自托管 Blackbox](/zh/blackbox/self-hosting)。
 

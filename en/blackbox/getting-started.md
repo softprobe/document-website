@@ -18,7 +18,7 @@ Unpack `blackbox-linux-amd64.tar.gz` from the artifact and run this command from
 
 The first start downloads DuckDB's HTTPFS and SQLite extensions over HTTPS, using your system CA certificates.
 
-Open [Explorer on your machine](http://127.0.0.1:8090). Send telemetry from an instrumented app to `http://127.0.0.1:4318` for OTLP/HTTP or `127.0.0.1:4317` for OTLP/gRPC. The local loopback endpoints use a single workspace without sign-in. Run `./bin/blackbox sessions search` to query it from your terminal, or connect an MCP client to `http://127.0.0.1:8090/mcp`.
+Open [Explorer on your machine](http://127.0.0.1:8090) or connect your coding agent to `http://127.0.0.1:8090/mcp`. Both use the local workspace without sign-in. Send telemetry from an instrumented app to `http://127.0.0.1:4318` for OTLP/HTTP or `127.0.0.1:4317` for OTLP/gRPC.
 
 See [CLI and configuration](/en/blackbox/cli) for command examples and connection profiles, or [Self-host Blackbox](/en/blackbox/self-hosting) to run `serve` with a PostgreSQL catalog.
 
