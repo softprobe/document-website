@@ -20,6 +20,8 @@ title: 快速开始
 
 打开[本机的 Explorer](http://127.0.0.1:8090)，或将编码 Agent 连接到 `http://127.0.0.1:8090/mcp`。两者都使用无需登录的本机工作区。将已埋点应用的遥测发送到 `http://127.0.0.1:4318`（OTLP/HTTP）或 `127.0.0.1:4317`（OTLP/gRPC）。
 
+接入自己的应用前，可以先[排查一次示例故障](/zh/blackbox/workflows#try-a-failed-checkout)，打开第一条 trace。
+
 命令示例和连接配置见 [CLI 与配置](/zh/blackbox/cli)。如需使用 PostgreSQL Catalog 运行 `serve`，参见[自托管 Blackbox](/zh/blackbox/self-hosting)。
 
 ## 通过编码 Agent 接入托管云端

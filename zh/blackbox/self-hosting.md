@@ -26,10 +26,11 @@ query:
 ```bash
 CONFIG_FILE=/absolute/path/to/blackbox.yaml \
   AUTH_MODE=local \
-  SOFTPROBE_LISTEN_ADDR=127.0.0.1:8090 \
+  SOFTPROBE_LISTEN_ADDR=off \
+  SOFTPROBE_BLACKBOX_UI_LISTEN_ADDR=127.0.0.1:8090 \
   ./bin/blackbox serve --roles all
 ```
 
-在浏览器打开 `http://127.0.0.1:8090` 访问 Explorer，通过 `http://127.0.0.1:8090/mcp` 连接 MCP，并将 OTLP/HTTP trace exporter 指向 `http://127.0.0.1:8090/v1/traces`。这三个地址使用同一个 HTTP 监听端口。
+此示例只启用 Blackbox 的 HTTP 监听端口。在浏览器打开 `http://127.0.0.1:8090` 访问 Explorer，通过 `http://127.0.0.1:8090/mcp` 连接 MCP，并将 OTLP/HTTP trace exporter 指向 `http://127.0.0.1:8090/v1/traces`。
 
 SQLite 支持隔离的工作区存储。PostgreSQL 支持隔离或共享的工作区存储。隔离模式为各工作区分配独立的 Parquet 存储位置。`AUTH_MODE=local` 用于本机回环地址上的免登录单工作区访问。如需从网络访问，请配置 Supabase 项目与 `AUTH_MODE=supabase`，并使用 HTTPS。将 CLI 连接到托管实例的步骤见[保存连接配置](/zh/blackbox/cli#save-a-connection-profile)。

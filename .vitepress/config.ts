@@ -304,6 +304,7 @@ const agentQaSidebarEn = [
     items: [
       { text: 'What is Blackbox', link: '/en/blackbox/' },
       { text: 'Quick start', link: '/en/blackbox/getting-started' },
+      { text: 'Blackbox how-tos', link: '/en/blackbox/workflows' },
       { text: 'CLI and configuration', link: '/en/blackbox/cli' },
       { text: 'Self-hosting', link: '/en/blackbox/self-hosting' },
       { text: 'End-to-end session tracing', link: '/en/blackbox/end-to-end-session-tracing' },
@@ -387,6 +388,7 @@ const agentQaSidebarZh = [
     items: [
       { text: '什么是 Blackbox', link: '/zh/blackbox/' },
       { text: '快速开始', link: '/zh/blackbox/getting-started' },
+      { text: 'Blackbox 操作指南', link: '/zh/blackbox/workflows' },
       { text: 'CLI 与配置', link: '/zh/blackbox/cli' },
       { text: '自托管', link: '/zh/blackbox/self-hosting' },
       { text: '概念', link: '/zh/blackbox/concepts' },

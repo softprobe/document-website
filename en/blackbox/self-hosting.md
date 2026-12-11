@@ -26,11 +26,12 @@ Give the Blackbox process write access to the warehouse directory and restrict a
 ```bash
 CONFIG_FILE=/absolute/path/to/blackbox.yaml \
   AUTH_MODE=local \
-  SOFTPROBE_LISTEN_ADDR=127.0.0.1:8090 \
+  SOFTPROBE_LISTEN_ADDR=off \
+  SOFTPROBE_BLACKBOX_UI_LISTEN_ADDR=127.0.0.1:8090 \
   ./bin/blackbox serve --roles all
 ```
 
-Open `http://127.0.0.1:8090` for Explorer, use `http://127.0.0.1:8090/mcp` for MCP, and point OTLP/HTTP trace exporters at `http://127.0.0.1:8090/v1/traces`. This command serves all three on the same HTTP listener.
+This example uses only the Blackbox HTTP listener. Open `http://127.0.0.1:8090` for Explorer, use `http://127.0.0.1:8090/mcp` for MCP, and point OTLP/HTTP trace exporters at `http://127.0.0.1:8090/v1/traces`.
 
 The server accepts SQLite with isolated workspace storage, or PostgreSQL with isolated or shared workspace storage. Isolated storage gives each workspace its own Parquet location. Use `AUTH_MODE=local` on loopback for single-workspace access without sign-in. For network access, configure `AUTH_MODE=supabase` with your Supabase project and serve the endpoint over HTTPS. See [CLI and configuration](/en/blackbox/cli#save-a-connection-profile) to connect the CLI to a hosted instance.
 

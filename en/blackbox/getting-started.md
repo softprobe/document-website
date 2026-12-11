@@ -20,6 +20,8 @@ The first start downloads DuckDB's HTTPFS and SQLite extensions over HTTPS, usin
 
 Open [Explorer on your machine](http://127.0.0.1:8090) or connect your coding agent to `http://127.0.0.1:8090/mcp`. Both use the local workspace without sign-in. Send telemetry from an instrumented app to `http://127.0.0.1:4318` for OTLP/HTTP or `127.0.0.1:4317` for OTLP/gRPC.
 
+[Investigate a sample failure](/en/blackbox/workflows#try-a-failed-checkout) to open your first trace before instrumenting an app.
+
 See [CLI and configuration](/en/blackbox/cli) for command examples and connection profiles, or [Self-host Blackbox](/en/blackbox/self-hosting) to run `serve` with a PostgreSQL catalog.
 
 ## Connect to Managed Cloud with a coding agent
