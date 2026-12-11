@@ -21,6 +21,12 @@ title: Softprobe Blackbox
   <track kind="captions" src="/videos/blackbox/session-walkthrough.zh.vtt" srclang="zh" label="中文" default>
 </video>
 
+## 沿用现有工具 {#use-your-existing-tools}
+
+- **继续使用现有的 OpenTelemetry 配置。** 保留当前的 SDK 和 exporter，将 Blackbox 作为另一个 OTLP 目的地接收 trace 与日志。[OpenTelemetry Collector pipeline](https://opentelemetry.io/docs/collector/architecture/#exporters)
+- **继续使用 Grafana。** 通过兼容的查询 API，使用 Grafana 的 Tempo 和 Loki 数据源查看 Blackbox 中的 trace 与日志。[Loki 与 Tempo 兼容性](https://github.com/softprobe/thelake/tree/main/docs/compat)
+- **接入现有分析工具。** 有权访问 DuckLake Catalog 时，可以用 DuckDB 查询会话数据，并将结果导出为 Parquet，交给 Apache Spark 或 Trino 等引擎分析。[使用 DuckDB 查询 DuckLake](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [导出为 Parquet](https://duckdb.org/docs/stable/guides/file_formats/parquet_export)
+
 ## Blackbox 能做什么
 
 - **用 Explorer 里的一条提示完成安装** — 粘贴到编码 Agent（Cursor、Claude Code、Codex 或 OpenCode）

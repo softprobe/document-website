@@ -21,6 +21,12 @@ Follow a flight search from the traveler's browser to the airline's response. Th
   <track kind="captions" src="/videos/blackbox/session-walkthrough.en.vtt" srclang="en" label="English" default>
 </video>
 
+## Use your existing tools {#use-your-existing-tools}
+
+- **Keep your OpenTelemetry setup.** Use your existing SDKs and add Blackbox as an OTLP destination for traces and logs alongside the exporters you already run. [OpenTelemetry Collector pipelines](https://opentelemetry.io/docs/collector/architecture/#exporters)
+- **Keep using Grafana.** Explore Blackbox traces and logs with Grafana's Tempo and Loki data sources through the compatible query APIs. [Loki and Tempo compatibility](https://github.com/softprobe/thelake/tree/main/docs/compat)
+- **Use your analytics stack.** With access to your DuckLake catalog, query session data in DuckDB. Export the results as Parquet for analysis in engines such as Apache Spark or Trino. [Query DuckLake with DuckDB](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [Export to Parquet](https://duckdb.org/docs/stable/guides/file_formats/parquet_export)
+
 ## Start here
 
 1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.
