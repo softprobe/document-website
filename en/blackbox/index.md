@@ -12,7 +12,7 @@ Blackbox connects browser frontends ([`@softprobe/web-record`](/en/blackbox/refe
 
 1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.
 2. **[Start with a coding agent](/en/ui-testing/agent-quickstart).** Pick a one-sentence prompt by task (UI testing, API tracing, or AI agent observability).
-3. **[CLI and configuration](/en/blackbox/cli).** Query sessions, save replay cases, and switch between server profiles.
+3. **[CLI and configuration](/en/blackbox/cli).** Query sessions and switch between server profiles.
 4. **[Self-host Blackbox](/en/blackbox/self-hosting).** Use the same executable as a server with a PostgreSQL catalog.
 5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
 6. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.

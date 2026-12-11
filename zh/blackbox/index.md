@@ -30,7 +30,7 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 
 1. **[快速开始](/zh/blackbox/getting-started)。** 在本机启动 Blackbox 可执行文件，或将应用连接到托管云端。
 2. **[用编码 Agent 快速开始](/zh/ui-testing/agent-quickstart)。** 按任务类型选择一句话指令（UI 测试、API 追踪或 AI Agent 观测）。
-3. **[CLI 与配置](/zh/blackbox/cli)。** 查询会话、保存回放用例与切换服务连接。
+3. **[CLI 与配置](/zh/blackbox/cli)。** 查询会话与切换服务连接。
 4. **[自托管 Blackbox](/zh/blackbox/self-hosting)。** 用同一个可执行文件启动使用 PostgreSQL Catalog 的服务。
 5. **[OpenCode 安装](/zh/blackbox/opencode)。** 插件、凭证与排障。
 6. **[LangChain 安装](/zh/blackbox/langchain)。** Callback Handler（Python / TypeScript）。

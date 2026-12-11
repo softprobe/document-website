@@ -4,13 +4,13 @@ title: Blackbox CLI 与配置
 
 # Blackbox CLI 与配置
 
-使用同一个 `blackbox` 可执行文件启动服务、发送遥测、查询会话和回放请求。一个服务进程提供 OTLP 接收、Explorer、查询 API 与 MCP。
+使用同一个 `blackbox` 可执行文件启动服务、启动已埋点的应用和查询采集到的遥测。一个服务进程提供 OTLP 接收、Explorer、查询 API 与 MCP。
 
 | 我想做什么 | 命令 | 运行方式 |
 | --- | --- | --- |
 | 在本机采集会话 | `blackbox up` | 在回环地址启动服务，使用 SQLite 和本地文件存储。 |
 | 在自己管理的服务器上运行 Blackbox | `blackbox serve --roles all` | 启动同一组服务，由部署者配置存储、监听地址和鉴权。参见[自托管 Blackbox](/zh/blackbox/self-hosting#run-one-server-with-postgresql)。 |
-| 查询会话或回放请求 | `blackbox sessions`、`traces`、`logs`、`pull`、`replay` | 在工作站或 CI 运行。查询和 `pull` 连接已启动的服务。默认由 CLI 执行回放。 |
+| 查看采集到的遥测 | `blackbox sessions`、`blackbox traces`、`blackbox logs` | 从工作站或 CI 连接已启动的 Blackbox 服务。 |
 | 连接编码 Agent | `blackbox mcp` 或服务的 `/mcp` URL | `blackbox mcp` 将 stdio 客户端连接到选定的服务。HTTP 客户端可直接连接 `/mcp`。 |
 
 未指定子命令时，`blackbox` 会启动 `serve`。如需免配置启动本机实例，请明确运行 `blackbox up`。如果可执行文件未加入 `PATH`，可在解压目录中使用 `./bin/blackbox`。
@@ -24,15 +24,11 @@ title: Blackbox CLI 与配置
 | 搜索会话、查看会话或获取浏览器录制 | `blackbox sessions search`、`blackbox sessions get SESSION_ID`、`blackbox sessions recording SESSION_ID` |
 | 搜索 trace 或查看单条 trace | `blackbox traces search --service checkout`、`blackbox traces get TRACE_ID` |
 | 使用 LogQL 查询日志 | `blackbox logs search --query '{service_name="checkout"}'` |
-| 将 trace 保存为回放用例 | `blackbox pull TRACE_ID --name checkout-smoke` |
-| 在测试实例中回放用例 | `blackbox replay .blackbox/cases/checkout-smoke.yaml --target http://127.0.0.1:8080` |
 | 启动 stdio MCP 连接 | `blackbox --profile local mcp` |
 
-将 `SESSION_ID` 和 `TRACE_ID` 替换为查询结果中的 ID。查询、连接配置、下载用例与回放命令支持 `--json`，便于脚本读取。使用 `blackbox COMMAND --help` 查看具体参数。
+将 `SESSION_ID` 和 `TRACE_ID` 替换为查询结果中的 ID。查询与连接配置命令支持 `--json`，便于脚本读取。使用 `blackbox COMMAND --help` 查看具体参数。
 
 `blackbox run` 会将 OTLP 设置传给子进程。已使用 OpenTelemetry SDK 的应用可选用 `--agent otel`。默认的 `auto` 模式也会尝试为 Java 命令挂载 Java Agent。在 Linux 上可用 `--agent obi` 显式挂载 OBI。下载的 Agent 缓存于 `~/.blackbox/agents`。如果使用其他接收地址，传入 `--otlp-endpoint`。
-
-`pull` 从选定的 Blackbox 服务读取 trace，并在当前工作目录的 `.blackbox/cases` 中保存可移植的 YAML 用例。使用 `--dir` 可指定其他目录。`replay` 将保存的请求发送到 `--target`，并与用例中的预期结果对比。使用 `--via-server` 可由选定的 Blackbox 服务执行回放。
 
 ## 配置放在哪里
 
