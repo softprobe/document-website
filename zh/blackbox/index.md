@@ -6,13 +6,11 @@ title: Softprobe Blackbox
 
 **面向 AI Agent、Web 应用和后端服务的端到端全保真会话追踪。**
 
-用户会话出问题时，从用户看到的画面入手，沿着会话找到失败的请求。在 [Softprobe Explorer](https://explorer.softprobe.ai) 中回看浏览器操作，查看模型输入与生成内容，并沿着工具调用检查后端 trace 中完整的 HTTP 请求体与响应体。
+会话出问题时，从用户看到的内容入手，沿着证据找到问题对应的具体调用。
 
-保留现有兼容 OpenTelemetry 的埋点，通过 OTLP 直接上报 trace 和日志，也可以由 Collector 转发。Blackbox 用 `session.id` 把同一次用户操作过程归入一个会话，用 trace ID 在 Session Graph 中连接跨服务调用。
-
-排查问题时，关键线索往往藏在请求体或模型响应中。大规模保留这些细节可能带来高昂的成本，因此许多追踪工具会对 trace 采样或省略消息体。Blackbox 构建于开源实时数据湖 [thelake](https://github.com/softprobe/thelake) 之上，借助压缩的 Parquet 降低全保真会话的存储成本。
-
-**Trajectory** 按顺序呈现会话中的活动。**Session Graph** 关联浏览器操作、Agent 步骤与后端调用。即使几天后再回查，也能沿着各个已接入追踪的环节找到证据，打开故障背后的具体响应。
+- **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
+- **沿用现有的 OpenTelemetry 配置。** 通过 OTLP 直接上报 trace 和日志，或由 Collector 转发。Blackbox 用 `session.id` 将相关活动归入同一个会话，用 trace ID 关联跨服务调用。
+- **保留曾因成本而舍弃的证据。** 为了控制存储成本，团队会对 trace 采样或丢弃消息体，有时也会丢掉排查所需的关键细节。Blackbox 借助 [thelake](https://github.com/softprobe/thelake) 的压缩 Parquet 存储，降低大规模保留完整 HTTP 消息体、模型消息和工具结果的成本。
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
 
