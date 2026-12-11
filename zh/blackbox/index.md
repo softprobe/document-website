@@ -8,7 +8,9 @@ title: Softprobe Blackbox
 
 用户会话出问题时，从用户看到的画面入手，沿着会话找到失败的请求。在 [Softprobe Explorer](https://explorer.softprobe.ai) 中回看浏览器操作，查看模型输入与生成内容，并沿着工具调用检查后端 trace 中完整的 HTTP 请求体与响应体。
 
-**Trajectory** 按顺序呈现会话中的活动。**Session Graph** 展示浏览器操作、Agent 步骤与后端调用之间的关联，帮助你打开故障背后的具体响应。Blackbox 使用压缩的 Parquet 格式保存采集内容，便于长期保留完整会话并在需要时回查。
+排查问题时，关键线索往往藏在请求体或模型响应中。大规模保留这些细节可能带来高昂的成本，因此许多追踪工具会对 trace 采样或省略消息体。Blackbox 构建于开源实时数据湖 [thelake](https://github.com/softprobe/thelake) 之上，借助压缩的 Parquet 降低全保真会话的存储成本。
+
+**Trajectory** 按顺序呈现会话中的活动。**Session Graph** 关联浏览器操作、Agent 步骤与后端调用。即使几天后再回查，也能沿着各个已接入追踪的环节找到证据，打开故障背后的具体响应。
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
 
