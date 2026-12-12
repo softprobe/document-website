@@ -6,16 +6,32 @@ title: Kotlin 的 OpenTelemetry 埋点
 
 ## 配置上报
 
-Kotlin Multiplatform 项目可使用仍在开发中的 OpenTelemetry Kotlin SDK。在 SDK DSL 的 `tracerProvider { export { ... } }` 内添加 `batchSpanProcessor(otlpHttpSpanExporter { })`，让 exporter 读取已配置的地址。[官方 SDK 指南](https://opentelemetry.io/docs/languages/kotlin/configuration/)
+使用 OpenTelemetry Kotlin SDK 0.10.0 的常规模式。在初始化 SDK 的模块中添加此版本的 `io.opentelemetry.kotlin:core`、`implementation` 和 `exporters-otlp`。SDK API 仍处于实验阶段。[官方 SDK 配置](https://opentelemetry.io/docs/languages/kotlin/getting-started/)
 
-为目标服务配置 [Blackbox OTLP 地址](/zh/blackbox/instrumentation/#set-the-otlp-destination)。既可以直接上报，也可以先发送给 Collector，由它转发到 Blackbox。
+配置 OTLP/HTTP protobuf 和 Blackbox 采集密钥。Exporter 使用 OTLP 基础地址，并自动添加 `/v1/traces`。[Blackbox OTLP 设置](/zh/blackbox/instrumentation/#set-the-otlp-destination)
+
+```kotlin
+val otel = createOpenTelemetry {
+    serviceName = "travel-ota"
+    tracerProvider {
+        export {
+            batchSpanProcessor(otlpHttpSpanExporter {
+                endpoint = otlpBaseUrl
+                headers = { mapOf("Authorization" to "Bearer $ingestionKey") }
+            })
+        }
+    }
+}
+```
+
+[Kotlin SDK Travel OTA 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/kotlin-sdk)在已发布的 `v3.0.0-rc.5-classic-kotlin` JVM 服务中运行此 SDK。它将已存储的会话与实际浏览器流程对比，检查获准采集并脱敏的 Kotlin REST 消息体，以及关联的支付授权和出票调用。Android、iOS 和 Kotlin/JS 各有自己的运行时配置。
 
 ## 添加会话 ID 和可选消息体
 
 在请求中取得应用的会话或对话 ID 后，给 span 添加属性。如果是自己创建的 span，请在它结束前设置。可选消息体属性仅用于应用已采集且允许保留的内容。[会话和消息体格式](/zh/blackbox/instrumentation/session-attributes)
 
 ```kotlin
-val span = tracer.startSpan("review-credit")
+val span = tracer.startSpan("POST /api/flights/book", parentContext, SpanKind.SERVER)
 try {
     span.setStringAttribute("session.id", sessionId)
     // Optional. These are approved, serialized JSON strings.
