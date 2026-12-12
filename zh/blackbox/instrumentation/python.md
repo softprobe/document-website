@@ -44,4 +44,6 @@ opentelemetry-bootstrap -a install
 opentelemetry-instrument python app.py
 ```
 
+启动器会采集 HTTP 和库调用遥测。在 demo-ota v3.0.0 的 Python Agent 服务中，启动器采集到了请求和 HTTPX 元数据。仅使用启动器的演示运行缺少审核和支付的服务端 span 关联。使用上面的处理函数代码附加已获准采集的 HTTP 消息体，使用 [Travel OTA Agent 采集配置](/zh/blackbox/end-to-end-session-tracing#build-the-capture-fixes-for-v3-0-0)采集模型消息和工具结果。
+
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。
