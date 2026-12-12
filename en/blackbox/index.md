@@ -48,7 +48,7 @@ S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. 
 1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.
 2. **[Connect a coding agent](/en/blackbox/coding-agent-skills).** Find a session and follow its spans and payloads.
 3. **[Blackbox how-tos](/en/blackbox/workflows).** Follow a failed request from first capture to investigation and sharing.
-4. **[Self-host Blackbox](/en/blackbox/self-hosting).** Use the same executable as a server with a PostgreSQL catalog.
+4. **[Self-host Blackbox](/en/blackbox/self-hosting).** Run Blackbox on Kubernetes, on a server, or with Docker Compose.
 5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
 6. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
 

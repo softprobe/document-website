@@ -4,7 +4,17 @@ title: 自托管 Blackbox
 
 # 自托管 Blackbox
 
-在本机开发时，使用 [`blackbox up`](/zh/blackbox/getting-started#run-on-your-machine)。需要自定义存储并将 Blackbox 作为服务运行时，使用 `blackbox serve`。两种方式均由单个进程提供 Explorer、遥测接收、查询 API 和 MCP。
+在自己的基础设施上运行 Blackbox，将录制的会话保存在自己管理的存储中。每种部署都提供 Explorer、遥测接收、查询 API 和 MCP。
+
+## 选择部署方式 {#choose-a-deployment}
+
+| 运行环境 | 部署方式 |
+| --- | --- |
+| Kubernetes | [使用 Helm 安装](/zh/blackbox/install-helm)。使用 SQLite 运行单个 Pod，或使用 PostgreSQL 独立扩缩各个工作负载。 |
+| 自己管理的服务器 | [使用 PostgreSQL 运行单个服务](#run-one-server-with-postgresql)。使用 Blackbox 可执行文件和持久化 Parquet 目录。 |
+| 本地容器环境 | [使用 Docker Compose 运行 Explorer](#run-explorer-with-docker-compose)。同时启动 Explorer、PostgreSQL 和遥测服务。 |
+
+如果想用可执行文件在本机试用，请参见[在本机运行 Blackbox](/zh/blackbox/getting-started#run-on-your-machine)。
 
 ## 使用 PostgreSQL 运行单个服务 {#run-one-server-with-postgresql}
 
@@ -36,3 +46,113 @@ CONFIG_FILE=/absolute/path/to/blackbox.yaml \
 `AUTH_MODE=local` 下，应用可直接上报遥测，用户无需登录即可访问 Explorer 和 MCP。如需通过网络向团队提供服务，请配置 Supabase 项目与 `AUTH_MODE=supabase`，并使用 HTTPS。通过终端连接已启用鉴权的实例，参见[保存连接配置](/zh/blackbox/configuration#save-a-connection-profile)。
 
 SQLite 支持隔离的工作区存储。PostgreSQL 支持隔离或共享的工作区存储。隔离模式为各工作区分配独立的 Parquet 存储位置。
+
+## 使用 Docker Compose 运行 Explorer {#run-explorer-with-docker-compose}
+
+Explorer 仓库提供用于运行本地工作区的 Compose 文件。请在装有 Docker Compose 的机器上运行以下命令。
+
+### 1. 启动本地服务 {#_1-start-the-local-stack}
+
+克隆 Explorer 仓库并启动服务。
+
+```bash
+git clone https://github.com/softprobe/explorer.git
+cd explorer
+docker compose up -d
+```
+
+打开 `http://127.0.0.1:8787`。在 `AUTH_MODE=local` 模式下，Explorer 直接打开工作区，无需登录。
+
+### 2. 发送遥测到本地 Explorer {#_2-send-telemetry-to-your-local-explorer}
+
+将 OpenTelemetry trace exporter 指向本地接收端点。
+
+```bash
+export OTEL_SERVICE_NAME="my-agent"
+export SOFTPROBE_AGENT_NAME="my-agent"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
+```
+
+运行应用或 Agent，然后在 Explorer 中查看采集的会话、span 和 trace。
+
+### 3. 连接本地 MCP {#_3-connect-local-mcp}
+
+将编码 Agent 连接到 `http://127.0.0.1:8787/mcp`。如果使用 OpenCode，请在项目目录中运行命令，将 MCP 服务器写入项目配置。
+
+::: code-group
+
+```bash [Claude Code]
+claude mcp remove blackbox-local 2>/dev/null; claude mcp add --transport http blackbox-local http://127.0.0.1:8787/mcp
+```
+
+```bash [Codex]
+codex mcp add blackbox-local --url http://127.0.0.1:8787/mcp
+```
+
+```json [Cursor]
+{
+  "mcpServers": {
+    "blackbox-local": {
+      "url": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+```json [Antigravity]
+{
+  "mcpServers": {
+    "blackbox-local": {
+      "url": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+```bash [OpenCode]
+opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
+```
+
+```json [VS Code / Copilot]
+{
+  "servers": {
+    "blackbox-local": {
+      "type": "http",
+      "url": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+```json [Gemini CLI]
+{
+  "mcpServers": {
+    "blackbox-local": {
+      "httpUrl": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+```json [Windsurf]
+{
+  "mcpServers": {
+    "blackbox-local": {
+      "serverUrl": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+:::
+
+在 `AUTH_MODE=local` 模式下，Agent 无需登录即可使用 MCP。让它调用 `search_sessions` 来验证连接。
+
+## 验证安装 {#confirm-your-installation}
+
+发送一条应用 trace，在 Explorer 中打开，再通过 MCP 读取。重启后，确认这条 trace 仍可查看。参见[验证自托管工作区](/zh/blackbox/how-to/verify-self-hosting)。
+
+## 使用托管云 {#use-managed-cloud}
+
+如需托管存储和团队共享工作区，请[将应用接入托管云](/zh/blackbox/getting-started#connect-an-app-to-managed-cloud)。

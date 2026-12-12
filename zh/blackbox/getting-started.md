@@ -195,4 +195,4 @@ opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
 
 ## 在自己的基础设施上运行服务 {#self-host}
 
-如需在自己的基础设施上长期采集会话，参见[自托管 Blackbox](/zh/blackbox/self-hosting)。示例从回环地址上的单个工作区开始，使用持久化 PostgreSQL Catalog 和 Parquet 存储。部署给团队使用时，再配置鉴权。
+如需在自己的基础设施上持续采集会话，请根据 Kubernetes、单台服务器或本地容器环境[选择自托管部署方式](/zh/blackbox/self-hosting)。

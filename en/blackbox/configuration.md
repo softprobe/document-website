@@ -11,7 +11,8 @@ title: Blackbox configuration
 | Local data or ports | Pass flags to `blackbox up`. Defaults are `~/.blackbox`, `127.0.0.1:8090` for Explorer, API, and MCP, `127.0.0.1:4318` for OTLP/HTTP, and `127.0.0.1:4317` for OTLP/gRPC. |
 | The server that terminal queries or the stdio bridge connect to | Save a profile in `~/.blackbox/config.toml` with `blackbox login`. Select it with `blackbox use` or override it for one command with `--profile` or `--url`. |
 | Where your app sends telemetry | Configure its OpenTelemetry exporter, or launch it with `blackbox run`. For default local OTLP/HTTP, use the base URL `http://127.0.0.1:4318` or the full traces endpoint `http://127.0.0.1:4318/v1/traces`. |
-| Hosted catalog, Parquet warehouse, listener, or auth | Run `blackbox serve` with a YAML file selected by `CONFIG_FILE` and server environment variables. See [the server example](/en/blackbox/self-hosting#run-one-server-with-postgresql). |
+| Catalog, storage, listener, or auth on a server you manage | Run `blackbox serve` with a YAML file selected by `CONFIG_FILE` and server environment variables. See [the server example](/en/blackbox/self-hosting#run-one-server-with-postgresql). |
+| Catalog, storage, or replicas on Kubernetes | Set [Helm values](#helm-values). |
 
 `serve` looks for `config.yaml` in the working directory when `CONFIG_FILE` is unset. If neither is present, it uses its built-in server defaults.
 
@@ -93,3 +94,54 @@ blackbox use local
 `login` saves the server base URL and selects the new profile. `--url` and `--token` override the selected profile for one command. Protect the config file as you would any file containing an access token.
 
 For a hosted app launched with `blackbox run`, set `OTEL_EXPORTER_OTLP_HEADERS` to its ingestion key. If that variable is unset, `blackbox run` forwards the selected profile's token to the exporter.
+
+## Helm values {#helm-values}
+
+The following settings apply when you [install Blackbox with Helm](/en/blackbox/install-helm).
+
+### Catalog and storage {#helm-storage}
+
+| `catalog.type` | Topology | `catalog.workspaceScope` | Requirements |
+| --- | --- | --- | --- |
+| `sqlite` | `all` with one replica | `isolated` | A persistent volume for the catalog, including when you use object storage for Parquet. |
+| `postgres` | `all` or `split` | `isolated` or `shared` | A reachable PostgreSQL database and `catalog.existingSecret` with a `dsn` key. |
+
+| `storage.type` | What to configure |
+| --- | --- |
+| `filesystem` | Let the chart provision a PVC or set `persistence.existingClaim` to an existing PVC. Multiple pods need a shared volume with `persistence.accessMode: ReadWriteMany`. |
+| `s3` | Set `storage.bucket`, `storage.region`, and `storage.existingSecret`. The Secret holds `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and optionally `AWS_SESSION_TOKEN`. Set `storage.endpoint` for a custom S3 endpoint. |
+| `gcs` | Set `storage.bucket` and `storage.existingSecret`. The Secret holds `GCS_HMAC_ACCESS_KEY_ID` and `GCS_HMAC_SECRET`. |
+| `minio` | Set `storage.bucket`, `storage.endpoint`, and `storage.existingSecret` with the S3 credentials. |
+| `azure` | Set `storage.bucket` to the Blob container and `storage.endpoint` to an S3 gateway backed by that container. Set `storage.existingSecret` to the Secret with the gateway's S3 credentials. |
+
+Object storage requires an existing bucket or Blob container. `storage.prefix` sets the prefix for Parquet files in that storage.
+
+### Workloads {#helm-workloads}
+
+`topology: all` uses `roles.all`. `topology: split` uses `roles.query`, `roles.ingest`, `roles.maintenance`, and `roles.session-summary`. Each workload has `replicas` and `resources` settings. The split query workload runs the `query`, `admin`, `mcp`, and `ui` runtime roles together.
+
+The chart omits a split workload and its Service when `replicas` is `0`. Each installation requires at least one replica.
+
+### Services and endpoints {#helm-services}
+
+The chart creates internal `ClusterIP` Services on HTTP port `8090`. The names below use the release name `blackbox`. [Kubernetes Services](https://kubernetes.io/docs/concepts/services-networking/service/#type-clusterip)
+
+| Topology | Service | Traffic |
+| --- | --- | --- |
+| `all` | `blackbox` | Explorer, MCP, queries, workspace administration, and ingestion |
+| `split` | `blackbox-query` | Explorer, MCP, queries, and workspace administration |
+| `split` | `blackbox-ingest` | OTLP/HTTP and score ingestion |
+
+Each Service exposes `GET /health` and `GET /ready`. The split maintenance and session-summary workloads expose these probes on their pods.
+
+| To | Request | Split Service |
+| --- | --- | --- |
+| Open Explorer | `GET /` | Query |
+| Connect MCP | `POST /mcp` | Query |
+| Search recorded telemetry | `POST /v1/sessions/search`, `POST /v1/traces/search`, or `POST /v1/spans/search` | Query |
+| Fetch a record | `GET /v1/sessions/{session_id}`, `GET /v1/traces/{trace_id}`, or `GET /v1/spans/{span_id}` | Query |
+| Run SQL in an isolated workspace | `POST /v1/query/sql` | Query |
+| Send OTLP/HTTP | `POST /v1/traces`, `POST /v1/logs`, or `POST /v1/metrics` | Ingest |
+| Submit a score | `POST /v1/scores` | Ingest |
+
+Explorer uses `GET /api/workspaces` and `GET /api/auth/config` on the query Service. Authenticated MCP uses `/oauth/` and `/.well-known/` on that same Service. [HTTP API examples](/en/blackbox/query/http-api)
