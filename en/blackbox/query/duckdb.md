@@ -4,7 +4,7 @@ title: Query sessions with DuckDB
 
 # Query sessions with DuckDB
 
-Use DuckDB to query the current DuckLake snapshot for a workspace. Capture a session and copy its ID from Explorer before you start.
+Use DuckDB to query the current DuckLake snapshot for a workspace. Capture a session and copy its ID from Explorer before you start. For SQL in the browser, open [Explorer’s built-in SQL page](/en/blackbox/query/explorer#run-sql-in-explorer).
 
 ## Open the catalog
 

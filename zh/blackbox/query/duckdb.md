@@ -4,7 +4,7 @@ title: 用 DuckDB 查询会话
 
 # 用 DuckDB 查询会话
 
-用 DuckDB 查询工作区当前的 DuckLake 快照。先采集一个会话，再从 Explorer 复制会话 ID。
+用 DuckDB 查询工作区当前的 DuckLake 快照。先采集一个会话，再从 Explorer 复制会话 ID。要在浏览器中运行 SQL，请打开 [Explorer 的内置 SQL 页面](/zh/blackbox/query/explorer#run-sql-in-explorer)。
 
 ## 打开 Catalog
 

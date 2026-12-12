@@ -4,12 +4,12 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-客户说：“结账失败了。”打开这次会话，看看客户点了什么、AI Agent 调用了哪个工具、服务器返回了什么。沿着证据就能定位出问题的步骤。
+你还在猜测结账为何失败，下一笔订单就可能已经受到影响。打开 Blackbox 中失败的会话，从客户点击的操作一路追到 AI Agent 的工具调用和服务器返回的完整响应，定位结账出错的具体环节。
 
 **面向 AI Agent、Web 应用和后端服务的端到端全保真会话追踪。**
 
 - **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
-- **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。在 Grafana 中用 TraceQL 和 LogQL 查询 trace 和日志，或用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析开放 Parquet 数据。
+- **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。在内置的 Explorer 中查询会话，在 Grafana 中用 TraceQL 和 LogQL 查询 trace 和日志，或用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析开放 Parquet 数据。
 - **保留曾因成本而舍弃的证据。** 团队为了控制存储成本，会对 trace 采样或丢弃消息体。Blackbox 借助 [thelake](https://github.com/softprobe/thelake) 的压缩 Parquet 存储，可以经济地大规模保留完整 HTTP 消息体、模型消息和工具结果。自托管时，你可以选择将数据存在哪里。
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
@@ -31,6 +31,7 @@ title: Softprobe Blackbox
 
 ## 查询会话 {#query-your-sessions}
 
+- **内置 Explorer。** [在 Softprobe Explorer 中查找会话和运行 SQL](/zh/blackbox/query/explorer)。
 - **Trace 与日志。** [Grafana](/zh/blackbox/query/grafana)、[TraceQL](/zh/blackbox/query/traceql)、[LogQL](/zh/blackbox/query/logql)
 - **DuckLake Catalog。** 使用 [DuckDB](/zh/blackbox/query/duckdb) 直接查询当前表快照。
 - **Parquet 与 Iceberg。** [Spark](/zh/blackbox/query/spark)、[Trino](/zh/blackbox/query/trino)、[ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)

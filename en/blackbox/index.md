@@ -4,12 +4,12 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-A customer says, “Checkout failed.” Open their session to see what they clicked, which tool the AI agent called, and what the server sent back. Follow the evidence to the exact step that failed.
+While you’re guessing why checkout failed, the next sale is already at risk. Blackbox lets you open the failed session and follow the customer’s click through the AI agent’s tool call to the full server response. See exactly where the checkout broke.
 
 **Full-fidelity, end-to-end session tracing for AI agents, web apps, and backend services.**
 
 - **Inspect the full session in [Softprobe Explorer](https://explorer.softprobe.ai).** Replay the browser session, read model inputs and outputs, and trace tool calls into backend traces with full HTTP request and response bodies. Trajectory shows what happened in order. Session Graph shows how the calls connect.
-- **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Explore traces and logs in Grafana with TraceQL and LogQL, or analyze open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
+- **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Query sessions in the built-in Explorer, explore traces and logs in Grafana with TraceQL and LogQL, or analyze open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
 - **Keep the evidence that used to cost too much to store.** Teams sample traces and drop payloads to control storage costs. Blackbox uses [thelake](https://github.com/softprobe/thelake)’s compressed Parquet to make it practical to retain full HTTP bodies, model messages, and tool results at scale. When you self-host, you choose where the evidence lives.
 
 ## Watch a session in Explorer {#watch-a-session-in-explorer}
@@ -31,6 +31,7 @@ The reference rate is 2.3¢ per GB-month for the first 50 TB in US East (N. Virg
 
 ## Query your sessions {#query-your-sessions}
 
+- **Built-in Explorer.** [Find sessions and run SQL in Softprobe Explorer](/en/blackbox/query/explorer).
 - **Traces and logs.** [Grafana](/en/blackbox/query/grafana), [TraceQL](/en/blackbox/query/traceql), [LogQL](/en/blackbox/query/logql)
 - **DuckLake catalog.** [DuckDB](/en/blackbox/query/duckdb) queries the current table snapshot directly.
 - **Parquet and Iceberg.** [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake)
@@ -65,7 +66,7 @@ Existing definitions also appear as labels. Changing a definition creates a new 
 
 For example, label a session's outcome as **Failed** and record `lookup_order` as the expected tool. A failed outcome helps find regression examples; the expected tool gives an evaluation a concrete behavior to check. When testing a new agent run, supply any necessary test data or mocks as part of your own evaluation.
 
-Use the SQL page to query and export score records for your own evaluation workflow. That export contains query results; it does not create a frozen dataset. Review exported data for sensitive content before sharing it.
+Use [Explorer’s SQL page](/en/blackbox/query/explorer#run-sql-in-explorer) to query and export score records for your own evaluation workflow. That export contains query results; it does not create a frozen dataset. Review exported data for sensitive content before sharing it.
 
 ## Other Softprobe products
 
