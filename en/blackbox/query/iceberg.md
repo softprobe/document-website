@@ -10,7 +10,7 @@ Connect an Iceberg engine to a catalog that exposes your Blackbox tables. A comp
 
 1. Identify the workspace’s DuckLake catalog, metadata schema, and warehouse location. Start with one workspace and use read-only engine access scoped to that workspace’s tables and files.
 2. Choose an integration that supports your DuckLake version, table features, and the catalog protocol your engine expects. [DuckIceLake](https://github.com/KellerKev/duckicelake) is one separately deployed REST bridge for PostgreSQL-backed DuckLake. Configure the bridge to publish the workspace’s tables and keep its metadata in sync with DuckLake commits and retention, or use an existing Iceberg catalog integration that serves those tables.
-3. In [Query your sessions](/en/blackbox/#query-your-sessions), open the guide for your engine. Give it the catalog connection and the namespace and table you want to read. For an Iceberg REST integration, use the bridge’s URL and credentials.
+3. Open the [guide for your query engine](/en/blackbox/query/#query-engines). Give it the catalog connection and the namespace and table you want to read. For an Iceberg REST integration, use the bridge’s URL and credentials.
 
 ## Verify a session and its data file
 
