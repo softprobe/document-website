@@ -4,21 +4,17 @@ title: 用 DataFusion 查询会话
 
 # 用 DataFusion 查询会话
 
-使用 DataFusion 在 [Blackbox Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)中查找 span 和 HTTP 状态码。将 `session-123` 换成已采集的会话 ID。
+用 DuckLake Connector 从 DataFusion 查询现有 Catalog 和数据文件。
 
-安装 Python 的 `datafusion` 包，并将快照文件放到 Python 进程能读取的位置。在 Session Context 中注册文件后运行 SQL。
+在 Rust DataFusion 应用中为工作区的 DuckLake Catalog 创建元数据 Provider。对于远程仓库，在运行时注册对象存储。将 Provider 作为 `DuckLakeCatalog` 注册到 `SessionContext` 后，即可查询该 Catalog。
 
-```python
-from datafusion import SessionContext
+将 `ducklake.main.traces` 换成工作区中已注册的表名，将 `session-123` 换成 Explorer 中的会话 ID。
 
-ctx = SessionContext()
-ctx.register_parquet("traces", "traces.parquet")
-ctx.sql("""
+```sql
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM traces
+FROM ducklake.main.traces
 WHERE session_id = 'session-123'
-LIMIT 20
-""").show()
+LIMIT 20;
 ```
 
-[DataFusion 配置参考](https://datafusion.apache.org/python/user-guide/io/parquet.html)
+[DataFusion DuckLake Connector 配置](https://github.com/datafusion-contrib/datafusion-ducklake#reading-a-catalog)

@@ -4,21 +4,17 @@ title: Query sessions with BigQuery
 
 # Query sessions with BigQuery
 
-Use BigQuery to find spans and HTTP status codes in a [Blackbox Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot). Replace `session-123` with a captured session ID.
+Use BigQuery to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
 
-Put the snapshot in a Google Cloud Storage bucket in a location compatible with the BigQuery dataset. Give the querying identity permission to read the files and create an external table.
+Query the workspace’s Iceberg table through the Lakehouse runtime catalog in BigQuery. For an existing Iceberg metadata file on Cloud Storage, you can instead create an Iceberg external table using that metadata URI. Run the query against the BigQuery table after it is registered.
+
+Replace the example table and `session-123` with your table name and the session ID from Explorer.
 
 ```sql
-CREATE EXTERNAL TABLE `my-project.analytics.blackbox_traces`
-OPTIONS (
-  format = 'PARQUET',
-  uris = ['gs://my-bucket/blackbox/traces.parquet']
-);
-
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM `my-project.analytics.blackbox_traces`
+FROM `my-project.analytics.traces`
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-[BigQuery setup and reference](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage)
+[BigQuery Iceberg setup](https://docs.cloud.google.com/bigquery/docs/iceberg-external-tables)

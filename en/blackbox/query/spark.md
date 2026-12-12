@@ -4,17 +4,19 @@ title: Query sessions with Spark
 
 # Query sessions with Spark
 
-Use Spark to find spans and HTTP status codes in a [Blackbox Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot). Replace `session-123` with a captured session ID.
+Use a DuckLake connector to query the existing catalog and files from Spark.
 
-Run this in Spark SQL. The Spark driver and workers need access to the snapshot path. Replace the example path with your shared filesystem or object storage path.
+In Spark 3.x, install the MotherDuck DuckLake connector and configure `com.motherduck.spark.catalog.DuckLakeCatalog` for the workspace catalog. Use the PostgreSQL setup for a self-hosted catalog and give Spark access to the warehouse. Select the connector release that matches your Spark and Scala versions.
+
+Replace `ducklake.main.traces` with the registered table name for your workspace. Replace `session-123` with a session ID from Explorer.
 
 ```sql
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM parquet.`/path/to/traces.parquet`
+FROM ducklake.main.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-For Iceberg table snapshots, configure an Iceberg catalog in Spark and query its registered `catalog.schema.traces` table.
+[Spark DuckLake connector setup](https://github.com/motherduckdb/ducklake-spark#postgres-ducklake-catalog)
 
-[Spark setup and reference](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)
+If your workspace already exposes its tables through Iceberg, [configure Spark’s Iceberg catalog](https://iceberg.apache.org/docs/latest/spark-configuration/) and use its catalog and namespace in the same query.

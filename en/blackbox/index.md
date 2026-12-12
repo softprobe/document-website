@@ -37,11 +37,11 @@ S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. 
 
 - **Built-in Explorer.** [Find sessions and run SQL in Softprobe Explorer](/en/blackbox/query/explorer).
 - **Traces and logs.** [Grafana](/en/blackbox/query/grafana), [TraceQL](/en/blackbox/query/traceql), [LogQL](/en/blackbox/query/logql)
-- **DuckLake catalog.** [DuckDB](/en/blackbox/query/duckdb) queries the current table snapshot directly.
-- **Parquet and Iceberg.** [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake)
-- **More Parquet readers.** [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio), [DataFusion](/en/blackbox/query/datafusion), [Polars](/en/blackbox/query/polars)
+- **Read DuckLake tables.** [DuckDB](/en/blackbox/query/duckdb), [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [DataFusion](/en/blackbox/query/datafusion)
+- **Connect to Iceberg tables.** [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake), [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio)
+- **Analyze in Python.** [Polars](/en/blackbox/query/polars)
 
-Query live tables through the DuckLake catalog or read a [workspace-scoped Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot) through your engine's file or external-table reader. We can help connect your preferred engine to the catalog or publish hourly or nightly table snapshots to an Apache Iceberg catalog.
+A DuckLake client reads the catalog and queries the existing Parquet files in place. Start with [DuckDB](/en/blackbox/query/duckdb) or use a connector that supports your catalog version and storage. For Iceberg engines, we can help connect a catalog integration that exposes your tables. A metadata bridge can reuse the existing files when it supports your table features. [DuckLake clients](https://ducklake.select/docs/stable/#list-of-ducklake-clients) · [Iceberg REST bridge example](https://github.com/KellerKev/duckicelake)
 
 ## Start here
 

@@ -30,21 +30,15 @@ WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-For [self-hosted PostgreSQL catalogs](/en/blackbox/self-hosting), attach with the workspace's catalog schema and warehouse path and give DuckDB read access to both. In shared storage, filter by `workspace_id` as well as `session_id`. Direct catalog access uses your database and storage permissions. [PostgreSQL catalog setup](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md)
+## Connect to a PostgreSQL catalog {#connect-to-a-postgresql-catalog}
 
-## Prepare a Parquet snapshot {#prepare-a-parquet-snapshot}
-
-To query the same session in a Parquet reader, write its committed rows to a file. Run the example against the same catalog and apply the workspace filter when needed. Choose an unused output path.
+For a [self-hosted deployment](/en/blackbox/self-hosting) with PostgreSQL, attach the existing catalog in read-only mode. Open DuckDB with the compatible DuckLake and PostgreSQL extensions installed. Replace the host, database, user, and metadata schema with those for your workspace. Use a read-only database account and configure access to the warehouse files before running a query.
 
 ```sql
-COPY (
-  SELECT session_id, trace_id, span_id, service_name, http_response_status_code,
-         http_request_body, http_response_body
-  FROM blackbox.main.traces
-  WHERE session_id = 'session-123'
-) TO 'traces.parquet' (FORMAT PARQUET);
+LOAD postgres;
+ATTACH 'ducklake:postgres:host=db.example.com dbname=ducklake user=blackbox_reader'
+  AS blackbox (READ_ONLY, METADATA_SCHEMA 'workspace_catalog_schema');
+SHOW ALL TABLES;
 ```
 
-Put this file in storage readable by your engine. Use a DuckLake- or Iceberg-aware reader for table snapshots so catalog metadata can determine which rows are current after compaction or deletion.
-
-[DuckLake catalog options](https://www.ducklake.select/docs/stable/duckdb/usage/choosing_a_catalog_database)
+Run the same session query against the `traces` table shown by `SHOW ALL TABLES`. In a shared warehouse, filter by `workspace_id` as well as `session_id`. DuckLake uses the catalog to resolve the active table snapshot and read the existing files in place. [PostgreSQL catalog setup](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [DuckLake connection options](https://www.ducklake.select/docs/stable/duckdb/usage/connecting)

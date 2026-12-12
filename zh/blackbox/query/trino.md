@@ -4,17 +4,19 @@ title: 用 Trino 查询会话
 
 # 用 Trino 查询会话
 
-可以通过已发布的 Iceberg 快照查询 Catalog，或[准备 Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)后查询文件。将 `session-123` 换成已采集的会话 ID。
+用 DuckLake Connector 从 Trino 查询现有 Catalog 和数据文件。
 
-对于 Iceberg 快照，将 Trino 的 Iceberg Connector 指向快照发布到的 Catalog。示例中 Trino Catalog 名为 `iceberg`，命名空间为 `blackbox`。
+选择支持你的 Trino 版本、DuckLake Catalog 版本和表 Schema 的 DuckLake Connector。为工作区配置 Catalog 连接和存储访问权限，并在查询中使用 Trino 配置中的 Catalog 名称。
+
+将 `ducklake.main.traces` 换成工作区中已注册的表名，将 `session-123` 换成 Explorer 中的会话 ID。
 
 ```sql
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM iceberg.blackbox.traces
+FROM ducklake.main.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-对于 Parquet 文件，在能读取文件的 Trino Hive Catalog 中，将快照目录注册为 Parquet 外部表，再用相同条件查询。[Trino Hive Connector](https://trino.io/docs/current/connector/hive.html)
+[Trino DuckLake Connector 配置](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
 
-[Trino 配置参考](https://trino.io/docs/current/connector/iceberg.html)
+如果工作区的表已经通过 Iceberg 提供，可以[配置 Trino 的 Iceberg Catalog](https://trino.io/docs/current/connector/iceberg.html)，并在同一查询中使用对应的 Catalog 和命名空间。

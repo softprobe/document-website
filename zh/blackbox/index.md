@@ -37,11 +37,11 @@ title: Softprobe Blackbox
 
 - **内置 Explorer。** [在 Softprobe Explorer 中查找会话和运行 SQL](/zh/blackbox/query/explorer)。
 - **Trace 与日志。** [Grafana](/zh/blackbox/query/grafana)、[TraceQL](/zh/blackbox/query/traceql)、[LogQL](/zh/blackbox/query/logql)
-- **DuckLake Catalog。** 使用 [DuckDB](/zh/blackbox/query/duckdb) 直接查询当前表快照。
-- **Parquet 与 Iceberg。** [Spark](/zh/blackbox/query/spark)、[Trino](/zh/blackbox/query/trino)、[ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)
-- **更多 Parquet 读取工具。** [Presto](/zh/blackbox/query/presto)、[Flink](/zh/blackbox/query/flink)、[Hive](/zh/blackbox/query/hive)、[Impala](/zh/blackbox/query/impala)、[StarRocks](/zh/blackbox/query/starrocks)、[Dremio](/zh/blackbox/query/dremio)、[DataFusion](/zh/blackbox/query/datafusion)、[Polars](/zh/blackbox/query/polars)
+- **读取 DuckLake 表。** [DuckDB](/zh/blackbox/query/duckdb)、[Spark](/zh/blackbox/query/spark)、[Trino](/zh/blackbox/query/trino)、[DataFusion](/zh/blackbox/query/datafusion)
+- **接入 Iceberg 表。** [ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)、[Presto](/zh/blackbox/query/presto)、[Flink](/zh/blackbox/query/flink)、[Hive](/zh/blackbox/query/hive)、[Impala](/zh/blackbox/query/impala)、[StarRocks](/zh/blackbox/query/starrocks)、[Dremio](/zh/blackbox/query/dremio)
+- **用 Python 分析。** [Polars](/zh/blackbox/query/polars)
 
-通过 DuckLake Catalog 查询实时表，或用引擎的文件读取器或外部表查询[单个工作区的 Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)。我们可以协助将你使用的引擎接入 Catalog，或每小时或每晚将表快照发布到 Apache Iceberg Catalog。
+DuckLake 客户端读取 Catalog 并直接查询现有的 Parquet 文件。可以先用 [DuckDB](/zh/blackbox/query/duckdb)，也可以选择支持你的 Catalog 版本和存储的 Connector。对于 Iceberg 引擎，我们可以协助接入能够提供这些表的 Catalog 集成。如果元数据桥接支持表所用的功能，就可以复用现有文件。[DuckLake 客户端](https://ducklake.select/docs/stable/#list-of-ducklake-clients) · [Iceberg REST 桥接示例](https://github.com/KellerKev/duckicelake)
 
 ## Blackbox 能做什么
 

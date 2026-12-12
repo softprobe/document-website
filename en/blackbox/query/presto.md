@@ -4,15 +4,17 @@ title: Query sessions with Presto
 
 # Query sessions with Presto
 
-Use Presto to find spans and HTTP status codes in a [Blackbox Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot). Replace `session-123` with a captured session ID.
+Use Presto to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
 
-Configure a Presto Hive catalog and register the snapshot directory as a Parquet table in its metastore. This query assumes the table is called `hive.blackbox.traces`.
+Configure the Presto Iceberg connector with the catalog that serves the workspace’s tables. Use the REST catalog type and set `iceberg.rest.uri` if the catalog exposes a REST endpoint. The query assumes your Presto catalog is named `iceberg`.
+
+Replace the example table and `session-123` with your table name and the session ID from Explorer.
 
 ```sql
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM hive.blackbox.traces
+FROM iceberg.telemetry.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-[Presto setup and reference](https://prestodb.github.io/docs/current/connector/hive.html)
+[Presto Iceberg setup](https://prestodb.github.io/docs/current/connector/iceberg.html#rest-catalog)

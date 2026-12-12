@@ -4,20 +4,17 @@ title: Query sessions with Snowflake
 
 # Query sessions with Snowflake
 
-Use Snowflake to find spans and HTTP status codes in a [Blackbox Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot). Replace `session-123` with a captured session ID.
+Use Snowflake to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
 
-Set up a Snowflake external stage named `BLACKBOX_STAGE` that can read the snapshot and uses a Parquet file format. Run this query in a worksheet.
+Use a Snowflake catalog integration for the workspace’s Iceberg REST catalog. Expose the table in a catalog-linked database or register it as an externally managed Iceberg table. Run the query in a worksheet using the registered Snowflake name.
+
+Replace the example table and `session-123` with your table name and the session ID from Explorer.
 
 ```sql
-SELECT $1:trace_id::STRING AS trace_id,
-       $1:span_id::STRING AS span_id,
-       $1:service_name::STRING AS service_name,
-       $1:http_response_status_code::INTEGER AS http_response_status_code
-FROM @BLACKBOX_STAGE/traces.parquet
-WHERE $1:session_id::STRING = 'session-123'
+SELECT trace_id, span_id, service_name, http_response_status_code
+FROM blackbox_lake.telemetry.traces
+WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-Use an external or Iceberg table when you want a named SQL table for repeated queries.
-
-[Snowflake setup and reference](https://docs.snowflake.com/en/user-guide/querying-stage)
+[Snowflake Iceberg setup](https://docs.snowflake.com/en/user-guide/tables-iceberg-configure-catalog-integration-rest)

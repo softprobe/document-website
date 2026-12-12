@@ -4,27 +4,17 @@ title: 用 Amazon Athena 查询会话
 
 # 用 Amazon Athena 查询会话
 
-使用 Amazon Athena 在 [Blackbox Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)中查找 span 和 HTTP 状态码。将 `session-123` 换成已采集的会话 ID。
+用 Amazon Athena 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/#query-your-sessions)接入 Blackbox 表。
 
-将 Parquet 快照放到独立的 S3 前缀下，并为 Athena 授予读取权限。在 Athena 查询编辑器中为数据库创建外部表，再查询会话。
+选择工作区 Iceberg 表所在的 AWS Glue Data Catalog 和数据库。为 Athena 授予 Catalog 条目和 S3 数据的读取权限，再在查询编辑器中运行。
+
+将示例中的表名和 `session-123` 替换为实际表名和 Explorer 中的会话 ID。
 
 ```sql
-CREATE EXTERNAL TABLE blackbox_traces (
-  session_id string,
-  trace_id string,
-  span_id string,
-  service_name string,
-  http_response_status_code int
-)
-STORED AS PARQUET
-LOCATION 's3://my-bucket/blackbox/snapshot/';
-
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM blackbox_traces
+FROM telemetry.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-对于发布到 AWS Glue Data Catalog 的 Iceberg 表快照，在 Athena 中查询已注册的表。[在 Athena 中查询 Iceberg 表](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)
-
-[Amazon Athena 配置参考](https://docs.aws.amazon.com/athena/latest/ug/parquet-serde.html)
+[Amazon Athena Iceberg 配置](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)

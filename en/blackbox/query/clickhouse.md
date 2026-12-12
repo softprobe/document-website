@@ -4,17 +4,17 @@ title: Query sessions with ClickHouse
 
 # Query sessions with ClickHouse
 
-Use ClickHouse to find spans and HTTP status codes in a [Blackbox Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot). Replace `session-123` with a captured session ID.
+Use ClickHouse to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
 
-Give ClickHouse read access to the S3 snapshot and run the query using the `s3` table function. Replace the URL with your object URL and configure S3 credentials in ClickHouse.
+Connect the Iceberg REST catalog that exposes your workspace with a ClickHouse `DataLakeCatalog` database. Give ClickHouse access to the catalog and the storage it references. The example uses `blackbox_lake` as the database and `telemetry` as the Iceberg namespace.
+
+Replace the example table and `session-123` with your table name and the session ID from Explorer.
 
 ```sql
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM s3('https://my-bucket.s3.amazonaws.com/blackbox/traces.parquet', 'Parquet')
+FROM blackbox_lake.`telemetry.traces`
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-For a published Iceberg snapshot, use a ClickHouse Iceberg reader for your storage backend. [ClickHouse Iceberg table functions](https://clickhouse.com/docs/sql-reference/table-functions/iceberg)
-
-[ClickHouse setup and reference](https://clickhouse.com/docs/reference/functions/table-functions/s3)
+[ClickHouse Iceberg setup](https://clickhouse.com/docs/reference/engines/database-engines/datalake)

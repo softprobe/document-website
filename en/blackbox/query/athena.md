@@ -4,27 +4,17 @@ title: Query sessions with Amazon Athena
 
 # Query sessions with Amazon Athena
 
-Use Amazon Athena to find spans and HTTP status codes in a [Blackbox Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot). Replace `session-123` with a captured session ID.
+Use Amazon Athena to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
 
-Put the Parquet snapshot in its own S3 prefix and grant Athena read access. In the Athena query editor, create an external table in your database, then query the session.
+Select the AWS Glue Data Catalog and database where the workspace’s Iceberg table is registered. Give Athena read access to the catalog entry and its S3 data. Run the query in the Athena editor.
+
+Replace the example table and `session-123` with your table name and the session ID from Explorer.
 
 ```sql
-CREATE EXTERNAL TABLE blackbox_traces (
-  session_id string,
-  trace_id string,
-  span_id string,
-  service_name string,
-  http_response_status_code int
-)
-STORED AS PARQUET
-LOCATION 's3://my-bucket/blackbox/snapshot/';
-
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM blackbox_traces
+FROM telemetry.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-For snapshots published to the AWS Glue Data Catalog as Iceberg tables, query the registered table in Athena. [Query Iceberg tables in Athena](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)
-
-[Amazon Athena setup and reference](https://docs.aws.amazon.com/athena/latest/ug/parquet-serde.html)
+[Amazon Athena Iceberg setup](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)

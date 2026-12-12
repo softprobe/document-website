@@ -4,20 +4,17 @@ title: 用 Snowflake 查询会话
 
 # 用 Snowflake 查询会话
 
-使用 Snowflake 在 [Blackbox Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)中查找 span 和 HTTP 状态码。将 `session-123` 换成已采集的会话 ID。
+用 Snowflake 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/#query-your-sessions)接入 Blackbox 表。
 
-创建名为 `BLACKBOX_STAGE` 的 Snowflake 外部 Stage，使其可以读取快照，并将文件格式设为 Parquet。在 Worksheet 中运行查询。
+为工作区的 Iceberg REST Catalog 配置 Snowflake Catalog Integration。通过 Catalog-Linked Database 接入该表，或将其注册为外部管理的 Iceberg 表。在 Worksheet 中用注册后的表名查询。
+
+将示例中的表名和 `session-123` 替换为实际表名和 Explorer 中的会话 ID。
 
 ```sql
-SELECT $1:trace_id::STRING AS trace_id,
-       $1:span_id::STRING AS span_id,
-       $1:service_name::STRING AS service_name,
-       $1:http_response_status_code::INTEGER AS http_response_status_code
-FROM @BLACKBOX_STAGE/traces.parquet
-WHERE $1:session_id::STRING = 'session-123'
+SELECT trace_id, span_id, service_name, http_response_status_code
+FROM blackbox_lake.telemetry.traces
+WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-如果需要反复查询同一张具名 SQL 表，可以配置外部表或 Iceberg 表。
-
-[Snowflake 配置参考](https://docs.snowflake.com/en/user-guide/querying-stage)
+[Snowflake Iceberg 配置](https://docs.snowflake.com/en/user-guide/tables-iceberg-configure-catalog-integration-rest)

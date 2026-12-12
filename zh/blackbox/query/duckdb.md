@@ -30,21 +30,15 @@ WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-对[自托管的 PostgreSQL Catalog](/zh/blackbox/self-hosting)，使用工作区的 Catalog Schema 和仓库路径，并让 DuckDB 拥有两者的读取权限。在共享存储中，同时按 `workspace_id` 和 `session_id` 过滤。直接查询 Catalog 时使用你的数据库和存储权限。[PostgreSQL Catalog 配置](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md)
+## 连接 PostgreSQL Catalog {#connect-to-a-postgresql-catalog}
 
-## 准备 Parquet 快照 {#prepare-a-parquet-snapshot}
-
-如果要在其他 Parquet 读取工具中查询同一个会话，可以将已提交的记录写入文件。查询时使用同一个 Catalog，并在需要时加上工作区过滤条件。选择一个尚未使用的输出路径。
+对使用 PostgreSQL 的[自托管部署](/zh/blackbox/self-hosting)，以只读方式连接现有 Catalog。在 DuckDB 中安装兼容的 DuckLake 和 PostgreSQL 扩展。把主机、数据库、用户和元数据 Schema 换成工作区的实际配置。查询前，使用只读数据库账号，并配置仓库文件的读取权限。
 
 ```sql
-COPY (
-  SELECT session_id, trace_id, span_id, service_name, http_response_status_code,
-         http_request_body, http_response_body
-  FROM blackbox.main.traces
-  WHERE session_id = 'session-123'
-) TO 'traces.parquet' (FORMAT PARQUET);
+LOAD postgres;
+ATTACH 'ducklake:postgres:host=db.example.com dbname=ducklake user=blackbox_reader'
+  AS blackbox (READ_ONLY, METADATA_SCHEMA 'workspace_catalog_schema');
+SHOW ALL TABLES;
 ```
 
-将文件放到引擎可以读取的存储位置。查询表快照时，使用支持 DuckLake 或 Iceberg 的引擎，以便根据 Catalog 元数据判定压缩合并或删除后的有效记录。
-
-[DuckLake Catalog 选项](https://www.ducklake.select/docs/stable/duckdb/usage/choosing_a_catalog_database)
+对 `SHOW ALL TABLES` 返回的 `traces` 表执行上面的会话查询。在共享仓库中，同时按 `workspace_id` 和 `session_id` 过滤。DuckLake 通过 Catalog 确定当前表快照，直接读取现有文件。[PostgreSQL Catalog 配置](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [DuckLake 连接选项](https://www.ducklake.select/docs/stable/duckdb/usage/connecting)

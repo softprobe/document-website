@@ -298,12 +298,46 @@ const platformSidebarZh = [
   },
 ]
 
+const blackboxQueryMethods = [
+  ['Explorer', 'explorer'],
+  ['Grafana', 'grafana'],
+  ['TraceQL', 'traceql'],
+  ['LogQL', 'logql'],
+  ['DuckDB', 'duckdb'],
+  ['Spark', 'spark'],
+  ['Trino', 'trino'],
+  ['DataFusion', 'datafusion'],
+  ['ClickHouse', 'clickhouse'],
+  ['Databricks', 'databricks'],
+  ['Amazon Athena', 'athena'],
+  ['BigQuery', 'bigquery'],
+  ['Snowflake', 'snowflake'],
+  ['Presto', 'presto'],
+  ['Flink', 'flink'],
+  ['Hive', 'hive'],
+  ['Impala', 'impala'],
+  ['StarRocks', 'starrocks'],
+  ['Dremio', 'dremio'],
+  ['Polars', 'polars'],
+]
+
+function blackboxQuerySidebar(locale: DocLocale) {
+  return {
+    text: locale === 'zh' ? '查询会话' : 'Query your sessions',
+    link: `/${locale}/blackbox/#query-your-sessions`,
+    collapsed: true,
+    items: blackboxQueryMethods.map(([text, slug]) => ({
+      text,
+      link: `/${locale}/blackbox/query/${slug}`,
+    })),
+  }
+}
+
 const agentQaSidebarEn = [
   {
     text: 'Get started',
     items: [
       { text: 'What is Blackbox', link: '/en/blackbox/' },
-      { text: 'Query your sessions', link: '/en/blackbox/#query-your-sessions' },
       { text: 'Quick start', link: '/en/blackbox/getting-started' },
       { text: 'CLI', link: '/en/blackbox/cli' },
       { text: 'Configuration', link: '/en/blackbox/configuration' },
@@ -362,6 +396,7 @@ const agentQaSidebarEn = [
       },
     ],
   },
+  blackboxQuerySidebar('en'),
   {
     text: 'Investigate Sessions',
     items: [
@@ -429,7 +464,6 @@ const agentQaSidebarZh = [
     text: '开始使用',
     items: [
       { text: '什么是 Blackbox', link: '/zh/blackbox/' },
-      { text: '查询会话', link: '/zh/blackbox/#query-your-sessions' },
       { text: '快速开始', link: '/zh/blackbox/getting-started' },
       { text: 'CLI', link: '/zh/blackbox/cli' },
       { text: '配置', link: '/zh/blackbox/configuration' },
@@ -487,6 +521,7 @@ const agentQaSidebarZh = [
       },
     ],
   },
+  blackboxQuerySidebar('zh'),
   {
     text: 'SDK 与 API 参考',
     items: [

@@ -4,27 +4,17 @@ title: 用 Flink 查询会话
 
 # 用 Flink 查询会话
 
-使用 Flink 在 [Blackbox Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)中查找 span 和 HTTP 状态码。将 `session-123` 换成已采集的会话 ID。
+用 Flink 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/#query-your-sessions)接入 Blackbox 表。
 
-在 Flink SQL Client 中让运行时可以加载文件系统 Connector 和 Parquet 格式。将文件 URI 换成所有 Flink Worker 都能读取的路径。文件系统数据源默认以有界方式读取快照。
+在 Flink SQL Client 中加载与 Flink 版本匹配的 Iceberg Runtime。配置指向工作区表的 Iceberg Catalog，再以批处理模式查询已注册的表。
+
+将示例中的表名和 `session-123` 替换为实际表名和 Explorer 中的会话 ID。
 
 ```sql
-CREATE TABLE blackbox_traces (
-  session_id STRING,
-  trace_id STRING,
-  span_id STRING,
-  service_name STRING,
-  http_response_status_code INT
-) WITH (
-  'connector' = 'filesystem',
-  'path' = 'file:///path/to/traces.parquet',
-  'format' = 'parquet'
-);
-
 SELECT trace_id, span_id, service_name, http_response_status_code
-FROM blackbox_traces
+FROM iceberg.telemetry.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
 
-[Flink 配置参考](https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/table/formats/parquet/)
+[Flink Iceberg 配置](https://iceberg.apache.org/docs/latest/flink-configuration/)
