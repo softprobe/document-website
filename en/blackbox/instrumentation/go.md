@@ -32,11 +32,15 @@ span.SetAttributes(
 
 ## Automatic instrumentation {#automatic-instrumentation}
 
-Choose [OBI](/en/blackbox/instrumentation/obi) to attach to a running Linux binary. If you own the build, install the experimental compile-time tool `otelc` and build from your Go module. Run the instrumented binary with the export settings above. If its instrumentation creates an inbound span in the request context, the snippet above can tag it. [Official setup instructions](https://opentelemetry.io/docs/zero-code/go/choosing-auto-instrumentation/)
+Use [OBI](/en/blackbox/instrumentation/obi) to attach to a running Linux binary. If you control the build, use OpenTelemetry's compile-time tool `otelc`. The tool is stable as of v1.0.0. [OpenTelemetry compile-time setup](https://opentelemetry.io/docs/zero-code/go/compile-time/)
+
+This example uses the classic Travel OTA v3.0.0 browser with its [Go REST backend replacement](https://github.com/softprobe/demo-ota/tree/85a04ba46ce0343c64af4e1813ad49deb78cb0a6/services/travel-ota-go). It was verified with Go 1.26.12 and `otelc` v1.1.0. With the Go binary directory on your PATH, install the tool and build in a writable copy of the `services/travel-ota-go` module. `otelc` can update the Go version and dependencies in that copy.
 
 ```bash
-otelc go build -o travel-api .
-./travel-api
+go install go.opentelemetry.io/otelc/tool/cmd/otelc@v1.1.0
+CGO_ENABLED=0 otelc go build -o travel-ota .
 ```
 
-Run an app action and [check the session in Explorer](/en/blackbox/how-to/confirm-first-session).
+Run the instrumented binary as the Go REST process alongside the classic browser and payment and notification sandbox. Apply the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-destination), using the endpoint reachable from that process. Set `OTEL_SERVICE_NAME=travel-ota` and `OTEL_PROPAGATORS=tracecontext,baggage`. For the trace-only example, set `OTEL_METRICS_EXPORTER=none` and `OTEL_LOGS_EXPORTER=none`.
+
+With [browser recording](/en/blackbox/reference/web-record) enabled, search for a flight, book, pay, issue, and look up the order. In [Explorer](/en/blackbox/how-to/confirm-first-session), check that the Go server spans carry the same session ID and link to the browser requests. In the payment trace, check the authorization and issuance calls from Go. The classic browser records the scoped request and response bodies and masks payment secrets. Go's automatic `net/http` instrumentation records routes and statuses. For approved bodies on the Go spans, use the optional attributes above.
