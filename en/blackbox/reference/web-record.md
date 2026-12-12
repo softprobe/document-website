@@ -42,6 +42,21 @@ Load the UMD bundle in HTML `<head>` with either `data-softprobe-options` for fu
 ></script>
 ```
 
+## Send through a same-origin OTLP gateway {#send-through-a-same-origin-otlp-gateway}
+
+If your site already has a same-origin OTLP gateway, initialize the recorder with that route. The gateway forwards the request to Blackbox and adds the workspace ingestion key on the server.
+
+```ts
+import { RecordSdk } from "@softprobe/web-record";
+
+RecordSdk.init({
+  serviceName: "travel-ota-web",
+  otlp: { tracesEndpoint: "/telemetry/v1/traces", protocol: "http/protobuf" },
+});
+```
+
+The recorder exports protobuf and attaches trace context to the same application requests. Supply a workspace ingestion key when exporting directly to Managed Cloud or another origin.
+
 ## Check your recording
 
 Open your app and interact with it. Use the recorder’s `sessionId` to [open the session in Explorer](/en/blackbox/query/explorer). Check the replay for browser activity and Session Graph for the HTTP calls it triggered.
@@ -52,9 +67,9 @@ Open your app and interact with it. Use the recorder’s `sessionId` to [open th
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ingestionKey` | `string` | Required | Ingest-only key (`spk_...`). Never place user passwords, cookies, or account tokens in browser code. |
+| `ingestionKey` | `string` | Required for direct export | Workspace ingestion key (`spk_...`). You can omit it for an explicit same-origin `otlp.tracesEndpoint`. |
 | `serviceName` | `string` | `"softprobe-web"` | OpenTelemetry `service.name` for browser spans |
-| `otlp` | `OtlpExportOptions` | Production traces URL | Set `otlp.tracesEndpoint` (full URL) or `otlp.endpoint` (base URL) and `protocol: "http/protobuf"` |
+| `otlp` | `OtlpExportOptions` | Production traces URL | Set `otlp.tracesEndpoint` (absolute URL or same-origin path) or `otlp.endpoint` (base URL) and `protocol: "http/protobuf"` |
 | `resourceAttributes` | `ResourceAttributes` | `{}` | Extra resource attributes such as `deployment.environment.name` |
 | `environment` | `string` | `undefined` | Shorthand for `deployment.environment.name` |
 | `sessionId` | `string` | Auto-detected | Explicit session ID. When omitted, adopts IDs from `sessionStorage`, `/sessions/:id` URLs, or `/sessions` JSON responses. |
