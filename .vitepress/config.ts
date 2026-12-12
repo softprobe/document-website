@@ -298,140 +298,133 @@ const platformSidebarZh = [
   },
 ]
 
-const blackboxQueryMethods = [
-  ['Explorer', 'explorer'],
-  ['MCP', 'mcp'],
-  ['HTTP API', 'http-api'],
-  ['Grafana', 'grafana'],
-  ['TraceQL', 'traceql'],
-  ['LogQL', 'logql'],
-  ['DuckDB', 'duckdb'],
-  ['Spark', 'spark'],
-  ['Trino', 'trino'],
-  ['DataFusion', 'datafusion'],
-  ['Iceberg', 'iceberg'],
-  ['ClickHouse', 'clickhouse'],
-  ['Databricks', 'databricks'],
-  ['Amazon Athena', 'athena'],
-  ['BigQuery', 'bigquery'],
-  ['Snowflake', 'snowflake'],
-  ['Presto', 'presto'],
-  ['Flink', 'flink'],
-  ['Hive', 'hive'],
-  ['Impala', 'impala'],
-  ['StarRocks', 'starrocks'],
-  ['Dremio', 'dremio'],
-  ['Polars', 'polars'],
-]
+function blackboxSidebar(locale: DocLocale) {
+  const zh = locale === 'zh'
+  const base = `/${locale}/blackbox`
+  const label = (english: string, chinese: string) => zh ? chinese : english
+  const page = (text: string, path: string) => ({ text, link: `${base}/${path}` })
+  const query = (text: string, slug: string) => page(text, `query/${slug}`)
 
-function blackboxQuerySidebar(locale: DocLocale) {
-  return {
-    text: locale === 'zh' ? '查询会话' : 'Query your sessions',
-    link: `/${locale}/blackbox/#query-your-sessions`,
-    collapsed: true,
-    items: blackboxQueryMethods.map(([text, slug]) => ({
-      text,
-      link: `/${locale}/blackbox/query/${slug}`,
-    })).concat({
-      text: locale === 'zh' ? '列提升' : 'Column promotion',
-      link: `/${locale}/blackbox/query/column-promotion`,
-    }),
-  }
+  return [
+    {
+      text: label('Get started', '开始使用'),
+      items: [
+        page(label('What is Blackbox', '什么是 Blackbox'), ''),
+        page(label('Quick start', '快速开始'), 'getting-started'),
+        page(label('End-to-end session tracing', '端到端会话追踪'), 'end-to-end-session-tracing'),
+        page(label('Concepts', '概念'), 'concepts'),
+        page(label('Self-hosting', '自托管'), 'self-hosting'),
+      ],
+    },
+    {
+      ...page(label('Instrument your app', '为应用接入埋点'), 'instrumentation/'),
+      items: [
+        {
+          text: 'OpenTelemetry',
+          collapsed: true,
+          items: [
+            page('Node.js', 'instrumentation/javascript'),
+            page('Python', 'instrumentation/python'),
+            page('Java', 'instrumentation/java'),
+            page('.NET', 'instrumentation/dotnet'),
+            page('Go', 'instrumentation/go'),
+            page('PHP', 'instrumentation/php'),
+            page('C++', 'instrumentation/cpp'),
+            page('Erlang / Elixir', 'instrumentation/erlang-elixir'),
+            page('Kotlin', 'instrumentation/kotlin'),
+            page('Ruby', 'instrumentation/ruby'),
+            page('Rust', 'instrumentation/rust'),
+            page('Swift', 'instrumentation/swift'),
+            page('OpenTelemetry eBPF (OBI)', 'instrumentation/obi'),
+          ],
+        },
+        {
+          text: label('Softprobe SDKs and integrations', 'Softprobe SDK 与集成'),
+          collapsed: true,
+          items: [
+            page('Vercel AI', 'vercel-ai-sdk'),
+            page(label('LangChain and LangGraph', 'LangChain 与 LangGraph'), 'langchain'),
+            page('OpenCode', 'opencode'),
+            page('Pi', 'pi'),
+            page(label('Browser recording', '浏览器录制'), 'reference/web-record'),
+            page(label('Node.js tracing SDK', 'Node.js 追踪 SDK'), 'reference/tracing'),
+            page(label('Python tracing SDK', 'Python 追踪 SDK'), 'reference/softprobe-py'),
+            page('React Native', 'reference/react-native'),
+          ],
+        },
+        page(label('Session IDs and payloads', '会话 ID 和消息体'), 'instrumentation/session-attributes'),
+      ],
+    },
+    {
+      ...page(label('Query your sessions', '查询会话'), '#query-your-sessions'),
+      collapsed: true,
+      items: [
+        query('Explorer', 'explorer'),
+        query('MCP', 'mcp'),
+        query('HTTP API', 'http-api'),
+        {
+          text: label('Traces and logs', 'Trace 与日志'),
+          collapsed: true,
+          items: [query('Grafana', 'grafana'), query('TraceQL', 'traceql'), query('LogQL', 'logql')],
+        },
+        {
+          text: label('DuckLake tables', 'DuckLake 表'),
+          collapsed: true,
+          items: [query('DuckDB', 'duckdb'), query('Spark', 'spark'), query('Trino', 'trino'), query('DataFusion', 'datafusion')],
+        },
+        {
+          text: label('Iceberg tables', 'Iceberg 表'),
+          collapsed: true,
+          items: [
+            query(label('Iceberg catalog', 'Iceberg Catalog'), 'iceberg'),
+            query('ClickHouse', 'clickhouse'),
+            query('Databricks', 'databricks'),
+            query('Amazon Athena', 'athena'),
+            query('BigQuery', 'bigquery'),
+            query('Snowflake', 'snowflake'),
+            query('Presto', 'presto'),
+            query('Flink', 'flink'),
+            query('Hive', 'hive'),
+            query('Impala', 'impala'),
+            query('StarRocks', 'starrocks'),
+            query('Dremio', 'dremio'),
+          ],
+        },
+        query('Polars', 'polars'),
+        query(label('Column promotion', '列提升'), 'column-promotion'),
+      ],
+    },
+    {
+      ...page(label('How-tos', '操作指南'), 'workflows'),
+      collapsed: true,
+      items: [
+        page(label('Investigate a failure', '排查故障'), 'how-to/investigate-a-failure'),
+        page(label('Send OTLP directly', '直接发送 OTLP'), 'how-to/send-otlp-directly'),
+        page(label('Forward through an OpenTelemetry Collector', '通过 OpenTelemetry Collector 转发'), 'how-to/send-otlp-with-collector'),
+        page(label('Confirm your first session', '确认首个会话'), 'how-to/confirm-first-session'),
+        page(label('Connect a coding agent to Blackbox', '将编码 Agent 连接到 Blackbox'), 'coding-agent-skills'),
+        page(label('Investigate a session with your coding agent', '用编码 Agent 排查会话'), 'how-to/investigate-with-mcp'),
+        page(label('Share a span with a teammate', '将 span 分享给同事'), 'how-to/share-a-span'),
+        {
+          text: label('Generate UI tests from recorded sessions', '从录制的会话生成 UI 测试'),
+          link: `/${locale}/ui-testing/from-sessions`,
+        },
+        page(label('Check a self-hosted workspace', '验证自托管工作区'), 'how-to/verify-self-hosting'),
+      ],
+    },
+    {
+      text: label('Reference', '参考'),
+      collapsed: true,
+      items: [
+        page('CLI', 'cli'),
+        page(label('Configuration', '配置'), 'configuration'),
+        page(label('JavaScript and TypeScript SDKs', 'JavaScript 与 TypeScript SDK'), 'reference/softprobe-js'),
+        page(label('Node.js environment variables', 'Node.js 环境变量'), 'reference/nodejs-environment'),
+        page('@softprobe/e2e', 'reference/e2e'),
+      ],
+    },
+  ]
 }
-
-function javascriptSdkSidebar(locale: DocLocale) {
-  const base = `/${locale}/blackbox/reference`
-  return {
-    text: 'JavaScript / TypeScript',
-    link: `${base}/softprobe-js`,
-    collapsed: true,
-    items: ['tracing', 'web-record', 'react-native', 'e2e'].map(name => ({
-      text: `@softprobe/${name}`,
-      link: `${base}/${name}`,
-    })).concat({
-      text: locale === 'zh' ? 'Node.js 环境变量' : 'Node.js environment variables',
-      link: `${base}/nodejs-environment`,
-    }),
-  }
-}
-
-const agentQaSidebarEn = [
-  {
-    text: 'Get started',
-    items: [
-      { text: 'What is Blackbox', link: '/en/blackbox/' },
-      { text: 'Quick start', link: '/en/blackbox/getting-started' },
-      { text: 'CLI', link: '/en/blackbox/cli' },
-      { text: 'Configuration', link: '/en/blackbox/configuration' },
-      { text: 'Self-hosting', link: '/en/blackbox/self-hosting' },
-      { text: 'End-to-end session tracing', link: '/en/blackbox/end-to-end-session-tracing' },
-      { text: 'Concepts', link: '/en/blackbox/concepts' },
-    ],
-  },
-  {
-    text: 'How-tos',
-    link: '/en/blackbox/workflows',
-    collapsed: false,
-    items: [
-      { text: 'Investigate a failure with full payloads', link: '/en/blackbox/how-to/investigate-a-failure' },
-      { text: 'Send traces directly from your app', link: '/en/blackbox/how-to/send-otlp-directly' },
-      { text: 'Send traces through an OpenTelemetry Collector', link: '/en/blackbox/how-to/send-otlp-with-collector' },
-      { text: 'Confirm your first session', link: '/en/blackbox/how-to/confirm-first-session' },
-      { text: 'Connect a coding agent to Blackbox', link: '/en/blackbox/coding-agent-skills' },
-      { text: 'Investigate a session with your coding agent', link: '/en/blackbox/how-to/investigate-with-mcp' },
-      { text: 'Share the exact span with a teammate', link: '/en/blackbox/how-to/share-a-span' },
-      { text: 'Generate UI tests from recorded sessions', link: '/en/ui-testing/from-sessions' },
-      { text: 'Check a self-hosted workspace', link: '/en/blackbox/how-to/verify-self-hosting' },
-    ],
-  },
-  {
-    text: 'Instrument your app',
-    items: [
-      { text: 'Choose an instrumentation method', link: '/en/blackbox/instrumentation/' },
-      {
-        text: 'OpenTelemetry SDKs and auto-instrumentation',
-        collapsed: true,
-        items: [
-          { text: 'Node.js', link: '/en/blackbox/instrumentation/javascript' },
-          { text: 'Python', link: '/en/blackbox/instrumentation/python' },
-          { text: 'Java', link: '/en/blackbox/instrumentation/java' },
-          { text: '.NET', link: '/en/blackbox/instrumentation/dotnet' },
-          { text: 'Go', link: '/en/blackbox/instrumentation/go' },
-          { text: 'PHP', link: '/en/blackbox/instrumentation/php' },
-          { text: 'C++', link: '/en/blackbox/instrumentation/cpp' },
-          { text: 'Erlang / Elixir', link: '/en/blackbox/instrumentation/erlang-elixir' },
-          { text: 'Kotlin', link: '/en/blackbox/instrumentation/kotlin' },
-          { text: 'Ruby', link: '/en/blackbox/instrumentation/ruby' },
-          { text: 'Rust', link: '/en/blackbox/instrumentation/rust' },
-          { text: 'Swift', link: '/en/blackbox/instrumentation/swift' },
-          { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/en/blackbox/instrumentation/obi' },
-        ],
-      },
-      {
-        text: 'Softprobe SDKs and integrations',
-        collapsed: true,
-        items: [
-          { text: 'Vercel AI', link: '/en/blackbox/vercel-ai-sdk' },
-          { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
-          { text: 'OpenCode', link: '/en/blackbox/opencode' },
-          { text: 'Pi', link: '/en/blackbox/pi' },
-          { text: 'Browser recording', link: '/en/blackbox/reference/web-record' },
-          { text: 'Node.js tracing SDK', link: '/en/blackbox/reference/tracing' },
-          { text: 'Python tracing SDK', link: '/en/blackbox/reference/softprobe-py' },
-        ],
-      },
-      { text: 'Session IDs and payloads', link: '/en/blackbox/instrumentation/session-attributes' },
-    ],
-  },
-  blackboxQuerySidebar('en'),
-  {
-    text: 'Softprobe SDK reference',
-    items: [
-      javascriptSdkSidebar('en'),
-      { text: 'Python (softprobe-py)', link: '/en/blackbox/reference/softprobe-py' },
-    ],
-  },
-]
 
 const uiTestingSidebarEn = [
   {
@@ -477,82 +470,6 @@ const lisaSidebarEn = [
       { text: 'Getting started', link: '/en/lisa/getting-started' },
       { text: 'Policies and activities', link: '/en/lisa/policies-and-activities' },
       { text: 'Runtime configuration', link: '/en/lisa/configuration' },
-    ],
-  },
-]
-
-const agentQaSidebarZh = [
-  {
-    text: '开始使用',
-    items: [
-      { text: '什么是 Blackbox', link: '/zh/blackbox/' },
-      { text: '快速开始', link: '/zh/blackbox/getting-started' },
-      { text: 'CLI', link: '/zh/blackbox/cli' },
-      { text: '配置', link: '/zh/blackbox/configuration' },
-      { text: '自托管', link: '/zh/blackbox/self-hosting' },
-      { text: '概念', link: '/zh/blackbox/concepts' },
-    ],
-  },
-  {
-    text: '操作指南',
-    link: '/zh/blackbox/workflows',
-    collapsed: false,
-    items: [
-      { text: '通过完整消息体排查故障', link: '/zh/blackbox/how-to/investigate-a-failure' },
-      { text: '从应用直接上报 trace', link: '/zh/blackbox/how-to/send-otlp-directly' },
-      { text: '通过 OpenTelemetry Collector 上报 trace', link: '/zh/blackbox/how-to/send-otlp-with-collector' },
-      { text: '确认应用的首个会话', link: '/zh/blackbox/how-to/confirm-first-session' },
-      { text: '将编码 Agent 连接到 Blackbox', link: '/zh/blackbox/coding-agent-skills' },
-      { text: '用编码 Agent 排查会话', link: '/zh/blackbox/how-to/investigate-with-mcp' },
-      { text: '将故障 span 分享给同事', link: '/zh/blackbox/how-to/share-a-span' },
-      { text: '从录制的会话生成 UI 测试', link: '/zh/ui-testing/from-sessions' },
-      { text: '验证自托管工作区', link: '/zh/blackbox/how-to/verify-self-hosting' },
-    ],
-  },
-  {
-    text: '为应用接入埋点',
-    items: [
-      { text: '选择埋点方式', link: '/zh/blackbox/instrumentation/' },
-      {
-        text: 'OpenTelemetry SDK 与自动埋点',
-        collapsed: true,
-        items: [
-          { text: 'Node.js', link: '/zh/blackbox/instrumentation/javascript' },
-          { text: 'Python', link: '/zh/blackbox/instrumentation/python' },
-          { text: 'Java', link: '/zh/blackbox/instrumentation/java' },
-          { text: '.NET', link: '/zh/blackbox/instrumentation/dotnet' },
-          { text: 'Go', link: '/zh/blackbox/instrumentation/go' },
-          { text: 'PHP', link: '/zh/blackbox/instrumentation/php' },
-          { text: 'C++', link: '/zh/blackbox/instrumentation/cpp' },
-          { text: 'Erlang / Elixir', link: '/zh/blackbox/instrumentation/erlang-elixir' },
-          { text: 'Kotlin', link: '/zh/blackbox/instrumentation/kotlin' },
-          { text: 'Ruby', link: '/zh/blackbox/instrumentation/ruby' },
-          { text: 'Rust', link: '/zh/blackbox/instrumentation/rust' },
-          { text: 'Swift', link: '/zh/blackbox/instrumentation/swift' },
-          { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/zh/blackbox/instrumentation/obi' },
-        ],
-      },
-      {
-        text: 'Softprobe SDK 与集成',
-        collapsed: true,
-        items: [
-          { text: 'Vercel AI', link: '/zh/blackbox/vercel-ai-sdk' },
-          { text: 'LangChain 与 LangGraph', link: '/zh/blackbox/langchain' },
-          { text: 'OpenCode', link: '/zh/blackbox/opencode' },
-          { text: 'Pi（英文）', link: '/en/blackbox/pi' },
-          { text: '浏览器录制', link: '/zh/blackbox/reference/web-record' },
-          { text: 'Node.js 追踪 SDK', link: '/zh/blackbox/reference/tracing' },
-          { text: 'Python 追踪 SDK（英文）', link: '/en/blackbox/reference/softprobe-py' },
-        ],
-      },
-      { text: '会话 ID 和消息体', link: '/zh/blackbox/instrumentation/session-attributes' },
-    ],
-  },
-  blackboxQuerySidebar('zh'),
-  {
-    text: 'Softprobe SDK 参考',
-    items: [
-      javascriptSdkSidebar('zh'),
     ],
   },
 ]
@@ -613,13 +530,12 @@ function sidebarForLocale(locale: DocLocale) {
   const sidebars: Record<string, typeof platformSidebarEn> = {
     [platformBase]: platform,
     [testingBase]: testing,
+    [`/${locale}/blackbox/`]: blackboxSidebar(locale),
   }
   if (locale === 'en') {
-    sidebars['/en/blackbox/'] = agentQaSidebarEn
     sidebars['/en/ui-testing/'] = uiTestingSidebarEn
     sidebars['/en/lisa/'] = lisaSidebarEn
   } else {
-    sidebars['/zh/blackbox/'] = agentQaSidebarZh
     sidebars['/zh/ui-testing/'] = uiTestingSidebarZh
     sidebars['/zh/lisa/'] = lisaSidebarZh
   }

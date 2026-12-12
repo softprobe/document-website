@@ -30,7 +30,7 @@
   --sp-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
 
-  --vp-sidebar-width: 220px;
+  --vp-sidebar-width: 244px;
 
   --vp-font-family-base: var(--sp-font-sans);
   --vp-font-family-mono: var(--sp-font-mono);
@@ -165,9 +165,11 @@
 
 .VPNavBarMenuLink.active,
 .VPNavBarMenuLink:hover,
-.VPSidebarItem.is-active > .item > .link,
+.VPNavScreenMenuLink.active,
+.VPNavScreenMenuLink:hover,
+.VPSidebarItem.is-active > .item > .link > .text,
 .VPSidebarItem.is-active > .item > .text {
-  color: var(--sp-brand) !important;
+  color: var(--sp-brand-link) !important;
 }
 
 .VPSidebarItem.is-active > .item > .indicator {

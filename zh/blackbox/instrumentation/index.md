@@ -39,8 +39,8 @@ title: 为应用接入埋点
 | 采集内容 | 集成 |
 | --- | --- |
 | AI 框架中的模型调用与工具调用 | [Vercel AI](/zh/blackbox/vercel-ai-sdk)、[LangChain 与 LangGraph](/zh/blackbox/langchain) |
-| 编码 Agent 会话 | [OpenCode](/zh/blackbox/opencode)、[Pi（英文）](/en/blackbox/pi) |
-| 自定义 Agent 步骤、模型生成与工具调用 | [Node.js SDK](/zh/blackbox/reference/tracing)、[Python SDK（英文）](/en/blackbox/reference/softprobe-py) |
+| 编码 Agent 会话 | [OpenCode](/zh/blackbox/opencode)、[Pi](/zh/blackbox/pi) |
+| 自定义 Agent 步骤、模型生成与工具调用 | [Node.js SDK](/zh/blackbox/reference/tracing)、[Python SDK](/zh/blackbox/reference/softprobe-py) |
 | DOM 回放与浏览器请求 | [浏览器录制](/zh/blackbox/reference/web-record) |
 
 ## 串联会话

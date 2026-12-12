@@ -17,29 +17,21 @@ export const sharedChrome: Pick<
   // Wordmark already includes the name; keep title empty to avoid duplication.
   siteTitle: false,
   socialLinks: [
-    { icon: 'github', link: 'https://github.com/softprobe/thelake' },
+    { icon: 'github', link: 'https://github.com/softprobe' },
     { icon: 'x', link: 'https://x.com/softprobeai' },
   ],
 }
 
 export function navForLocale(locale: DocLocale): DefaultTheme.NavItem[] {
-  const p = locale === 'zh' ? '/zh' : '/en'
-  if (locale === 'zh') {
-    return [
-      { text: '首页', link: `${p}/` },
-      { text: 'Arex', link: `${p}/arex/`, activeMatch: '/zh/arex/' },
-      { text: 'Blackbox', link: `${p}/blackbox/`, activeMatch: '/zh/blackbox/' },
-      { text: 'UI 测试', link: `${p}/ui-testing/`, activeMatch: '/zh/ui-testing/' },
-      { text: 'Lisa', link: `${p}/lisa/`, activeMatch: '/zh/lisa/' },
-    ]
-  }
   return [
-    { text: 'Home', link: `${p}/` },
-    { text: 'Arex', link: `${p}/arex/`, activeMatch: '/en/arex/' },
-    { text: 'Blackbox', link: `${p}/blackbox/`, activeMatch: '/en/blackbox/' },
-    { text: 'UI Testing', link: `${p}/ui-testing/`, activeMatch: '/en/ui-testing/' },
-    { text: 'Lisa', link: `${p}/lisa/`, activeMatch: '/en/lisa/' },
-  ]
+    ['Blackbox', 'blackbox'],
+    [locale === 'zh' ? 'UI 测试' : 'UI Testing', 'ui-testing'],
+    ['Lisa', 'lisa'],
+    ['Arex', 'arex'],
+  ].map(([text, slug]) => {
+    const link = `/${locale}/${slug}/`
+    return { text, link, activeMatch: `^${link}` }
+  })
 }
 
 /** Footer: same columns and links, translated labels, locale-prefixed doc paths */
