@@ -300,6 +300,8 @@ const platformSidebarZh = [
 
 const blackboxQueryMethods = [
   ['Explorer', 'explorer'],
+  ['MCP', 'mcp'],
+  ['HTTP API', 'http-api'],
   ['Grafana', 'grafana'],
   ['TraceQL', 'traceql'],
   ['LogQL', 'logql'],

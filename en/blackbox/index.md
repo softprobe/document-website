@@ -37,6 +37,7 @@ S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. 
 ## Query your sessions {#query-your-sessions}
 
 - **Built-in Explorer.** [Find sessions and run SQL in Softprobe Explorer](/en/blackbox/query/explorer).
+- **Agents and automation.** Ask your coding agent to find and inspect sessions with [MCP](/en/blackbox/query/mcp). Connect scripts and internal tools with the [HTTP API](/en/blackbox/query/http-api).
 - **Traces and logs.** [Grafana](/en/blackbox/query/grafana), [TraceQL](/en/blackbox/query/traceql), [LogQL](/en/blackbox/query/logql)
 - **Read DuckLake tables.** [DuckDB](/en/blackbox/query/duckdb), [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [DataFusion](/en/blackbox/query/datafusion)
 - **Connect to Iceberg tables.** [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake), [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio)

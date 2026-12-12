@@ -4,6 +4,8 @@ title: Investigate a session with your coding agent
 
 # Investigate a session with your coding agent
 
+If you only know when the issue happened, [find the session with MCP](/en/blackbox/query/mcp) first.
+
 1. Connect your coding agent to Blackbox MCP. For a local instance, [choose your client](/en/blackbox/getting-started#connect-local-mcp). For Managed Cloud, [connect and sign in from your agent](/en/blackbox/coding-agent-skills).
 2. Give your agent the session link from Explorer or its session ID. Ask a question that names the outcome you want to check.
 

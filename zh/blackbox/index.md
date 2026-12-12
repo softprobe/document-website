@@ -37,6 +37,7 @@ title: Softprobe Blackbox
 ## 查询会话 {#query-your-sessions}
 
 - **内置 Explorer。** [在 Softprobe Explorer 中查找会话和运行 SQL](/zh/blackbox/query/explorer)。
+- **Agent 与自动化。** 通过 [MCP](/zh/blackbox/query/mcp) 让编码 Agent 查找和检查会话，或通过 [HTTP API](/zh/blackbox/query/http-api) 接入脚本和内部工具。
 - **Trace 与日志。** [Grafana](/zh/blackbox/query/grafana)、[TraceQL](/zh/blackbox/query/traceql)、[LogQL](/zh/blackbox/query/logql)
 - **读取 DuckLake 表。** [DuckDB](/zh/blackbox/query/duckdb)、[Spark](/zh/blackbox/query/spark)、[Trino](/zh/blackbox/query/trino)、[DataFusion](/zh/blackbox/query/datafusion)
 - **接入 Iceberg 表。** [ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)、[Presto](/zh/blackbox/query/presto)、[Flink](/zh/blackbox/query/flink)、[Hive](/zh/blackbox/query/hive)、[Impala](/zh/blackbox/query/impala)、[StarRocks](/zh/blackbox/query/starrocks)、[Dremio](/zh/blackbox/query/dremio)
