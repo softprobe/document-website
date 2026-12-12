@@ -4,16 +4,47 @@ title: Query sessions with Spark
 
 # Query sessions with Spark
 
-Use a [bounded export of the Travel OTA session](/en/blackbox/query/export-parquet) to read captured spans in Spark. The [MotherDuck DuckLake Spark connector](https://github.com/motherduckdb/ducklake-spark#limitations) currently supports writes only.
+Use Spark's JDBC reader with DuckDB to query the existing DuckLake catalog. DuckDB reads the original warehouse files with read-only access. Spark receives the bounded query result. This path was verified with Spark 4.1.4, DuckDB JDBC 2.0.1.0 and a PostgreSQL catalog with S3 storage.
 
-After exporting the session, make `travel-session.parquet` available to the Spark driver and executors. In Spark SQL, replace the path with your copy and run:
+Create a local SQL setup file that loads the extensions, configures read-only storage access and [attaches the catalog as `blackbox`](/en/blackbox/query/duckdb#connect-to-a-postgresql-catalog). Restrict the file to your user if it contains credentials. Make it available to the process running this local Spark example.
 
-```sql
-SELECT trace_id, span_id, service_name, http_request_path, http_response_status_code
-FROM parquet.`/absolute/path/to/travel-session.parquet`
-ORDER BY start_ns, trace_id, span_id;
+Save the following as `query-session.py`. Replace the SQL setup path, table schema, source snapshot ID, session ID and UTC window with values for your workspace.
+
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("Blackbox session query").getOrCreate()
+
+sql = """
+SELECT trace_id, span_id, parent_span_id, service_name, http_request_path,
+       http_response_status_code, http_request_body, http_response_body,
+       epoch_ns(timestamp) AS timestamp_ns, filename AS source_file
+FROM blackbox.telemetry.traces AT (VERSION => 57)
+WHERE session_id = 'SESSION_ID'
+  AND timestamp >= TIMESTAMPTZ 'FROM_UTC'::TIMESTAMP_NS
+  AND timestamp < TIMESTAMPTZ 'TO_UTC'::TIMESTAMP_NS
+"""
+result = (
+    spark.read.format("jdbc")
+    .option("driver", "org.duckdb.DuckDBDriver")
+    .option("url", "jdbc:duckdb:;session_init_sql_file=/absolute/path/read-only.sql")
+    .option("query", sql)
+    .option("TimeZone", "UTC")
+    .load()
+    .orderBy("trace_id", "span_id")
+)
+result.show(truncate=False)
+spark.stop()
 ```
 
-Compare the trace IDs and REST paths for the search, booking and pay-and-issue spans with Explorer. Run a new export to include later data. [Spark Parquet files](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)
+Run the example with the matching JDBC driver:
 
-If your workspace publishes tables through a compatible [Iceberg catalog](/en/blackbox/query/iceberg), [configure Spark for that catalog](https://iceberg.apache.org/docs/latest/spark-configuration/) and query the registered traces table by session ID.
+```sh
+spark-submit --master 'local[2]' --packages org.duckdb:duckdb_jdbc:2.0.1.0 query-session.py
+```
+
+Compare the span IDs and payloads with the same snapshot in DuckDB. The `source_file` column identifies the original warehouse object for the span, when the row is in a data file.
+
+## Check connector compatibility
+
+The MotherDuck Spark connector supports DuckLake writes. For the Blackbox traces schema, both Spark 4.0.1 and 4.1.4 with the Iceberg 1.12.0 runtime rejected the Iceberg `timestamp_ns` type during planning. Use a Spark JDBC read for this schema. [MotherDuck connector scope](https://github.com/motherduckdb/ducklake-spark#limitations) · [Iceberg Spark types](https://iceberg.apache.org/docs/latest/spark-writes/)
