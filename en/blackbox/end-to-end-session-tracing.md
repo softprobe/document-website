@@ -162,6 +162,21 @@ Use `v3.0.0-rc.1-langgraph-py-blackbox` or `v3.0.0-rc.1-google-adk-py-blackbox` 
 
 For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/api/thelake/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the bundled OpenTelemetry Java agent captures Java HTTP spans and status codes. Use the Linux OBI launch above for the allowed request and response bodies in this walkthrough.
 
+### Send the demo to local Blackbox {#send-the-demo-to-local-blackbox}
+
+On Linux, [start the native Blackbox archive](/en/blackbox/getting-started#run-on-your-machine). In the local Explorer, open **Settings → Ingestion Keys** and copy the local workspace key. Then run the same pre-instrumented classic image with host networking so the backend and the browser reach the local OTLP/HTTP listener.
+
+```sh
+export INGESTION_KEY="spk_REPLACE_WITH_LOCAL_WORKSPACE_KEY"
+
+docker run --rm --privileged --network host \
+  -e INGESTION_KEY \
+  -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:4318/v1/traces \
+  docker.io/softprobe/demo-ota:v3.0.0-rc.1-classic-blackbox
+```
+
+If you changed the OTLP/HTTP port, use the `OTLP HTTP` URL printed by `blackbox up`. Complete the journey below and open it in [local Explorer](http://127.0.0.1:8090). Copy its session ID into the [read-only DuckDB query](/en/blackbox/query/duckdb#open-the-catalog) to read the same capture from the original local warehouse. You can use the same catalog and session ID in [Polars](/en/blackbox/query/polars).
+
 ### Build the capture fixes for v3.0.0 {#build-the-capture-fixes-for-v3-0-0}
 
 The published v3.0.0 Blackbox images predate fixes for full-session capture. The classic image misses browser order-lookup bodies and uses the secrets-only input policy. Vercel AI misses agent approval and payment spans, and LangGraph can capture both requests twice. Google ADK 2.16.1 fails to start with the OpenTelemetry versions bundled in its published Blackbox image. The published `v3.0.0-rc.1` tags include these fixes. To apply the same capture setup to the original plain `v3.0.0` image, build the overlay from this source revision.
