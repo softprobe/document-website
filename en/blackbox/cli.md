@@ -29,6 +29,19 @@ For a client that requires stdio, launch `blackbox mcp`. It forwards tool calls 
 
 Replace `SESSION_ID` and `TRACE_ID` with IDs from your search results. Use `--json` for machine-readable query and profile output. Run `blackbox COMMAND --help` for flags.
 
-`blackbox run` passes OTLP settings to the child process. `--agent otel` suits apps that already use an OpenTelemetry SDK. The default `auto` mode also tries to attach the Java agent for Java commands. Use `--agent obi` for an explicit OBI attachment on Linux. Downloaded agents are cached under `~/.blackbox/agents`. Use `--otlp-endpoint` to override the export URL when your ingest endpoint differs from the default.
+`blackbox run` passes OTLP settings to the child process. `--agent otel` suits apps that already use an OpenTelemetry SDK. The default `auto` mode also tries to attach the Java agent for Java commands. Downloaded agents are cached under `~/.blackbox/agents`. Use `--otlp-endpoint` to override the export URL when your ingest endpoint differs from the default.
+
+## Attach OBI explicitly on Linux
+
+Launch the Travel OTA Go REST binary directly on the Linux application host. Run the command with the [permissions required by OBI](https://opentelemetry.io/docs/zero-code/obi/setup/).
+
+```sh
+blackbox run --agent obi --service travel-ota \
+  --otlp-endpoint http://127.0.0.1:4318 -- /usr/local/bin/travel-ota
+```
+
+Blackbox reuses a cached or installed OBI binary when available. On an empty cache, it downloads the official OBI v1.0.0 release for Linux amd64 or arm64 and verifies the archive checksum. Use `--offline` to use an existing binary without downloading. Set `SP_OBI_BIN` to an absolute path to select a specific installed binary.
+
+The launcher sends HTTP spans with their trace IDs. To capture approved request and response bodies or report session baggage directly, use the [OBI configuration guide](/en/blackbox/instrumentation/obi).
 
 See [Configuration](/en/blackbox/configuration) for exporters and connection profiles.
