@@ -4,12 +4,12 @@ title: "@softprobe/e2e"
 
 # `@softprobe/e2e`
 
-> Reference for an existing integration. For current Blackbox browser capture and replay, follow the [browser SDK guide](/en/blackbox/reference/web-record).
+> Reference for existing integrations using [version 0.2.12](https://www.npmjs.com/package/@softprobe/e2e/v/0.2.12). For current Blackbox browser capture and replay, follow the [browser SDK guide](/en/blackbox/reference/web-record).
 
 Full-stack UI testing SDK for `@playwright/test`, web `e2e`, and mobile `@softprobe/e2e/mobile` on Node.js 22.13 or newer. Correlates client requests through W3C `traceparent` and `baggage` headers and asserts outgoing backend `CLIENT` HTTP calls through `BlackboxSink`. For workflow steps, see [Softprobe UI Testing](/en/ui-testing/), [How to generate UI tests from recorded sessions](/en/ui-testing/from-sessions), and [How to test iOS and Android apps](/en/ui-testing/mobile).
 
 ```bash
-npm install -D @softprobe/e2e @playwright/test
+npm install -D @softprobe/e2e@0.2.12 @playwright/test
 ```
 
 For web `e2e` suites, also install `e2e@0.24.0`, `@e2e-dev/web@0.16.1`, and `zod`. For iOS and Android suites, install `e2e@0.24.0`, `@e2e-dev/mobile@0.12.8`, and `zod`.
