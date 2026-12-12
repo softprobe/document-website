@@ -210,7 +210,7 @@ In `langgraph-py-blackbox` and `google-adk-py-blackbox`, [`docker/blackbox/sitec
 
 [`docker/Dockerfile.classic-blackbox`](https://github.com/softprobe/demo-ota/blob/main/docker/Dockerfile.classic-blackbox) and the AI `-blackbox` Dockerfiles install official OpenTelemetry OBI `v1.0.0` inside the container. [`docker/blackbox/20-obi-post-start.sh`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/20-obi-post-start.sh) renders [`docker/blackbox/obi.yaml.template`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/obi.yaml.template), selects the `app.jar` Java process (`OTEL_SERVICE_NAME=travel-ota`), propagates W3C `headers`, enables PostgreSQL query capture, redacts `cardNumber` and `cvv` on payment routes, and extracts JSON bodies for `/api/flights/*`, `/api/bookings/*`, `/v1/payments/*`, `/v1/notifications/*`, and `/ndc/v21.3/*`.
 
-See the [OBI distributed traces guide](https://opentelemetry.io/docs/zero-code/obi/distributed-traces/) and [Config v2 reference](https://opentelemetry.io/docs/zero-code/obi/configure/config-v2/) for Linux kernel and container deployment details.
+To use OBI with another service, follow the [Blackbox OBI instrumentation guide](/en/blackbox/instrumentation/obi).
 
 ## Use your own app
 
@@ -218,7 +218,7 @@ To apply this pattern to your own stack, assign a distinct OpenTelemetry `servic
 
 1. **Web app.** For bundled apps (Vite, Next.js, Webpack), install [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) and call [`RecordSdk.init`](/en/blackbox/reference/softprobe-js#recordsdk-init-options) with `ingestionKey` and `serviceName`. For plain HTML pages without a bundler, load `web-record.js` before your app script, call `window.RecordSdk.init(...)`, and allow your OTLP endpoint origin in `connect-src`. Use [`httpBodyCapture`](/en/blackbox/reference/softprobe-js#httpbodycaptureoptions-and-httpbodycaptureroute) to scope routes or add `redactJsonPaths`.
 2. **AI agent server.** Install [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk) and [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing), then call [`initVercelAiTelemetry`](/en/blackbox/reference/softprobe-js#initvercelaitelemetry-options) at server startup. For Python, OpenAI, LangChain, LangGraph, Google ADK, OpenCode, or standard OpenTelemetry GenAI (`gen_ai.*`), see the [Python SDK (`softprobe-py`)](/en/blackbox/reference/softprobe-py) and [JavaScript and TypeScript SDK (`softprobe-js`)](/en/blackbox/reference/softprobe-js) references.
-3. **Backend services.** Set `OTEL_SERVICE_NAME` on each backend process or Kubernetes workload and run OBI with your process selector (`cmd_args_glob` or `open_ports`) and `url_path_patterns` allowlist.
+3. **Backend services.** Use [OBI](/en/blackbox/instrumentation/obi) to capture a running Linux service, or follow the [OpenTelemetry guide for your language](/en/blackbox/instrumentation/#language-guides) to add session IDs and optional HTTP bodies.
 
 ## API references
 

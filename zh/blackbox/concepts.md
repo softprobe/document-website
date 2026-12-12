@@ -12,6 +12,8 @@ Softprobe Blackbox 中 Session、Step 与 OpenTelemetry 追踪采集的核心术
 
 Blackbox 从 OpenTelemetry `gen_ai.conversation.id` 或 `session.id` 解析 Session 身份，并通过相同的 W3C `trace_id` 关联 OpenTelemetry eBPF Instrumentation（OBI）采集的后端 HTTP span。OpenCode 将一次编码 Agent 对话及关联的嵌套子 Agent 任务映射为一个 Session。LangChain 与 LangGraph 使用应用自身的 thread、chat 或 session ID（例如 `configurable.thread_id`），当应用已提供会话 ID 时，Softprobe 不会另行生成替代 UUID。
 
+使用现有埋点[添加会话 ID 和可选消息体](/zh/blackbox/instrumentation/session-attributes)。
+
 ## Observation 与 Step
 
 Blackbox 将遥测存储为 OTLP span，并在界面中显示为 Steps。每个 Step 保留上报方的 OpenTelemetry `service.name` 与 span kind（`INTERNAL`、`SERVER`、`CLIENT`、`PRODUCER` 或 `CONSUMER`）：

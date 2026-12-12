@@ -12,6 +12,8 @@ A **Session** is one user or agent journey in Explorer. It groups spans by conve
 
 Blackbox resolves Session identity from OpenTelemetry `gen_ai.conversation.id` or `session.id`, and correlates backend HTTP spans recorded by OpenTelemetry eBPF Instrumentation (OBI) when they share the same W3C `trace_id`. OpenCode maps a coding-agent conversation and linked sub-agent tasks into one Session. LangChain and LangGraph use your application's thread, chat, or session ID, such as `configurable.thread_id`. Softprobe does not invent replacement conversation UUIDs when your app provides one.
 
+[Add a session ID and optional payloads](/en/blackbox/instrumentation/session-attributes) with your existing instrumentation.
+
 ## Observation and step
 
 Blackbox stores telemetry as OTLP spans and displays them as Steps. Each Step preserves its emitter's OpenTelemetry `service.name` and span kind (`INTERNAL`, `SERVER`, `CLIENT`, `PRODUCER`, or `CONSUMER`):

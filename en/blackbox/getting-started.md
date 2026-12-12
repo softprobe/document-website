@@ -4,103 +4,195 @@ title: Quick start
 
 # Quick start
 
-Get your Workspace Ingestion Key from [Softprobe Explorer](https://explorer.softprobe.ai) (Managed Cloud) or `bootstrap_project` via Blackbox MCP, apply the setup prompt or point an existing OpenTelemetry exporter at Blackbox with `service.name` and optional `agent.name`, and verify your first captured Session.
+Follow a request from the browser or agent into the backend, all the way to the HTTP body that shows what happened.
 
-To run Blackbox on your own machine with `docker compose up -d` and `AUTH_MODE=local` instead of Managed Cloud, follow [Self-host Blackbox](/en/blackbox/self-hosting).
+| What you want to do | Where to start |
+| --- | --- |
+| See how a diagnosis works | [Follow a recorded flight-booking session](/en/blackbox/how-to/investigate-a-failure). |
+| Debug your app on your machine | [Run Blackbox locally](#run-on-your-machine) and send telemetry from your app. |
+| Keep capturing sessions from deployed apps | [Connect an app to Managed Cloud](#connect-an-app-to-managed-cloud) or [self-host Blackbox](/en/blackbox/self-hosting) with persistent storage. |
 
-## Fastest path: one-sentence setup with a coding agent
+## Run on your machine {#run-on-your-machine}
 
-1. Install the `softprobe-blackbox` plugin in Claude Code, Cursor, Codex, OpenCode, or Antigravity (see [Investigate with a coding agent](/en/blackbox/coding-agent-skills)).
-2. Run `/blackbox:setup` or ask: `"Set up Blackbox for this repo"` (for AI agents and full apps) or `"Set up Blackbox API tracing for this backend"` (for backend services).
-3. Complete the 1-click browser sign-in if prompted. The agent ensures your workspace and retrieves its Workspace Ingestion Key (`INGESTION_KEY`) to `.env.local`, wires your SDK or `obi.yaml` with `service.name` and optional `agent.name`, and prints a clickable Explorer link.
+1. Download the `blackbox-linux-amd64` artifact from a successful `main` run in [Blackbox CI](https://github.com/softprobe/blackbox/actions/workflows/ci.yml). Sign in to GitHub to download it. See [Blackbox Releases](https://github.com/softprobe/blackbox/releases) for versioned builds.
+2. Unpack `blackbox-linux-amd64.tar.gz` and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. The first start downloads DuckDB extensions over HTTPS.
 
-See [Start with a coding agent](/en/ui-testing/agent-quickstart) for all Tester and Developer one-sentence prompts. If you prefer manual dashboard setup, follow the steps below.
+   ```bash
+   ./bin/blackbox up
+   ```
 
-## Flow
+3. Open [Explorer on your machine](http://127.0.0.1:8090). Blackbox starts one local workspace with SQLite and local Parquet files. You can open Explorer and send telemetry right away.
+4. Send traces from your existing instrumentation [directly over OTLP](/en/blackbox/how-to/send-otlp-directly) or [through an OpenTelemetry Collector](/en/blackbox/how-to/send-otlp-with-collector). Run a request and [confirm your first session](/en/blackbox/how-to/confirm-first-session).
 
-```mermaid
-flowchart LR
-  explorer["Explorer · Copy Workspace Ingestion Key"]
-  mcp["Add Blackbox MCP + OAuth"]
-  prompt["Copy setup prompt"]
-  paste["Paste into coding agent"]
-  verify["Check connection"]
-  explorer --> mcp --> prompt --> paste --> verify
+Blackbox accepts OTLP traces from any compatible SDK, auto-instrumentation, or Collector. It uses `session.id` to group a user journey and trace IDs to connect the calls across services in Session Graph. [How sessions are correlated](/en/blackbox/concepts#session)
+
+If your app needs instrumentation, [pick a guide for your stack](/en/blackbox/instrumentation/). Explorer starts with an empty workspace. While you connect your app, [see what a captured session looks like](/en/blackbox/how-to/investigate-a-failure).
+
+### Connect a coding agent to local MCP {#connect-local-mcp}
+
+With Blackbox running on your machine, add its Streamable HTTP server in your client. The default local instance is ready to query without signing in.
+
+::: code-group
+
+```bash [Codex]
+codex mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 ```
 
-## 1. Copy your Workspace Ingestion Key
+```bash [Claude Code]
+claude mcp add --transport http blackbox-local http://127.0.0.1:8090/mcp
+```
 
-Every workspace automatically includes an ingest-only **Workspace Ingestion Key** (`spk_...`) with zero mandatory agent registration. In Softprobe Explorer, open **Settings → Ingestion Keys** (or **Setup**) to copy the active key, or ask your coding agent to call `get_ingestion_key` or `bootstrap_project`.
+```json [Cursor]
+{
+  "mcpServers": {
+    "blackbox-local": { "url": "http://127.0.0.1:8090/mcp" }
+  }
+}
+```
 
-A Workspace Ingestion Key can send OTLP telemetry to `https://explorer.softprobe.ai/api/thelake/v1/traces`. It cannot read Sessions or manage workspace keys. Services and AI agents appear automatically in Explorer when spans include `service.name` and optional `agent.name`.
+```json [VS Code / Copilot]
+{
+  "servers": {
+    "blackbox-local": { "type": "http", "url": "http://127.0.0.1:8090/mcp" }
+  }
+}
+```
 
-## 2. Add Blackbox MCP and sign in
+```json [Antigravity]
+{
+  "mcpServers": {
+    "blackbox-local": { "serverUrl": "http://127.0.0.1:8090/mcp" }
+  }
+}
+```
 
-Add `https://explorer.softprobe.ai/mcp` as `blackbox` in Claude Code, Codex, Cursor, OpenCode, or Antigravity (`agy`) using the commands shown in Explorer, then complete the Explorer OAuth sign-in flow. Your coding agent uses this OAuth connection to call `list_workspaces`, `search_sessions`, and `get_session_spans`.
+```bash [OpenCode]
+opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
+```
 
-See [Investigate with a coding agent](/en/blackbox/coding-agent-skills) for client setup commands.
+```json [Gemini CLI]
+{
+  "mcpServers": {
+    "blackbox-local": { "httpUrl": "http://127.0.0.1:8090/mcp" }
+  }
+}
+```
 
-## 3. Configure telemetry capture
+```json [Windsurf]
+{
+  "mcpServers": {
+    "blackbox-local": { "serverUrl": "http://127.0.0.1:8090/mcp" }
+  }
+}
+```
 
-Copy a Blackbox setup prompt from Explorer **Setup** or generate one with the `bootstrap_project` MCP tool (`project_name`, `framework`, `environment`), then paste it into your application repository in your coding agent. The prompt includes your Workspace Ingestion Key, `@softprobe/web-record` browser configuration, official OpenTelemetry OBI v1.0.0 (`obi.yaml`) backend configuration, and AI framework setup with distinct OpenTelemetry `service.name` and optional `agent.name` values per tier:
+:::
 
-| App integration | What the setup prompt configures |
-|-----------------|----------------------------------|
-| **Traditional web app** | [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) (`serviceName` for the browser) and official OpenTelemetry OBI v1.0.0 (`OTEL_SERVICE_NAME` on each backend) |
-| **LangChain** | Browser and OBI capture plus [`softprobe[langchain]`](/en/blackbox/reference/softprobe-py#langchain-and-langgraph-softprobe-langchain) in Python or [`@softprobe/langchain`](/en/blackbox/reference/softprobe-js#softprobe-langchain) in TypeScript |
-| **Vercel AI** | Browser and OBI capture plus [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk) and [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing) (`serviceName` for the AI server) |
-| **OpenCode** | Browser and OBI capture plus [`@softprobe/opencode-plugin`](/en/blackbox/reference/softprobe-js#softprobe-opencode-plugin) |
-| **OpenTelemetry GenAI, OpenInference, or OpenLLMetry** | Standard OTLP HTTP trace export to Blackbox with `OTEL_SERVICE_NAME` and no custom Softprobe attributes |
+[Where to put the JSON](#client-configuration-files)
 
-### Direct OTLP export for existing OpenTelemetry apps
+When the connection is ready, [ask your agent to investigate a session](/en/blackbox/how-to/investigate-with-mcp).
 
-If your service already emits OpenTelemetry GenAI (`gen_ai.*`), Arize OpenInference (`openinference.*`), or Traceloop OpenLLMetry (`traceloop.*`) spans, point its standard OTLP HTTP trace exporter directly at Blackbox without adding custom span attributes:
+## Connect an app to Managed Cloud {#connect-an-app-to-managed-cloud}
 
-```sh
-export OTEL_SERVICE_NAME="my-agent"
-export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer-staging.softprobe.ai/api/thelake/v1/traces"
+Use Managed Cloud for ongoing capture and investigation with your team. [Sign in to Explorer](https://explorer.softprobe.ai) and open your workspace.
+
+### Choose how to connect your app {#direct-otlp-export-for-existing-opentelemetry-apps}
+
+In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer Settings](https://explorer.softprobe.ai/?settings=1) and configure your existing OpenTelemetry exporter. To use a coding agent, select its tab and connect it to hosted MCP. See [client sign-in instructions](/en/blackbox/coding-agent-skills) for all supported clients.
+
+::: code-group
+
+```bash [Manual]
+# Paste the Default Workspace Ingestion Key when prompted.
+read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
+printf '\n'
+export OTEL_SERVICE_NAME="checkout"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
-export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 ```
 
-For Softprobe SDKs, also set `SOFTPROBE_BASE_URL="https://explorer-staging.softprobe.ai/api/thelake"` when you use score APIs. This selects the API base for score writes; the OTLP endpoint selects where traces go. A generic `OTEL_EXPORTER_OTLP_ENDPOINT` is a base URL and the SDK appends `/v1/traces`; `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` is the full URL and is used as written. Signal-specific headers and protocol override the corresponding generic OTLP variables.
-
-Without an OTLP endpoint, Softprobe SDKs export traces to the production URL
-`https://explorer.softprobe.ai/api/thelake/v1/traces`, regardless of the score
-API base URL.
-
-Set `gen_ai.conversation.id` or `session.id` on your agent or request spans so turns group into Sessions, and give each browser app, AI agent, and backend service its own `serviceName` or `OTEL_SERVICE_NAME` so **Graph** and **Span Detail** identify every service clearly.
-
-#### Official OBI Config v2
-
-OBI Config v2 does not automatically copy OTLP environment variables into exporter fields. Reference the full traces URL in `obi.yaml`; the `otlp_http` exporter and `encoding: protobuf` select HTTP/protobuf. A signal-specific traces endpoint is used as written. If you use the generic `OTEL_EXPORTER_OTLP_ENDPOINT`, append `/v1/traces` in the YAML. Keep the Ingestion Key in the OBI process environment and interpolate it into the YAML:
-
-```yaml
-tracer_provider:
-  processors:
-    - batch:
-        exporter:
-          otlp_http:
-            endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT}
-            encoding: protobuf
-            headers:
-              - name: Authorization
-                value: "Bearer ${INGESTION_KEY}"
+```bash [Codex]
+codex mcp add blackbox --url https://explorer.softprobe.ai/mcp
+codex mcp login blackbox
 ```
 
-Set `OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=staging` on each instrumented application/container so OBI can attach it to that workload's spans. Config v2's top-level `resource.attributes` supports only `service.name`, `service.namespace`, `host.name`, and `host.id`; it cannot set `deployment.environment.name` globally.
+```bash [Claude Code]
+claude mcp add --transport http blackbox https://explorer.softprobe.ai/mcp
+```
 
-See [End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing), [OpenCode install](/en/blackbox/opencode), and [LangChain install](/en/blackbox/langchain) for complete examples.
+```json [Cursor]
+{
+  "mcpServers": {
+    "blackbox": { "url": "https://explorer.softprobe.ai/mcp" }
+  }
+}
+```
 
-## 4. Verify capture
+```json [VS Code / Copilot]
+{
+  "servers": {
+    "blackbox": { "type": "http", "url": "https://explorer.softprobe.ai/mcp" }
+  }
+}
+```
 
-Run a synthetic journey in your app, then ask your coding agent to verify the captured Session via Blackbox MCP or click **Check connection** in Explorer. Explorer checks that service spans appear in **Graph** and that `agent`, `generation`, and `tool` steps appear in **Trajectory** for AI apps.
+```json [Antigravity]
+{
+  "mcpServers": {
+    "blackbox": { "serverUrl": "https://explorer.softprobe.ai/mcp" }
+  }
+}
+```
 
-## Next
+```bash [OpenCode]
+opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
+```
 
-- [End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing)
-- [OpenCode install](/en/blackbox/opencode)
-- [LangChain install](/en/blackbox/langchain)
-- [Concepts](/en/blackbox/concepts)
+```json [Gemini CLI]
+{
+  "mcpServers": {
+    "blackbox": { "httpUrl": "https://explorer.softprobe.ai/mcp" }
+  }
+}
+```
+
+```json [Windsurf]
+{
+  "mcpServers": {
+    "blackbox": { "serverUrl": "https://explorer.softprobe.ai/mcp" }
+  }
+}
+```
+
+:::
+
+[Where to put the JSON](#client-configuration-files)
+
+For the agent path, complete browser sign-in from your client. Then send this prompt from your app repository.
+
+```text
+Set up Blackbox capture for this app. Use Blackbox MCP to call get_ingestion_key for the Default key in my workspace. Put the key in my app's local environment and configure export for the instrumentation this app uses.
+```
+
+For the manual path, use the [instrumentation guide for your stack](/en/blackbox/instrumentation/) if you still need to instrument the app. See [Configuration](/en/blackbox/configuration#send-telemetry) for exporter settings.
+
+### Confirm the first capture
+
+Run a request or agent turn you can recognize. Open **Sessions** in Explorer and look for that run. [Check which services and payloads arrived](/en/blackbox/how-to/confirm-first-session), then [ask your agent to investigate](/en/blackbox/how-to/investigate-with-mcp).
+
+### Client configuration files {#client-configuration-files}
+
+For JSON tabs, merge the server entry into your client's configuration file.
+
+| Client | Configuration file |
+| --- | --- |
+| Cursor | `.cursor/mcp.json` |
+| VS Code / Copilot | `.vscode/mcp.json` |
+| Gemini CLI | `~/.gemini/settings.json` |
+| Antigravity | `.agents/mcp_config.json` |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+
+## Run Blackbox as a service you manage {#self-host}
+
+For long-term capture on your infrastructure, follow [Self-host Blackbox](/en/blackbox/self-hosting). The walkthrough starts with a single workspace on loopback and a persistent PostgreSQL catalog and Parquet warehouse. Configure authentication separately for a team deployment.

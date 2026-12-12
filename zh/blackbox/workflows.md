@@ -1,0 +1,15 @@
+---
+title: Blackbox 操作指南
+---
+
+# Blackbox 操作指南
+
+接入遥测、排查会话并分享证据。
+
+- [通过完整消息体排查故障](/zh/blackbox/how-to/investigate-a-failure)
+- [从应用直接上报 trace](/zh/blackbox/how-to/send-otlp-directly)
+- [通过 OpenTelemetry Collector 上报 trace](/zh/blackbox/how-to/send-otlp-with-collector)
+- [确认应用的首个会话](/zh/blackbox/how-to/confirm-first-session)
+- [用编码 Agent 排查会话](/zh/blackbox/how-to/investigate-with-mcp)
+- [将故障 span 分享给同事](/zh/blackbox/how-to/share-a-span)
+- [验证自托管工作区](/zh/blackbox/how-to/verify-self-hosting)

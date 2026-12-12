@@ -1,0 +1,46 @@
+---
+title: OpenTelemetry for .NET
+---
+
+# OpenTelemetry for .NET
+
+## Set up export
+
+Install `OpenTelemetry.Exporter.OpenTelemetryProtocol` and add `AddOtlpExporter()` to your tracer provider. In ASP.NET Core, register `AddAspNetCoreInstrumentation()` with that provider to get a server activity for each request. [Official SDK guide](https://opentelemetry.io/docs/languages/dotnet/exporters/)
+
+Use the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-destination) for the target service. You can export to Blackbox directly or point the exporter at a Collector that forwards to Blackbox.
+
+The .NET `AddOtlpExporter()` reads the generic exporter environment variables. For a local traces-only exporter, set the base endpoint below. For Managed Cloud, use the base URL `https://explorer.softprobe.ai/api/thelake` and the generic `OTEL_EXPORTER_OTLP_HEADERS` with the workspace key. [Exporter environment variables](https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#configuration)
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+```
+
+For a console app or worker, register an `ActivitySource` with `AddSource("travel-api")` and start the activity with `using var activity = source.StartActivity("review-credit");`.
+
+## Attach the session ID and optional bodies
+
+Use the app’s session or conversation ID inside a request after it becomes available. If you are starting your own span, set the attributes before it ends. Only set the optional body attributes when the application has collected and approved those payloads. [Session and payload format](/en/blackbox/instrumentation/session-attributes)
+
+```csharp
+using System.Diagnostics;
+
+// Inside the request handler.
+var activity = Activity.Current;
+activity?.SetTag("session.id", sessionId);
+// Optional. These are approved, serialized JSON strings.
+activity?.SetTag("http.request.body", requestJson);
+activity?.SetTag("http.response.body", responseJson);
+```
+
+## Automatic instrumentation {#automatic-instrumentation}
+
+Install the official .NET automatic instrumentation. On Linux, load its startup script before launching the app. Use the same `Activity.Current` code inside an ASP.NET Core request. Register any custom `ActivitySource` with `OTEL_DOTNET_AUTO_TRACES_ADDITIONAL_SOURCES`. [Official setup instructions](https://opentelemetry.io/docs/zero-code/dotnet/)
+
+```bash
+. "$HOME/.otel-dotnet-auto/instrument.sh"
+dotnet App.dll
+```
+
+Run an app action and [check the session in Explorer](/en/blackbox/how-to/confirm-first-session).

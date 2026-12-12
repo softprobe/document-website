@@ -34,6 +34,10 @@ Run before opening a docs PR. CI should run the same check.
 
 When you change `en/testing/...`, update the matching `zh/testing/...` path unless the page is intentionally English-only (note why in the PR).
 
+## Setup options
+
+Use VitePress code groups for equivalent commands or settings, such as Manual, Codex, Claude Code, Cursor, and Antigravity. Put the common instructions outside the tabs. Use separate sections or pages when deployment options have different prerequisites or outcomes.
+
 ## Screenshots
 
 Take screenshots from the latest v2 console, in the language of the page (`public/img/docs/testing/zh/` for Chinese, `en/` for English). Button and menu names quoted in the text must match the console's i18n strings exactly.

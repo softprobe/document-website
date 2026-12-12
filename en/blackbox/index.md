@@ -4,27 +4,60 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-Capture full-stack web and AI agent sessions into [Softprobe Explorer](https://explorer.softprobe.ai). Inspect browser DOM replay, HTTP request and response bodies, LLM generations, tool calls, and Findings in one place.
+Your business runs on software. How much of what happens inside it can you go back and see?
 
-Blackbox connects browser frontends ([`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record)), Linux backends (OpenTelemetry eBPF Instrumentation), and AI frameworks ([Vercel AI SDK](/en/blackbox/vercel-ai-sdk), [LangChain and LangGraph](/en/blackbox/langchain), [OpenCode](/en/blackbox/opencode), OpenAI, and standard OpenTelemetry GenAI) so every user journey becomes a correlated Session.
+**Blackbox is a full-fidelity, end-to-end session tracing tool for AI agents, web apps, and backend services.**
+
+It’s the flight recorder for your business. It keeps a record of what customers do, what models see and generate, which tools agents call, and what your services send back. Keep that record affordably at scale and learn which workflows succeed, where customers get stuck, and how your agents handle real requests.
+
+- **Inspect the full session in [Softprobe Explorer](https://explorer.softprobe.ai).** Replay the browser session, read model inputs and outputs, and trace tool calls into backend traces with full HTTP request and response bodies. Trajectory shows what happened in order. Session Graph shows how the calls connect.
+- **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Query sessions in the built-in Explorer, explore traces and logs in Grafana with TraceQL and LogQL, or analyze open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
+- **Keep the evidence that used to cost too much to store.** Teams sample traces and drop payloads to control storage costs. Blackbox uses compressed Parquet to make it practical to retain full HTTP bodies, model messages, and tool results at scale. When you self-host, you choose where the evidence lives.
+- **Speed up recurring queries.** Promote frequently queried attributes such as `user.id` or `order.id` to typed columns. TheLake’s benchmark measured **about 3× to 6× faster** workflow aggregations using a promoted column. [Column promotion](/en/blackbox/query/column-promotion) · [Benchmark](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#2-workspace-column-promotion-promoted-vs-variant-sql--sml-read-scaling)
+
+## Watch a session in Explorer {#watch-a-session-in-explorer}
+
+Follow a flight search from the traveler's browser to the airline's response. The recording shows what the traveler saw, Trajectory exposes the model's input and tool results, and Session Graph opens the HTTP request and response behind the search.
+
+<video controls playsinline preload="none" poster="/videos/blackbox/session-walkthrough.webp" aria-label="Blackbox flight-search walkthrough" style="display: block; width: 100%; height: auto; border-radius: 8px;">
+  <source src="/videos/blackbox/session-walkthrough.mp4" type="video/mp4">
+  <track kind="captions" src="/videos/blackbox/session-walkthrough.en.vtt" srclang="en" label="English" default>
+</video>
+
+## Observability from first principles {#observability-from-first-principles}
+
+**Capture the whole session. Query on demand.** Blackbox keeps the full record in low-cost object storage. Looking up a session by ID and time range keeps the read focused as your archive grows.
+
+S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. Virginia). [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)
+
+**What a gigabyte buys.** [TheLake](https://github.com/softprobe/thelake) is the open-source data lake that stores Blackbox sessions. In its December 8, 2026 benchmark, 32 writers stored 29,175,360 full-payload spans in 196.37 GB of compressed Parquet on Google Cloud Storage. At 160 spans per session, that’s about 1.1 MB per benchmark session. At the same density, 50 sessions would take about 54 MB. One gigabyte is more than 10 times that footprint. [TheLake benchmark and workload](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
+
+**What a lookup reads.** In the same benchmark, a session lookup skipped more than 99% of Parquet files and returned all 160 spans in 396 ms at warm p50. [TheLake session-read benchmark](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
+
+## Query your sessions {#query-your-sessions}
+
+- **Built-in Explorer.** [Find sessions and run SQL in Softprobe Explorer](/en/blackbox/query/explorer).
+- **Traces and logs.** [Grafana](/en/blackbox/query/grafana), [TraceQL](/en/blackbox/query/traceql), [LogQL](/en/blackbox/query/logql)
+- **Read DuckLake tables.** [DuckDB](/en/blackbox/query/duckdb), [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [DataFusion](/en/blackbox/query/datafusion)
+- **Connect to Iceberg tables.** [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake), [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio)
+- **Analyze in Python.** [Polars](/en/blackbox/query/polars)
+
+A DuckLake client reads the catalog and queries the existing Parquet files in place. Start with [DuckDB](/en/blackbox/query/duckdb) or use a connector that supports your catalog version and storage. For Iceberg engines, [expose your tables through an Iceberg catalog](/en/blackbox/query/iceberg). We can help connect a bridge that reads the existing files. [DuckLake clients](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
 
 ## Start here
 
-1. **[Quick start](/en/blackbox/getting-started).** Install `softprobe-blackbox` and run `/blackbox:setup` in your coding agent for 1-click OAuth, `.env.local` provisioning, and SDK wiring.
+1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.
 2. **[Start with a coding agent](/en/ui-testing/agent-quickstart).** Pick a one-sentence prompt by task (UI testing, API tracing, or AI agent observability).
-3. **[Self-host Blackbox](/en/blackbox/self-hosting).** Run Explorer locally with `docker compose up -d` (`AUTH_MODE=local`) and connect local MCP at `http://127.0.0.1:8787/mcp`.
-4. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
-5. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
+3. **[Blackbox how-tos](/en/blackbox/workflows).** Follow a failed request from first capture to investigation and sharing.
+4. **[Self-host Blackbox](/en/blackbox/self-hosting).** Use the same executable as a server with a PostgreSQL catalog.
+5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
+6. **[Concepts](/en/blackbox/concepts).** Learn how Sessions, Steps, `gen_ai.conversation.id`, and Findings fit together.
 
-## Instrument your app
+## Instrument your app {#instrument-your-app}
 
-| Stack | Integration guide | SDK / API reference |
-|-------|-------------------|---------------------|
-| **Browser + backend HTTP bodies** | [End-to-end session tracing](/en/blackbox/end-to-end-session-tracing#use-your-own-app) | [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) |
-| **Vercel AI SDK (Node.js)** | [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) | [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk) |
-| **LangChain or LangGraph** | [LangChain and LangGraph](/en/blackbox/langchain) | [`@softprobe/langchain`](/en/blackbox/reference/softprobe-js#softprobe-langchain), [`softprobe.langchain`](/en/blackbox/reference/softprobe-py#langchain-and-langgraph-softprobe-langchain) |
-| **OpenCode** | [OpenCode](/en/blackbox/opencode) | [`@softprobe/opencode-plugin`](/en/blackbox/reference/softprobe-js#softprobe-opencode-plugin) |
-| **Custom JS, Python, or OpenAI apps** | [Quick start](/en/blackbox/getting-started#direct-otlp-export-for-existing-opentelemetry-apps) | [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing), [`softprobe-py`](/en/blackbox/reference/softprobe-py) |
+[Choose an instrumentation method](/en/blackbox/instrumentation/) for your AI framework, browser, language SDK, automatic instrumentation, or OBI. Each path shows how to get your first session into Explorer.
+
+Already instrumented? [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) or [forward with a Collector](/en/blackbox/how-to/send-otlp-with-collector).
 
 ## Investigate Sessions
 
@@ -38,7 +71,7 @@ Existing definitions also appear as labels. Changing a definition creates a new 
 
 For example, label a session's outcome as **Failed** and record `lookup_order` as the expected tool. A failed outcome helps find regression examples; the expected tool gives an evaluation a concrete behavior to check. When testing a new agent run, supply any necessary test data or mocks as part of your own evaluation.
 
-Use the SQL page to query and export score records for your own evaluation workflow. That export contains query results; it does not create a frozen dataset. Review exported data for sensitive content before sharing it.
+Use [Explorer’s SQL page](/en/blackbox/query/explorer#run-sql-in-explorer) to query and export score records for your own evaluation workflow. That export contains query results; it does not create a frozen dataset. Review exported data for sensitive content before sharing it.
 
 ## Other Softprobe products
 
