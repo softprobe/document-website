@@ -37,7 +37,15 @@ span?.setAttribute("http.request.body", requestJson);
 span?.setAttribute("http.response.body", responseJson);
 ```
 
-如果前端已使用 [OpenTelemetry Web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/)，可以在浏览器 span 上设置同一属性，再发往浏览器可访问且允许当前来源的地址。工作区凭证应保存在自己的代理服务端。
+### 使用 OpenTelemetry Web SDK 跟踪浏览器会话 {#browser-sdk}
+
+使用 Web SDK 通过 OTLP/HTTP 上报浏览器 HTTP CLIENT span。为每个 span 设置应用自己的不透明会话 ID，并且只附加经批准的请求和响应字段。将 W3C `traceparent` 传给 REST 服务，使 Explorer 可以在对应浏览器请求下显示服务端 span。
+
+将数据发送至允许前端来源的 Collector 或凭证代理。Blackbox 摄取密钥保存在该服务的 exporter 配置中。浏览器只需要 Collector URL。
+
+[经典版 demo-ota 示例](https://github.com/softprobe/blackbox/tree/feat/rc/e2e#verify-a-standard-opentelemetry-browser-session)使用 `@opentelemetry/sdk-trace` 3.1.2 和 OTLP protobuf exporter 0.302.0。在 Chromium 中完成搜索、预订、支付、出票和订单查询，然后在 Explorer 中查看获准采集的浏览器请求体与响应体以及关联的 Java 服务 span。OpenTelemetry 将[浏览器埋点标为实验性功能](https://opentelemetry.io/docs/languages/js/getting-started/browser/)。
+
+如需在 Explorer 中查看语义操作和 DOM 回放，请使用[浏览器录制](/zh/blackbox/reference/web-record)。
 
 ## 自动埋点 {#automatic-instrumentation}
 
