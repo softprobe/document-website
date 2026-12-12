@@ -4,13 +4,15 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-你还在猜测结账为何失败，下一笔订单就可能已经受到影响。打开 Blackbox 中失败的会话，从客户点击的操作一路追到 AI Agent 的工具调用和服务器返回的完整响应，定位结账出错的具体环节。
+你的业务依靠软件运转。需要回看时，你能看清其中多少细节？
 
-**面向 AI Agent、Web 应用和后端服务的端到端全保真会话追踪。**
+**Blackbox 是一款面向 AI Agent、Web 应用和后端服务的端到端全保真会话追踪工具。**
+
+它就像业务的飞行记录仪，记录客户做了什么、模型接收和生成了什么、Agent 调用了哪些工具，以及服务返回了什么。你可以用可控的成本大规模保留这些记录，了解哪些流程顺利完成、客户在哪里卡住，以及 Agent 如何处理真实请求。
 
 - **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
 - **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。在内置的 Explorer 中查询会话，在 Grafana 中用 TraceQL 和 LogQL 查询 trace 和日志，或用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析开放 Parquet 数据。
-- **保留曾因成本而舍弃的证据。** 团队为了控制存储成本，会对 trace 采样或丢弃消息体。Blackbox 借助 [thelake](https://github.com/softprobe/thelake) 的压缩 Parquet 存储，可以经济地大规模保留完整 HTTP 消息体、模型消息和工具结果。自托管时，你可以选择将数据存在哪里。
+- **保留曾因成本而舍弃的证据。** 团队为了控制存储成本，会对 trace 采样或丢弃消息体。Blackbox 使用压缩 Parquet 存储，可以经济地大规模保留完整 HTTP 消息体、模型消息和工具结果。自托管时，你可以选择将数据存在哪里。
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
 
@@ -23,9 +25,9 @@ title: Softprobe Blackbox
 
 ## 从第一性原理看可观测性 {#observability-from-first-principles}
 
-在 S3 Standard 存储 1 GB 数据，每月大约只需 2 美分。为什么还要丢掉可能说明故障原因的消息体？
+在 S3 Standard 存储 1 GB 数据，每月大约只需 2 美分。为什么要丢掉能帮助你了解业务实际运行情况的细节？
 
-**1 GB 能存多少会话？** TheLake 于 2026 年 12 月 8 日运行的基准测试中，32 个 writer 将 29,175,360 个带完整消息体的 span 写入 Google Cloud Storage，占用 196.37 GB 压缩 Parquet 存储。每个基准会话包含 160 个 span，平均约占 1.1 MB。按相同的数据密度，50 个完整会话约占 54 MB，1 GB 是其 10 倍以上。[TheLake 基准测试与负载](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
+**1 GB 能存多少会话？** [TheLake](https://github.com/softprobe/thelake) 是为 Blackbox 存储会话的开源数据湖。在其 2026 年 12 月 8 日的基准测试中，32 个 writer 将 29,175,360 个带完整消息体的 span 写入 Google Cloud Storage，占用 196.37 GB 压缩 Parquet 存储。每个基准会话包含 160 个 span，平均约占 1.1 MB。按相同的数据密度，50 个完整会话约占 54 MB，1 GB 是其 10 倍以上。[TheLake 基准测试与负载](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
 
 参考价格为美国东部（弗吉尼亚北部）S3 Standard 前 50 TB 每 GB 每月 2.3 美分。请按实际保留的数据量估算存储费，并单独计算请求、传输、摄取和查询计算费用。[Amazon S3 定价](https://aws.amazon.com/s3/pricing/) · [AWS 定价计算器说明](https://aws.amazon.com/calculator/calculator-assumptions/)
 
