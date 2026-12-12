@@ -6,7 +6,7 @@ title: How to test iOS and Android apps
 
 Automate iOS and Android UI tests and optionally check what your backend sent to downstream services. The runner can replay cached `agent.act` steps in CI. A coding agent can also use recorded mobile actions through Blackbox MCP to write `@softprobe/e2e/mobile` or Maestro tests.
 
-The examples on this page illustrate backend checks using an invitation app; they are not a standalone demo. A separate UI-only mobile walkthrough is not yet available.
+For a first test, [book a flight in the mobile travel app](/en/ui-testing/mobile-first-test). The verified Travel OTA example below adds an optional backend check and session capture; the invitation app examples show the same setup with a different app.
 
 Both mobile capture paths can export `softprobe.ui.action` spans to a configured sink. Host capture observes actions driven by the test engine. The in-app SDK path can also capture manual or real-user sessions; its examples instrument specific actions and controls. Backend assertions require correlated backend telemetry. See [how to choose a capture path](/en/ui-testing/frontend-instrumentation) for a comparison.
 
@@ -18,6 +18,14 @@ Both mobile capture paths can export `softprobe.ui.action` spans to a configured
 - **Turn a manual session into a test:** Ask a developer to [add in-app capture](/en/ui-testing/mobile#path-2), record the session, and [ask a coding agent to draft a test](/en/ui-testing/mobile#generate-from-sessions). Review and run the draft against your app.
 
 Backend request checks require backend tracing. The examples below are integration guides, so adapt them to your app and test environment.
+
+## Optional Travel OTA capture on Android {#travel-ota-capture}
+
+The [first mobile booking test](/en/ui-testing/mobile-first-test) stays UI-only. To check its backend request and use recorded actions to draft another test, use Path 1 with the native Android debug app, local Explorer/TheLake, and official OpenTelemetry OBI 1.0.0 attached to the same plain Java backend container. The debug app accepts the host proxy URL as a launch argument; no capture SDK is added to the app or backend image.
+
+On an Android 15 (API 35) emulator, `softprobeMobile` host capture persisted 11 `host_agent` actions for the booking. `get_session_semantic_actions` linked the search, booking, and payment actions to traces. With OBI sending spans to the local sink, `trace.outboundHttp` verified a persisted `POST /api/flights/search` server span and a successful downstream `/airshopping` request. A coding agent used the captured action timeline to draft a deterministic test; the run passed all 14 steps with zero model calls or tokens.
+
+This example verifies request correlation and HTTP status. OBI body capture was disabled, so it does not verify request or response bodies. The persisted session and backend spans require a configured sink and backend tracing; the linked UI-only first test does not. These capture results were verified on native Android only.
 
 ## Choose a capture path {#choose-path}
 
@@ -42,7 +50,7 @@ This Android-oriented example assumes an app build that accepts a proxy URL at l
 On Node.js 22.13 or newer, install `@softprobe/e2e`, `e2e`, `@e2e-dev/mobile`, `zod`, and an AI SDK model provider package such as `@ai-sdk/openai` for recording uncached steps:
 
 ```bash
-npm install -D @softprobe/e2e e2e@0.24.0 @e2e-dev/mobile@0.12.8 @ai-sdk/openai zod
+npm install -D @softprobe/e2e e2e@0.25.0 @e2e-dev/mobile@0.12.9 @ai-sdk/openai zod
 ```
 
 Boot an Android Emulator visible in `adb devices` or a macOS iOS Simulator visible in `xcrun simctl list devices booted`. Export OpenTelemetry HTTP spans or attach official OpenTelemetry OBI on your backend with your workspace Ingestion Key, as shown in [End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).

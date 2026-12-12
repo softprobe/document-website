@@ -6,7 +6,7 @@ title: 如何测试 iOS 与 Android 应用
 
 自动化运行 iOS 与 Android 移动端 UI 测试，并按需检查后端向外部服务发出的请求。运行器可以在 CI 中回放缓存的 `agent.act` 步骤。编码 Agent 也可以通过 Blackbox MCP 使用录制的移动端动作编写 `@softprobe/e2e/mobile` 或 Maestro 测试。
 
-本页使用邀请应用说明后端检查，并非可以独立运行的演示。目前还没有单独的移动端 UI 测试入门教程。
+首次运行移动端测试，可以先[在机票应用中完成预订](/zh/ui-testing/mobile-first-test)。下方已验证的 Travel OTA 示例展示了如何增加可选的后端检查和会话采集，邀请应用示例则用另一个应用说明相同配置。
 
 两条移动端采集路径都可以将 `softprobe.ui.action` span 导出到已配置的接收端。宿主机采集记录测试引擎驱动的动作。应用内 SDK 路径还可以采集手动测试或真实用户会话；示例中需要为特定操作和控件接入采集。后端断言需要关联的后端跟踪。请参阅[如何选择采集路径](/zh/ui-testing/frontend-instrumentation)。
 
@@ -18,6 +18,14 @@ title: 如何测试 iOS 与 Android 应用
 - **从手动操作生成测试：**请开发人员[接入应用内采集](/zh/ui-testing/mobile#path-2)，录制会话，再[让编码 Agent 编写测试草稿](/zh/ui-testing/mobile#generate-from-sessions)。请在自己的应用上审查并运行草稿。
 
 检查后端请求需要后端跟踪。下方示例用于说明接入方式，请根据你的应用和测试环境调整。
+
+## 在 Android 上采集 Travel OTA 会话 {#travel-ota-capture}
+
+[第一个移动端预订测试](/zh/ui-testing/mobile-first-test)仍然只检查 UI。如需检查后端请求，并根据录制的动作编写另一个测试，请使用路径 1、原生 Android 调试版应用、本地 Explorer/TheLake，以及连接到同一纯 Java 后端容器的官方 OpenTelemetry OBI 1.0.0。调试版应用可通过启动参数接收宿主机代理地址；无需在应用或后端镜像中添加采集 SDK。
+
+在 Android 15（API 35）模拟器上，`softprobeMobile` 宿主机采集保存了这次预订的 11 个 `host_agent` 动作。`get_session_semantic_actions` 将航班搜索、预订和付款动作关联到跟踪数据。OBI 将 span 发送到本地接收端后，`trace.outboundHttp` 验证了已持久化的 `POST /api/flights/search` 服务端 span，以及状态成功的下游 `/airshopping` 请求。编码 Agent 根据采集的动作时间线编写了确定性测试；测试 14 个步骤全部通过，模型调用和 token 数均为零。
+
+此示例验证请求关联和 HTTP 状态。OBI 未启用请求体采集，因此不会验证请求或响应正文。持久化会话和后端 span 需要配置接收端与后端跟踪；上方链接的 UI-only 首次测试不需要这些配置。目前仅在原生 Android 上验证了此采集流程。
 
 ## 选择采集路径 {#choose-path}
 
@@ -42,7 +50,7 @@ title: 如何测试 iOS 与 Android 应用
 在 Node.js 22.13 及以上环境中，安装 `@softprobe/e2e`、`e2e`、`@e2e-dev/mobile`、`zod`，以及首次录制步骤所需的 AI SDK 模型包（例如 `@ai-sdk/openai`）：
 
 ```bash
-npm install -D @softprobe/e2e e2e@0.24.0 @e2e-dev/mobile@0.12.8 @ai-sdk/openai zod
+npm install -D @softprobe/e2e e2e@0.25.0 @e2e-dev/mobile@0.12.9 @ai-sdk/openai zod
 ```
 
 启动一台可通过 `adb devices` 识别的 Android 模拟器，或在 macOS 上启动可通过 `xcrun simctl list devices booted` 识别的 iOS 模拟器。使用工作区 Ingestion Key 在后端导出 OpenTelemetry HTTP span 或挂载官方 OpenTelemetry OBI，具体配置见[快速开始](/zh/blackbox/getting-started)。

@@ -6,23 +6,21 @@ title: Softprobe UI Testing
 
 A booking page says “Success”. Did the app also ask the email service to send a confirmation? A screen check alone cannot answer that.
 
-In the web example, the `e2e` runner uses an AI model to perform actions you describe, such as searching for a flight and booking it. Your test checks results you choose, such as whether flights appear.
+Softprobe UI Testing supports AI-assisted end-to-end testing for web and mobile apps. For web, the `e2e` runner can use an AI model to perform actions you describe, such as searching for and booking a flight. For mobile, a coding agent can generate a scripted test that runs the app on an Android Emulator or iPhone Simulator. In both workflows, the test checks results you choose, such as available flights or a booking confirmation.
 
-**You can also check what happened behind the screen.** With Blackbox and backend tracing, the test can check for the confirmation request and link to the related trace if the request is missing. You can also add these checks to a Playwright test. This requires server-side setup and does not prove the email was delivered.
+With Blackbox and backend tracing, a test can also check for the confirmation request and link to the related trace if the request is missing. You can add these checks to an existing Playwright test. This requires server-side setup and does not prove the email was delivered.
 
-You can start with the web example without changing the app or setting up backend tracing. If your goal is only to check the screen, [ordinary Playwright tests](https://playwright.dev/docs/writing-tests) are another option.
-
-Testing a mobile app? The [iOS and Android guide](/en/ui-testing/mobile) covers AI-assisted actions and generating tests from recorded sessions. Its current example includes backend checks and is not a standalone demo.
+Start with a web or mobile UI test without setting up backend tracing. Add backend tracing when you also need to verify requests made by the app's server.
 
 ## Choose where to start
 
-- **Start with a coding agent (recommended):** [Pick a one-sentence prompt](/en/ui-testing/agent-quickstart) for web UI, mobile UI, backend API validation, or recorded sessions (`generate_e2e_test`).
-- **Author from scratch:** [Write a web UI test](/en/ui-testing/classic-web-first-test) or [describe steps in plain English (`e2e`)](/en/ui-testing/natural-language) with deterministic `.e2e/cache/` replay.
-- **Author from a recorded session:** [Generate a test from recorded sessions](/en/ui-testing/from-sessions) using Explorer's **Copy test prompt** button.
-- **Author from a failing trace or check backend calls:** [Add checks to Playwright](/en/ui-testing/web#playwright-fixture) or follow the [backend-check tutorial](/en/ui-testing/tutorial).
-- **Test a mobile app (optional add-on):** [Choose a mobile workflow](/en/ui-testing/mobile#choose-workflow).
+- **Use a coding agent (recommended):** [Pick a one-sentence prompt](/en/ui-testing/agent-quickstart) for web, mobile, backend API validation, or recorded sessions (`generate_e2e_test`).
+- **Test a web app:** [Write your first AI-assisted web test](/en/ui-testing/classic-web-first-test) to search for flights and complete a booking.
+- **Test a mobile app:** [Generate and run your first mobile UI test](/en/ui-testing/mobile-first-test) on an Android Emulator or iPhone Simulator.
+- **Check backend requests:** [Add checks to an existing Playwright test](/en/ui-testing/web#playwright-fixture) or follow the [backend-check tutorial](/en/ui-testing/tutorial).
+- **Start from a recorded session:** [Generate a test from recorded sessions](/en/ui-testing/from-sessions) using Explorer's **Copy test prompt** button.
 
-## See a flight booking
+## Web example: flight booking
 
 This travel demo searches from London to Paris. A UI test can check that flights appear, then complete a booking and check the payment success message.
 
@@ -44,15 +42,7 @@ The video shows the same demo booking with fictional passenger details and a tes
 <p>The traveler selects London Heathrow and Paris Charles de Gaulle, searches, and selects a flight. They enter fictional passenger and contact details, confirm the booking, and pay with a test card. The demo displays a booking reference and a payment success message. There is no audio. The video does not verify email delivery.</p>
 </details>
 
-## Check the page
-
-Describe the steps in plain language and check the visible result. Start without changing the app or setting up backend tracing.
-
-- [Write tests with Playwright](https://playwright.dev/docs/writing-tests) (external Playwright documentation)
-- [Write your first web UI test](/en/ui-testing/classic-web-first-test)
-- [Describe UI tests in plain English](/en/ui-testing/natural-language). For UI-only tests, leave out backend trace setup.
-
-## Optional: check backend requests
+## Extend a test to check backend requests
 
 A page can show “Success” even when the app did not request an email from its email service. Enable Softprobe tracing to check the server's request and inspect the related trace. A developer may need to enable tracing on the server. Checking the request does not prove the email was delivered.
 
@@ -62,7 +52,4 @@ A page can show “Success” even when the app did not request an email from it
 
 Add the frontend SDK when you want to capture browser sessions, including manual test sessions, and use those recordings to generate tests.
 
-## Choose a platform
-
-- [Web testing](/en/ui-testing/web)
-- [Mobile testing](/en/ui-testing/mobile)
+For platform-specific options, see [web testing](/en/ui-testing/web) and [mobile testing](/en/ui-testing/mobile).
