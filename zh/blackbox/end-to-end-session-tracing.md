@@ -42,6 +42,21 @@ docker run --rm --privileged -p 127.0.0.1:8080:8080 \
 
 Linux eBPF 或 tracefs 不可用时，镜像会使用内置的 OpenTelemetry Java Agent 采集 Java HTTP span 和状态码。要采集本演练允许的请求和响应消息体，请使用上面的 Linux OBI 启动方式。
 
+### 将演示数据发送到本机 Blackbox {#send-the-demo-to-local-blackbox}
+
+在 Linux 上[启动 Blackbox 原生安装包](/zh/blackbox/getting-started#run-on-your-machine)。打开本机 Explorer 的 **Settings → Ingestion Keys**，复制本地工作区的采集密钥。使用 host 网络运行同一个预埋点经典网页镜像，让后端和浏览器都能访问本机 OTLP/HTTP 端口。
+
+```sh
+export INGESTION_KEY="spk_REPLACE_WITH_LOCAL_WORKSPACE_KEY"
+
+docker run --rm --privileged --network host \
+  -e INGESTION_KEY \
+  -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:4318/v1/traces \
+  docker.io/softprobe/demo-ota:v3.0.0-rc.1-classic-blackbox
+```
+
+如果修改了 OTLP/HTTP 端口，请使用 `blackbox up` 打印的 `OTLP HTTP` 地址。完成下面的行程，并在[本机 Explorer](http://127.0.0.1:8090) 打开会话。将会话 ID 填入 [DuckDB 只读查询](/zh/blackbox/query/duckdb)，从原有的本机仓库读取同一份采集数据。也可以在 [Polars](/zh/blackbox/query/polars) 中使用同一个目录和会话 ID。
+
 ### 为 v3.0.0 构建包含采集修复的镜像 {#build-the-capture-fixes-for-v3-0-0}
 
 已发布的 v3.0.0 Blackbox 镜像尚未包含完整会话采集的修复。经典网页缺少浏览器订单查询的消息体，且使用仅遮盖机密字段的输入策略。Vercel AI 缺少 Agent 审核和支付 span，LangGraph 可能重复采集这两个请求。Google ADK 2.16.1 与镜像内的 OpenTelemetry 版本不兼容，导致 Agent 无法启动。已发布的 `v3.0.0-rc.1` 镜像包含这些修复。若需基于原有的纯 `v3.0.0` 镜像启用同样的埋点，可从指定源码版本构建叠加镜像。 [构建命令](/en/blackbox/end-to-end-session-tracing#build-the-capture-fixes-for-v3-0-0)

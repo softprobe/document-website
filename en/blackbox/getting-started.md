@@ -14,8 +14,8 @@ Follow a request from the browser or agent into the backend, all the way to the 
 
 ## Run on your machine {#run-on-your-machine}
 
-1. Download the archive and checksum for your Linux or macOS architecture from [Blackbox Releases](https://github.com/softprobe/blackbox/releases). For release-candidate archives, sign in to GitHub and use the artifacts from a successful [native release rehearsal](https://github.com/softprobe/blackbox/actions/workflows/release.yml?query=branch%3Afeat%2Frc).
-2. Verify the archive checksum, unpack it, and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. Archives that include `lib/duckdb-core/` can start, receive local OTLP and query stored data offline. Earlier CI archives download extensions on first start.
+1. Download the archive and checksum for your operating system and architecture from [Blackbox v0.1.0-rc.1](https://github.com/softprobe/blackbox/releases/tag/v0.1.0-rc.1). The Linux archives require glibc 2.39 or later and were verified on Ubuntu 24.04. The macOS archives were verified on macOS 15.
+2. Verify the downloaded checksum with `sha256sum -c` on Linux or `shasum -a 256 -c` on macOS. Unpack the archive and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. Archives that include `lib/duckdb-core/` can start, receive local OTLP and query stored data offline. Earlier CI archives download extensions on first start.
 
    ```bash
    ./bin/blackbox up

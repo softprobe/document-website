@@ -14,8 +14,8 @@ title: 快速开始
 
 ## 在本机运行 {#run-on-your-machine}
 
-1. 从 [Blackbox Releases](https://github.com/softprobe/blackbox/releases) 下载适用于你的 Linux 或 macOS 架构的压缩包和校验和。如需候选版，请登录 GitHub，从成功的[原生发布演练](https://github.com/softprobe/blackbox/actions/workflows/release.yml?query=branch%3Afeat%2Frc)下载构建产物。
-2. 核对校验和，解压压缩包，在解压目录运行以下命令。保留 `bin/` 和 `lib/` 的目录结构。包含 `lib/duckdb-core/` 的压缩包可离线启动、接收本机 OTLP 数据并查询已存储的数据。较早的 CI 压缩包首次启动时会下载扩展。
+1. 从 [Blackbox v0.1.0-rc.1](https://github.com/softprobe/blackbox/releases/tag/v0.1.0-rc.1) 下载适用于你的操作系统和架构的压缩包与校验和。Linux 压缩包需要 glibc 2.39 或更高版本，并已在 Ubuntu 24.04 验证。macOS 压缩包已在 macOS 15 验证。
+2. 在 Linux 上用 `sha256sum -c` 或在 macOS 上用 `shasum -a 256 -c` 核对下载的校验和。解压压缩包，在解压目录运行以下命令。保留 `bin/` 和 `lib/` 的目录结构。包含 `lib/duckdb-core/` 的压缩包可离线启动、接收本机 OTLP 数据并查询已存储的数据。较早的 CI 压缩包首次启动时会下载扩展。
 
    ```bash
    ./bin/blackbox up
