@@ -30,4 +30,14 @@ Add an agent name or user ID if you know it. Use [Softprobe Explorer](/en/blackb
 | Spans for a service, a full trace, or the captured payload for one span | `search_spans`, `get_trace`, `get_span` |
 | Logs correlated with a session or trace | `logs_by_session`, `logs_by_trace` |
 
+## Follow up with DuckDB SQL
+
+Ask your agent to find the session and its time bounds with MCP, then use those values in a SQL query. With isolated workspace storage, an agent with terminal access can submit the query to the [HTTP SQL endpoint](/en/blackbox/query/http-api#run-duckdb-sql) on your local or self-hosted Blackbox server.
+
+```text
+Use Blackbox MCP to find the latest session with errors in the last hour.
+Then run a DuckDB SQL query through my Blackbox HTTP API to count
+its spans by service and HTTP status. Show the counts and the session ID.
+```
+
 [Investigate a session you already have](/en/blackbox/how-to/investigate-with-mcp) or [query from a script with the HTTP API](/en/blackbox/query/http-api).

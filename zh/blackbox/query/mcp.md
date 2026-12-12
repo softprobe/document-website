@@ -29,4 +29,14 @@ title: 通过 MCP 查询会话
 | 某个服务的 span、完整 trace 或单个 span 的消息体 | `search_spans`、`get_trace`、`get_span` |
 | 与会话或 trace 关联的日志 | `logs_by_session`、`logs_by_trace` |
 
+## 用 DuckDB SQL 进一步分析
+
+让 Agent 先通过 MCP 找到会话及其时间范围，再把这些值用于 SQL 查询。采用隔离式工作区存储时，有终端访问权限的 Agent 可以把查询提交到本机或自托管 Blackbox 的 [HTTP SQL 接口](/zh/blackbox/query/http-api#run-duckdb-sql)。
+
+```text
+用 Blackbox MCP 找到过去一小时内最近一个出现错误的会话。
+然后通过 Blackbox 的 HTTP API 运行 DuckDB SQL，按服务和
+HTTP 状态码统计这个会话里的 span。请给出统计结果和会话 ID。
+```
+
 [排查已知会话](/zh/blackbox/how-to/investigate-with-mcp)，或[在脚本中通过 HTTP API 查询](/zh/blackbox/query/http-api)。
