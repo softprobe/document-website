@@ -45,6 +45,12 @@ spark-submit --master 'local[2]' --packages org.duckdb:duckdb_jdbc:2.0.1.0 query
 
 Compare the span IDs and payloads with the same snapshot in DuckDB. The `source_file` column identifies the original warehouse object for the span, when the row is in a data file.
 
+## Read a published snapshot with native Spark {#read-a-published-snapshot-with-native-spark}
+
+Spark 4.1.4 with Iceberg 1.12.0 can read the trace IDs, HTTP statuses and body strings through a scalar Iceberg schema. Use the [native Spark verification example](https://github.com/softprobe/blackbox/blob/feat/rc/examples/iceberg/README.md#read-scalar-session-data-with-native-spark) with an unpartitioned Iceberg metadata snapshot. The example passes the existing manifests to Spark and uses its Parquet row reader. Spark reads the original DuckLake files directly and checks the reported path for every span against DuckDB.
+
+Use the JDBC example above for the complete schema or nanosecond timestamp predicates.
+
 ## Check connector compatibility
 
 The MotherDuck Spark connector supports DuckLake writes. For the Blackbox traces schema, both Spark 4.0.1 and 4.1.4 with the Iceberg 1.12.0 runtime rejected the Iceberg `timestamp_ns` type during planning. Use a Spark JDBC read for this schema. [MotherDuck connector scope](https://github.com/motherduckdb/ducklake-spark#limitations) · [Iceberg Spark types](https://iceberg.apache.org/docs/latest/spark-writes/)
