@@ -61,4 +61,10 @@ node --experimental-loader=@opentelemetry/instrumentation/hook.mjs \
 
 预加载会采集受支持的 HTTP 和库调用 span。要附加应用自身的会话 ID 或已获准采集的 HTTP 请求体和响应体，请使用上方的处理函数代码。要采集模型输入、输出和工具调用，请按 [Vercel AI 集成指南](/zh/blackbox/vercel-ai-sdk) 配置。
 
+### 在 demo-ota 中验证 CommonJS 加载器 {#verify-the-commonjs-loader-on-demo-ota}
+
+要对比 CommonJS 加载方式，用 esbuild 0.21.5 将 Agent 的 `server.mjs` 和本地预订模块编译成 `server.cjs` 入口，继续使用已发布的浏览器和 Java REST 服务。在测试 Agent 进程中使用 Node 22.24.0，按上方 CommonJS 命令加载 `@opentelemetry/auto-instrumentations-node@0.84.1`。将命令的入口设为生成的 `server.cjs`，并设置 `OTEL_NODE_ENABLED_INSTRUMENTATIONS=http,undici`。
+
+该流程保存了五个 HTTP 服务端 span，均直接关联到对应的浏览器请求。标准启动器捕获了 Node 的下游 HTTP span，而应用向 Java 传递了原始浏览器父上下文。请按 [Vercel AI 指南](/zh/blackbox/vercel-ai-sdk) 采集模型和工具观测，并在两个服务边界配置经批准的 HTTP 请求体和响应体采集，以验证完整会话。[已存储的 CommonJS 流程](https://github.com/softprobe/dev/issues/504#issuecomment-7659330782)
+
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。

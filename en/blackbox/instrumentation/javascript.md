@@ -61,4 +61,10 @@ node --experimental-loader=@opentelemetry/instrumentation/hook.mjs \
 
 The preload captures supported HTTP and library spans. Use the handler code above to attach the session ID your app owns and any approved HTTP bodies. For model inputs, outputs, and tool calls, follow the [Vercel AI integration guide](/en/blackbox/vercel-ai-sdk).
 
+### Verify the CommonJS loader on demo-ota
+
+For a CommonJS comparison, compile the agent's `server.mjs` and its local booking module to a `server.cjs` entry with esbuild 0.21.5. Keep the published browser and Java REST service. In the test agent process, use Node 22.24.0 and load `@opentelemetry/auto-instrumentations-node@0.84.1` with the CommonJS command above. Point it at the generated `server.cjs` and set `OTEL_NODE_ENABLED_INSTRUMENTATIONS=http,undici`.
+
+The compiled agent stored five HTTP server spans directly under their browser requests. The stock launcher captured Node's outbound HTTP spans and the app forwarded the original browser parent to Java. Use the [Vercel AI guide](/en/blackbox/vercel-ai-sdk) for model and tool observations and configure approved HTTP body capture at both service boundaries for the full session. [Stored CommonJS trip](https://github.com/softprobe/dev/issues/504#issuecomment-7659330782)
+
 Run an app action and [check the session in Explorer](/en/blackbox/how-to/confirm-first-session).
