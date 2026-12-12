@@ -85,7 +85,7 @@ The published Travel OTA Vercel image uses AI SDK 7.1.5 and `@ai-sdk/otel` 1.0.1
 ```sh
 git clone https://github.com/softprobe/softprobe-js.git
 cd softprobe-js
-git checkout --detach a1dc27930a9eb77c157b7a6a382dfceed435e419
+git checkout --detach 4315a6c0c408208aab6d2123983ab81f315d4fa7
 npm ci
 npm run build -w @softprobe/tracing -w @softprobe/vercel-ai-sdk
 
