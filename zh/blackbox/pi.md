@@ -57,4 +57,28 @@ async function searchFlights(toolCallId: string, input: object) {
 
 如果 HTTP 客户端没有接入 OpenTelemetry，请调用 `injectHeaders`。如果预加载的 OpenTelemetry 已经为 `fetch` 接入自动追踪，请直接传入 content-type，并在回调中发起请求。HTTP 自动插桩会传播工具调用的上下文，避免重复添加追踪标头。
 
-完成行程后，在 Explorer 中按 Pi 会话 ID 查找。确认搜索、预订、付款和订单查询的 REST span 都关联到同一会话里的对应工具。核对工具和 HTTP 的请求与响应，并确认已付款的订单包含单独的出票通知。示例使用 Java Collector 配置保留会话 ID 和 HTTP 请求及响应。 [Java Collector 配置](https://github.com/softprobe/blackbox/tree/d4651f2b78fd459f66698c26fd768c7273d8fb44/examples/ingestion/java-http2) · [demo-ota 操作指南](/zh/blackbox/end-to-end-session-tracing)
+完成行程后，在 Explorer 中按 Pi 会话 ID 查找。确认搜索、预订、付款和订单查询的 REST span 都关联到同一会话里的对应工具。核对工具和 HTTP 的请求与响应，并确认已付款的订单包含单独的出票通知。示例使用 Java Collector 配置保留会话 ID 和 HTTP 请求及响应。 [Java Collector 配置](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2) · [demo-ota 操作指南](/zh/blackbox/end-to-end-session-tracing)
+
+### 关联编码 Agent 工具与 REST span {#link-coding-agent-tools-to-rest-spans}
+
+构建 [Pi 扩展候选版](https://github.com/softprobe/softprobe-js/tree/97e174abb96d41568a1ddb73be336ef4cccb07cc/packages/pi)。启动 CLI 会话时，用 `pi install /path/to/softprobe-js/packages/pi` 安装本地包。嵌入式 Pi 通过资源加载器加载同一构建。两条路径均已使用 Pi coding-agent 1.8.0 和 OTLP HTTP/JSON 验证。
+
+使用 Pi 向工具 `execute` 处理函数传入的会话管理器和调用 ID。
+
+```ts
+import { withPiExtensionToolContext } from "@softprobe/pi";
+
+async function execute(toolCallId, input, signal, _onUpdate, ctx) {
+  const response = await withPiExtensionToolContext(ctx.sessionManager, toolCallId, injectHeaders =>
+    fetch(new URL("/api/flights/search", travelApiUrl), {
+      method: "POST",
+      headers: injectHeaders({ "content-type": "application/json" }),
+      body: JSON.stringify(input),
+      signal,
+    }),
+  );
+  return { content: [{ type: "text", text: await response.text() }], details: {} };
+}
+```
+
+在已写入的 Pi 会话中验证 demo-ota 的四个业务操作 span 和出票事件。[CLI 安装与嵌入式行程验证](https://github.com/softprobe/dev/issues/517#issuecomment-7658071102)

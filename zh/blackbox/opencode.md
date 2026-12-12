@@ -84,6 +84,49 @@ export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 
 Session 会自动关联到 Workspace Ingestion Key 所属的工作区；配置可选的 `agent.name`（`SOFTPROBE_AGENT_NAME`）与 `service.name` 后，Explorer 会自动发现对应的 Agent 与服务筛选维度。
 
+## 将 OpenCode V2 工具关联到 REST span {#link-opencode-v2-tools-to-rest-spans}
+
+此示例使用 OpenCode CLI 和插件 API 2.5.1，以及本地构建的 Softprobe `0.2.12` 候选包。上文通过 npm 仓库安装的是已发布的 OpenCode V1 集成。请在 [SDK 候选源码](https://github.com/softprobe/softprobe-js/tree/e4b7f85ec9d6a9c64f568b52b7fbbf964ee7239a) 的根目录中构建并打包两个候选包。
+
+```bash
+npm ci
+npm run build -w @softprobe/tracing -w @softprobe/opencode-plugin
+npm pack -w @softprobe/tracing -w @softprobe/opencode-plugin
+```
+
+在 OpenCode 工具项目中同时安装这两个本地包。
+
+```bash
+npm install /path/to/softprobe-js/softprobe-tracing-0.2.12.tgz \
+  /path/to/softprobe-js/softprobe-opencode-plugin-0.2.12.tgz
+```
+
+将已安装的插件包目录加入 `plugins`，并使用上文的凭据配置。[OpenCode V2 插件加载](https://opencode.ai/docs/build/plugins/)
+
+```json
+{
+  "plugins": ["/path/to/tool-project/node_modules/@softprobe/opencode-plugin"]
+}
+```
+
+已注册的 [V2 工具](https://opencode.ai/docs/build/plugins/server/#tools) 调用 demo-ota v3.0.0 REST 后端时，将工具的公开执行上下文传给请求头辅助函数。
+
+```ts
+import { injectOpenCodeToolHeaders } from "@softprobe/opencode-plugin";
+
+async function execute(input, context) {
+  const response = await fetch(new URL("/api/flights/search", travelApiUrl), {
+    method: "POST",
+    headers: injectOpenCodeToolHeaders(context, { "content-type": "application/json" }),
+    body: JSON.stringify(input),
+    signal: context.signal,
+  });
+  return { content: await response.text() };
+}
+```
+
+完成搜索、预订、支付出票和订单查询。在已写入的会话中，确认每个 Java REST span 都以相应的工具 span 为父 span，并检查请求体和响应体。再检查模型输入输出、提供商返回的可见推理，以及独立的出票事件。[V2 行程验证](https://github.com/softprobe/dev/issues/517#issuecomment-7658327722) · [Java Collector 示例](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2)
+
 ## 会追踪什么
 
 - 用户轮次（`opencode.turn` / agent）及提示文本
