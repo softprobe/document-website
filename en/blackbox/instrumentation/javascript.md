@@ -43,6 +43,8 @@ For a frontend that already uses the [OpenTelemetry web SDK](https://opentelemet
 
 Install `@opentelemetry/api` and `@opentelemetry/auto-instrumentations-node`. Load the registration module before the app. The same snippet tags the current server span in an instrumented handler. [Official setup instructions](https://opentelemetry.io/docs/zero-code/js/)
 
+Choose the launch command by how your server loads its modules. Use the ESM loader when the server uses ESM imports, even if a CommonJS entry point starts it. The demo-ota v3.0.0 Vercel AI service uses ESM. In its agent package directory, use `server.mjs` as the entry point in the ESM command below.
+
 ::: code-group
 
 ```bash [CommonJS]
@@ -56,5 +58,7 @@ node --experimental-loader=@opentelemetry/instrumentation/hook.mjs \
 ```
 
 :::
+
+The preload captures supported HTTP and library spans. Use the handler code above to attach the session ID your app owns and any approved HTTP bodies. For model inputs, outputs, and tool calls, follow the [Vercel AI integration guide](/en/blackbox/vercel-ai-sdk).
 
 Run an app action and [check the session in Explorer](/en/blackbox/how-to/confirm-first-session).
