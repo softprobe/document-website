@@ -108,5 +108,5 @@ Package source: [`@softprobe/opencode-plugin`](https://www.npmjs.com/package/@so
 
 ## API references
 
-- [`@softprobe/opencode-plugin` reference](/en/blackbox/reference/softprobe-js#softprobe-opencode-plugin)
+- [`@softprobe/opencode-plugin` reference](/en/blackbox/reference/opencode-plugin)
 - [JavaScript / TypeScript SDK environment variables](/en/blackbox/reference/softprobe-js#environment-variables)

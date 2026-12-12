@@ -21,7 +21,7 @@ title: 为应用接入埋点
 - [LangChain 和 LangGraph](/zh/blackbox/langchain)采集 Python 或 JavaScript 中的运行过程、模型调用和工具调用。
 - [OpenCode](/zh/blackbox/opencode) 和 [Pi](/en/blackbox/pi)采集编码 Agent 会话（Pi 指南为英文）。
 - [Python SDK](/en/blackbox/reference/softprobe-py)（英文）支持 OpenAI 和自定义 Python 应用。兼容的埋点可以使用 [GenAI 消息体属性](/zh/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads)。
-- [浏览器录制](/zh/blackbox/reference/softprobe-js#softprobe-web-record)采集 DOM 回放和浏览器请求。
+- [浏览器录制](/zh/blackbox/reference/web-record)采集 DOM 回放和浏览器请求。
 
 ## 语言指南 {#language-guides}
 

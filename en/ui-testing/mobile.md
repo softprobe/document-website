@@ -583,5 +583,5 @@ maestro test \
 
 - [How to generate UI tests from recorded sessions](/en/ui-testing/from-sessions)
 - [How to write natural-language UI tests with `e2e`](/en/ui-testing/natural-language)
-- [`@softprobe/e2e/mobile` reference](/en/blackbox/reference/softprobe-js#softprobe-e2e-mobile)
-- [`@softprobe/react-native` reference](/en/blackbox/reference/softprobe-js#softprobe-react-native)
+- [`@softprobe/e2e/mobile` reference](/en/blackbox/reference/e2e#softprobe-e2e-mobile)
+- [`@softprobe/react-native` reference](/en/blackbox/reference/react-native)

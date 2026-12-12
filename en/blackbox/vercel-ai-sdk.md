@@ -4,7 +4,7 @@ title: Vercel AI SDK
 
 # Vercel AI SDK
 
-Instrument Node.js applications built with the [Vercel AI SDK](https://sdk.vercel.ai/) using [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk).
+Instrument Node.js applications built with the [Vercel AI SDK](https://sdk.vercel.ai/) using [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/vercel-ai-sdk).
 
 Blackbox captures `agent`, `generation`, and `tool` spans from `generateText` and `streamText`, links them to incoming browser requests via W3C `traceparent`, and forwards `traceparent` on downstream `fetch`, `http`, and `https` calls.
 
@@ -16,7 +16,7 @@ npm install @softprobe/vercel-ai-sdk @softprobe/tracing
 
 ## 2. Configure credentials
 
-Set your Workspace Ingestion Key (`spk_...`) and OpenTelemetry service name in the server environment, or pass options directly to [`initVercelAiTelemetry`](/en/blackbox/reference/softprobe-js#initvercelaitelemetry-options).
+Set your Workspace Ingestion Key (`spk_...`) and OpenTelemetry service name in the server environment, or pass options directly to [`initVercelAiTelemetry`](/en/blackbox/reference/vercel-ai-sdk#initvercelaitelemetry-options).
 
 ```bash
 export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
@@ -72,6 +72,6 @@ await telemetry.forceFlush();
 
 ## API reference and related guides
 
-- [`@softprobe/vercel-ai-sdk` API reference](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk)
-- [`@softprobe/tracing` API reference](/en/blackbox/reference/softprobe-js#softprobe-tracing)
+- [`@softprobe/vercel-ai-sdk` API reference](/en/blackbox/reference/vercel-ai-sdk)
+- [`@softprobe/tracing` API reference](/en/blackbox/reference/tracing)
 - [End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing) for a full-stack walkthrough with `@softprobe/web-record` and OBI

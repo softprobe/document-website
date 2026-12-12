@@ -139,4 +139,4 @@ Published packages are [`softprobe`](https://pypi.org/project/softprobe/) for Py
 ## API references
 
 - [Python SDK (`softprobe.langchain` and `softprobe.langchain_instrument`)](/en/blackbox/reference/softprobe-py#langchain-and-langgraph-softprobe-langchain) for `CallbackHandler`, `instrument()`, and `uninstrument()`, and [`SoftprobeClient`](/en/blackbox/reference/softprobe-py#softprobeclient)
-- [JavaScript / TypeScript SDK (`@softprobe/langchain`)](/en/blackbox/reference/softprobe-js#softprobe-langchain) for `CallbackHandler`, `instrument()`, and `SoftprobeClient`
+- [JavaScript / TypeScript SDK (`@softprobe/langchain`)](/en/blackbox/reference/langchain) for `CallbackHandler`, `instrument()`, and `SoftprobeClient`

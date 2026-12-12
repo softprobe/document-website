@@ -15,7 +15,7 @@ title: 如何从录制的会话生成 UI 测试
 
 1. 在 [Softprobe Explorer](https://explorer.softprobe.ai) 中打开 **Settings → Ingestion Keys**（或 **Setup**），复制面向前端与后端应用的 Workspace Ingestion Key 与配置提示（也可在编码 Agent 中调用 `bootstrap_project`）。
 
-2. 在前端入口初始化 [`@softprobe/web-record`](/zh/blackbox/reference/softprobe-js#softprobe-web-record)，开启 `captureSemanticActions: true` 与 `inputCapture: "secrets-only"`：
+2. 在前端入口初始化 [`@softprobe/web-record`](/zh/blackbox/reference/web-record)，开启 `captureSemanticActions: true` 与 `inputCapture: "secrets-only"`：
 
 	```ts
 	import { RecordSdk } from "@softprobe/web-record";
@@ -218,4 +218,4 @@ expect(resentCall.status).toBe(200);
 
 - [教程：构建第一个自动生成 UI 与后端联调测试](/zh/ui-testing/tutorial)
 - [如何用 `e2e` 编写自然语言 UI 测试](/zh/ui-testing/natural-language)
-- [JavaScript 与 TypeScript SDK 参考](/zh/blackbox/reference/softprobe-js#softprobe-e2e)
+- [JavaScript 与 TypeScript SDK 参考](/zh/blackbox/reference/e2e)

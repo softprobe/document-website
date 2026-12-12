@@ -337,6 +337,19 @@ function blackboxQuerySidebar(locale: DocLocale) {
   }
 }
 
+function javascriptSdkSidebar(locale: DocLocale) {
+  const base = `/${locale}/blackbox/reference`
+  return {
+    text: 'JavaScript / TypeScript',
+    link: `${base}/softprobe-js`,
+    collapsed: true,
+    items: ['tracing', 'web-record', 'vercel-ai-sdk', 'langchain', 'opencode-plugin', 'react-native', 'e2e'].map(name => ({
+      text: `@softprobe/${name}`,
+      link: `${base}/${name}`,
+    })),
+  }
+}
+
 const agentQaSidebarEn = [
   {
     text: 'Get started',
@@ -357,7 +370,7 @@ const agentQaSidebarEn = [
       { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
       { text: 'OpenCode', link: '/en/blackbox/opencode' },
       { text: 'Pi', link: '/en/blackbox/pi' },
-      { text: 'Browser recording', link: '/en/blackbox/reference/softprobe-js#softprobe-web-record' },
+      { text: 'Browser recording', link: '/en/blackbox/reference/web-record' },
     ],
   },
   {
@@ -411,7 +424,7 @@ const agentQaSidebarEn = [
   {
     text: 'SDK & API reference',
     items: [
-      { text: 'JavaScript / TypeScript (softprobe-js)', link: '/en/blackbox/reference/softprobe-js' },
+      javascriptSdkSidebar('en'),
       { text: 'Python (softprobe-py)', link: '/en/blackbox/reference/softprobe-py' },
     ],
   },
@@ -446,7 +459,9 @@ const uiTestingSidebarEn = [
   {
     text: 'SDK reference',
     items: [
-      { text: '@softprobe/e2e, react-native & web-record', link: '/en/blackbox/reference/softprobe-js' },
+      { text: '@softprobe/e2e', link: '/en/blackbox/reference/e2e' },
+      { text: '@softprobe/react-native', link: '/en/blackbox/reference/react-native' },
+      { text: '@softprobe/web-record', link: '/en/blackbox/reference/web-record' },
     ],
   },
 ]
@@ -482,7 +497,7 @@ const agentQaSidebarZh = [
     items: [
       { text: 'OpenCode', link: '/zh/blackbox/opencode' },
       { text: 'LangChain', link: '/zh/blackbox/langchain' },
-      { text: '浏览器录制', link: '/zh/blackbox/reference/softprobe-js#softprobe-web-record' },
+      { text: '浏览器录制', link: '/zh/blackbox/reference/web-record' },
     ],
   },
   {
@@ -529,7 +544,7 @@ const agentQaSidebarZh = [
   {
     text: 'SDK 与 API 参考',
     items: [
-      { text: 'JavaScript / TypeScript (softprobe-js)', link: '/zh/blackbox/reference/softprobe-js' },
+      javascriptSdkSidebar('zh'),
     ],
   },
 ]
@@ -563,7 +578,9 @@ const uiTestingSidebarZh = [
   {
     text: 'SDK 参考',
     items: [
-      { text: '@softprobe/e2e、react-native 与 web-record', link: '/zh/blackbox/reference/softprobe-js' },
+      { text: '@softprobe/e2e', link: '/zh/blackbox/reference/e2e' },
+      { text: '@softprobe/react-native', link: '/zh/blackbox/reference/react-native' },
+      { text: '@softprobe/web-record', link: '/zh/blackbox/reference/web-record' },
     ],
   },
 ]

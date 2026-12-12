@@ -21,7 +21,7 @@ Choose how to produce spans, then send them to Blackbox over OTLP.
 - [LangChain and LangGraph](/en/blackbox/langchain) capture runs, model calls, and tool calls in Python or JavaScript.
 - [OpenCode](/en/blackbox/opencode) and [Pi](/en/blackbox/pi) capture coding-agent sessions.
 - [Python SDK](/en/blackbox/reference/softprobe-py) covers OpenAI and custom Python apps. [GenAI payload attributes](/en/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads) work with compatible instrumentation.
-- [Browser recording](/en/blackbox/reference/softprobe-js#softprobe-web-record) captures DOM replay and browser requests.
+- [Browser recording](/en/blackbox/reference/web-record) captures DOM replay and browser requests.
 
 ## Language guides {#language-guides}
 

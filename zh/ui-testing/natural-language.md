@@ -177,4 +177,4 @@ describe("Team invite flow", () => {
 
 - [教程：构建第一个自动生成 UI 与后端联调测试](/zh/ui-testing/tutorial)
 - [如何从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)
-- [JavaScript 与 TypeScript SDK 参考](/zh/blackbox/reference/softprobe-js#softprobe-e2e)
+- [JavaScript 与 TypeScript SDK 参考](/zh/blackbox/reference/e2e)
