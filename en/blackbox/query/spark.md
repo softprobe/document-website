@@ -4,19 +4,16 @@ title: Query sessions with Spark
 
 # Query sessions with Spark
 
-Use a DuckLake connector to query the existing catalog and files from Spark.
+Use a [bounded export of the Travel OTA session](/en/blackbox/query/export-parquet) to read captured spans in Spark. The [MotherDuck DuckLake Spark connector](https://github.com/motherduckdb/ducklake-spark#limitations) currently supports writes only.
 
-In Spark 3.x, install the MotherDuck DuckLake connector and configure `com.motherduck.spark.catalog.DuckLakeCatalog` for the workspace catalog. Use the PostgreSQL setup for a self-hosted catalog and give Spark access to the warehouse. Select the connector release that matches your Spark and Scala versions.
-
-Replace `ducklake.main.traces` with the registered table name for your workspace. Replace `session-123` with a session ID from Explorer.
+After exporting the session, make `travel-session.parquet` available to the Spark driver and executors. In Spark SQL, replace the path with your copy and run:
 
 ```sql
-SELECT trace_id, span_id, service_name, http_response_status_code
-FROM ducklake.main.traces
-WHERE session_id = 'session-123'
-LIMIT 20;
+SELECT trace_id, span_id, service_name, http_request_path, http_response_status_code
+FROM parquet.`/absolute/path/to/travel-session.parquet`
+ORDER BY start_ns, trace_id, span_id;
 ```
 
-[Spark DuckLake connector setup](https://github.com/motherduckdb/ducklake-spark#postgres-ducklake-catalog)
+Compare the trace IDs and REST paths for the search, booking and pay-and-issue spans with Explorer. Run a new export to include later data. [Spark Parquet files](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)
 
-If your workspace already [exposes its tables through Iceberg](/en/blackbox/query/iceberg), [configure Spark’s Iceberg catalog](https://iceberg.apache.org/docs/latest/spark-configuration/) and use its catalog and namespace in the same query.
+If your workspace publishes tables through a compatible [Iceberg catalog](/en/blackbox/query/iceberg), [configure Spark for that catalog](https://iceberg.apache.org/docs/latest/spark-configuration/) and query the registered traces table by session ID.

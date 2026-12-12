@@ -10,9 +10,9 @@ title: 通过 HTTP API 查询会话
 
 以下示例使用[本机运行 Blackbox](/zh/blackbox/getting-started#run-on-your-machine) 后的地址 `http://127.0.0.1:8090`。自托管时请使用服务器的基础 URL。在托管云端查询会话、trace 或 span 时，使用 `https://explorer.softprobe.ai/api/thelake`。如果部署启用了身份验证，请将 `BLACKBOX_API_KEY` 设为有查询权限的工作区 API 密钥，并在每个请求中添加 `-H "Authorization: Bearer $BLACKBOX_API_KEY"`。
 
-## 查找有错误的会话
+## 查找 Travel OTA 会话
 
-将 `from` 和 `to` 设为实际采集到流量的 UTC 时间范围。
+完成 [Travel OTA v3.0.0](/zh/blackbox/end-to-end-session-tracing)中的搜索、订座、支付和出票。将 `from` 和 `to` 设为本次运行的 UTC 时间范围。
 
 ```bash
 BLACKBOX_URL=http://127.0.0.1:8090
@@ -22,7 +22,6 @@ curl -fsS "$BLACKBOX_URL/v1/sessions/search" \
   --data '{
     "from": "2026-12-12T14:00:00Z",
     "to": "2026-12-12T15:00:00Z",
-    "has_errors": true,
     "limit": 20
   }'
 ```

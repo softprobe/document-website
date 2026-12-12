@@ -4,9 +4,9 @@ title: End-to-end session tracing with payloads
 
 # End-to-end session tracing with payloads
 
-Trace a complete user journey across a browser frontend, an AI agent server, a Java backend, and PostgreSQL into one correlated Session with HTTP request and response payloads in [Softprobe Explorer](https://explorer.softprobe.ai).
+Search, book, pay, and issue a ticket in the Travel OTA demo. Follow the journey in one session in [Softprobe Explorer](https://explorer.softprobe.ai), from the browser to the REST backend and, in AI flavors, through the model and tool calls.
 
-The [Travel OTA demo (`softprobe/demo-ota`)](https://github.com/softprobe/demo-ota) keeps its application source uninstrumented on `main`. Pre-instrumented single-container images (`docker.io/softprobe/demo-ota:<flavor>-blackbox`) layer Softprobe browser recording, Node.js or Python agent telemetry, and OpenTelemetry eBPF Instrumentation (OBI) onto the plain app images so you can start the full stack in one `docker run` command without manual SDK setup.
+This walkthrough uses [Travel OTA v3.0.0](https://github.com/softprobe/demo-ota/releases/tag/v3.0.0). Its pre-instrumented images add browser recording, agent telemetry where applicable, and OpenTelemetry eBPF Instrumentation (OBI) to the plain app images.
 
 ## Architecture and instrumentation seams
 
@@ -92,7 +92,7 @@ Inside the container, Nginx listens on port `8080`, serves the chat web app (`tr
       </div>
       <div class="sp-arch-title">3. Java Backend</div>
       <div class="sp-arch-runtime">Spring Boot + PostgreSQL</div>
-      <div class="sp-arch-desc">Handles flight search, policy holds, SQL, and payment</div>
+      <div class="sp-arch-desc">Handles flight search, booking, order lookup, payment, and issuance</div>
       <div class="sp-arch-badges" aria-label="Instrumentation">
         <span class="sp-inst-badge sp-inst-ebpf">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -110,86 +110,95 @@ Inside the container, Nginx listens on port `8080`, serves the chat web app (`tr
     </span>
     <span class="sp-arch-legend-item">
       <span class="sp-inst-dot sp-inst-dot-ebpf"></span>
-      <strong>OBI (eBPF)</strong>: Zero-code Linux kernel capture for Java HTTP bodies and PostgreSQL queries, with automatic OpenTelemetry Java agent fallback when eBPF is unavailable
+      <strong>OBI (eBPF)</strong>: Zero-code Linux kernel capture for Java HTTP bodies and PostgreSQL queries, with OpenTelemetry Java agent fallback when eBPF is unavailable
     </span>
   </div>
 </div>
 
-All three tiers export telemetry using the same Ingestion Key (`spk_...`) and join into a single Session through `gen_ai.conversation.id`, `session.id`, and the W3C `traceparent` header. Each tier uses a distinct OpenTelemetry `service.name` (`travel-web`, `travel-agent`, `travel-ota`) so Explorer's **Graph** and **Span Detail** separate every service, database query, and outbound HTTP peer.
+In AI flavors, the agent service owns `/agent/api/*`, conversation state, booking reviews and approvals, model calls, and tool orchestration. The REST backend serves the same business APIs for the agent and the classic browser. Start with the published Java backend. Any language replacement uses the same REST contract and leaves the agent API in the agent service. [Travel OTA v3.0.0 wire contracts](https://github.com/softprobe/demo-ota/blob/v3.0.0/contracts/agent-protocol.md)
+
+The tiers share an ingestion key and correlate spans through `session.id`, `gen_ai.conversation.id` where applicable, and W3C trace context. Each tier has its own OpenTelemetry `service.name`: `travel-ota-web` for the classic browser, `travel-web` for the chat browser, `travel-agent` for the agent service, and `travel-ota` for the REST backend.
 
 ## Choose a published container flavor
 
-`docker.io/softprobe/demo-ota` publishes both pre-instrumented `-blackbox` images and plain uninstrumented images:
+Use these tags with `docker.io/softprobe/demo-ota`. The plain images support instrumentation configured outside the application.
 
-| Pre-instrumented tag | Plain app tag | Included stack on `:8080` |
-|----------------------|---------------|---------------------------|
-| `vercel-ai-blackbox` (also `blackbox`) | `vercel-ai` (also `latest`) | Classic web app at `/`, chat web app at `/agent`, Node.js Vercel AI agent, Spring Boot Java 21 backend, PostgreSQL, and payment and notification sandboxes |
-| `langgraph-py-blackbox` | `langgraph-py` | Same web apps and Java backend, powered by a Python LangGraph agent |
-| `google-adk-py-blackbox` | `google-adk-py` | Same web apps and Java backend, powered by a Python Google ADK agent |
-| `classic-blackbox` | `classic` | Traditional multi-page flight booking web app at `/` plus the Java backend, PostgreSQL, and sandboxes, used in the [UI Testing tutorial](/en/ui-testing/tutorial) |
-| Not applicable | `java` | Headless Java backend, PostgreSQL, and sandboxes without static frontend assets |
+| Flavor | Pre-instrumented tag | Plain app tag |
+| --- | --- | --- |
+| Classic web | `v3.0.0-classic-blackbox` | `v3.0.0-classic` |
+| Vercel AI | `v3.0.0-vercel-ai-blackbox` | `v3.0.0-vercel-ai` |
+| LangGraph | `v3.0.0-langgraph-py-blackbox` | `v3.0.0-langgraph-py` |
+| Google ADK | `v3.0.0-google-adk-py-blackbox` | `v3.0.0-google-adk-py` |
 
 ## Run the demo in one Docker command
 
-You need Docker, a [Softprobe Explorer](https://explorer.softprobe.ai) workspace, and a Google Gemini API key. Use only synthetic travel details in this demo.
+In [Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** and copy your workspace ingestion key. Use synthetic traveler and payment information from the demo. The classic flavor has no model prerequisite.
 
-### 1. Get your Workspace Ingestion Key in Explorer
+### Start the classic browser
 
-In [Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** (or **Setup**) and copy your Workspace Ingestion Key (`spk_...`), or call `get_ingestion_key` / `bootstrap_project` in Blackbox MCP. Keep a service name such as `travel-ota-demo` in mind for filtering Sessions.
+```sh
+export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
 
-### 2. Start the pre-instrumented container
+docker run --rm --privileged -p 127.0.0.1:8080:8080 \
+  -e INGESTION_KEY \
+  docker.io/softprobe/demo-ota:v3.0.0-classic-blackbox
+```
+
+### Start an AI flavor
+
+Supply a Gemini API key to the agent flavor. Use one flavor at a time on port `8080`.
 
 ```sh
 export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
 export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_GEMINI_API_KEY"
 
-docker run --rm --privileged -p 8080:8080 \
-	-e INGESTION_KEY="$INGESTION_KEY" \
-	-e GOOGLE_GENERATIVE_AI_API_KEY="$GOOGLE_GENERATIVE_AI_API_KEY" \
-	docker.io/softprobe/demo-ota:vercel-ai-blackbox
+docker run --rm --privileged -p 127.0.0.1:8080:8080 \
+  -e INGESTION_KEY \
+  -e GOOGLE_GENERATIVE_AI_API_KEY \
+  docker.io/softprobe/demo-ota:v3.0.0-vercel-ai-blackbox
 ```
 
-To try Python LangGraph or Google ADK instead of Vercel AI, replace `vercel-ai-blackbox` with `langgraph-py-blackbox` or `google-adk-py-blackbox`.
+Use `v3.0.0-langgraph-py-blackbox` or `v3.0.0-google-adk-py-blackbox` to run the same trip with a Python agent.
 
-If you run [self-hosted Explorer](/en/blackbox/self-hosting) on Linux (`http://127.0.0.1:8787`), replace `-p 8080:8080` with `--network host -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"` so both your host browser and the container export to `http://127.0.0.1:8787`. On Linux hosts `--privileged` enables zero-code OBI eBPF capture for Java HTTP payloads and PostgreSQL queries. On macOS or unprivileged runtimes where kernel `tracefs` is unavailable, the entrypoint falls back automatically to the bundled OpenTelemetry Java agent.
+For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/api/thelake/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the image uses the bundled OpenTelemetry Java agent. HTTP body availability depends on the backend instrumentation and protocol.
 
-### 3. Run a journey and inspect the Session Graph
+### Run a journey and inspect the Session Graph
 
-Open [`http://127.0.0.1:8080/agent`](http://127.0.0.1:8080/agent), confirm your selected Gemini model, and complete a synthetic search, booking, and ticket-issuance flow:
+1. Open [the classic site](http://127.0.0.1:8080/) or [the AI agent](http://127.0.0.1:8080/agent). Search for a one-way economy flight from LHR to CDG on a future date.
+2. Choose an offer, enter `Alex Demo` as the traveler, and confirm the reservation. Record the booking reference.
+3. Pay with the demo's sandbox details and complete issuance. Confirm that the payment and issuance evidence refers to the same booking.
+4. In Explorer, open **Sessions** and select the session for this trip. Use **Graph** and **Span Detail** to follow the search, booking and pay-and-issue calls. Use **Replay** when recording is available.
 
-1. Search for a flight:
-   ```text
-   Find a one-way economy flight from LHR to CDG for next Tuesday.
-   ```
-2. Click **Choose** on an offer in **Flight & fare choices**, reply `Alex Demo` when prompted for the traveler name, and click **Confirm booking** when the review card appears.
-3. Click **Pay ... and issue ticket** in the trip panel.
+Inspect the evidence available for your flavor:
 
-In [Softprobe Explorer](https://explorer.softprobe.ai), open **Sessions**, filter for `travel-ota-demo`, and open the newest Session. Switch to **Graph** and click nodes to inspect **Span Detail** across all three tiers:
+| Tier | Evidence to inspect |
+| --- | --- |
+| Browser | The recording and the requests for flight search, booking and payment, with the approved JSON fields and redactions. The classic recording also emits semantic UI actions. |
+| Agent | The conversation, model messages, tool arguments and results. Inspect reasoning spans when the provider exposes them. The traveler confirms the booking and payment through the agent workflow. |
+| REST backend | `POST /api/flights/search`, `POST /api/flights/book`, `POST /api/flights/orders/query` when used, and `POST /api/flights/payandissue`. With outbound payload capture, inspect the linked payment authorization and the `TICKET_ISSUED` confirmation for the same booking. |
 
-- **Web app (`travel-web`).** RRWeb DOM replay, semantic `softprobe.ui.action` spans, and browser `POST` client spans with `url.template` route patterns and redacted JSON payloads.
-- **AI agent server (`travel-agent`).** `invoke_agent` root spans, `chat` generation spans, and `execute_tool` spans (`travel_search`, `travel_prepare`, `travel_book`, `travel_order`) linked by `gen_ai.conversation.id`.
-- **Java backend (`travel-ota`).** Inbound `/api/bookings/sessions/*` server spans, `SELECT`, `INSERT`, and `UPDATE` PostgreSQL spans against `ota_booking_sessions` and `ota_orders`, plus outbound `POST` client spans to `/ndc/v21.3/*`, `/v1/payments/authorize` (with `[REDACTED]` `cardNumber` and `cvv`), and `/v1/notifications/confirmation`.
+Follow the parent and child spans across services. If a stage is absent, inspect the service name, trace context and payload capture settings for that route and protocol. Keep the booking and payment evidence when narrowing the view to reduce health checks, static assets, or background polling.
 
-Press `Ctrl+C` in your terminal when finished.
+Copy the session ID and the UTC time window to [query this same run](/en/blackbox/query/). Press `Ctrl+C` to stop the demo.
 
 ## How each tier is instrumented
 
-The [`docker/blackbox/`](https://github.com/softprobe/demo-ota/tree/main/docker/blackbox) directory in `softprobe/demo-ota` wires all three tiers onto the plain flavor images without modifying any file under `apps/`, `agents/`, or `services/`:
+The [`docker/blackbox/`](https://github.com/softprobe/demo-ota/tree/v3.0.0/docker/blackbox) directory in `softprobe/demo-ota` wires all three tiers onto the plain flavor images without modifying any file under `apps/`, `agents/`, or `services/`:
 
 ### Browser (`@softprobe/web-record`)
 
-[`docker/blackbox/10-blackbox.sh`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/10-blackbox.sh) generates `/__softprobe/ota-init.js` and `/__softprobe/chat-init.js` at container startup and injects `<script src="/__softprobe/web-record.js"></script><script src="/__softprobe/chat-init.js"></script>` into HTML responses through Nginx `sub_filter`:
+[`docker/blackbox/10-blackbox.sh`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/10-blackbox.sh) generates `/__softprobe/ota-init.js` and `/__softprobe/chat-init.js` at container startup and injects `<script src="/__softprobe/web-record.js"></script><script src="/__softprobe/chat-init.js"></script>` into HTML responses through Nginx `sub_filter`:
 
-- Sets `serviceName: "travel-web"` (and `travel-ota-web` on `/`), enables `captureSemanticActions: true` and `inputCapture: "secrets-only"`, and exports OTLP traces and rrweb DOM recordings.
+- Sets `serviceName` to `travel-web` in chat and `travel-ota-web` on the classic site. Both initializers use `inputCapture: "secrets-only"` and export traces and recordings. The classic initializer enables semantic UI actions.
 - Configures [`httpBodyCapture.routes`](/en/blackbox/reference/web-record#httpbodycaptureoptions-and-httpbodycaptureroute) with wildcard `*` segments to trace business `POST` calls while skipping background `GET` polling.
 - Captures JSON bodies up to 64 KiB and replaces `cardNumber`, `cvv`, `cvc`, `password`, and `secret` with `[REDACTED]`.
-- Adopts `ses_*` session IDs automatically from `/agent/api/sessions` responses and `sessionStorage`.
+- Uses the travel conversation ID supplied by the chat app to group browser events and agent turns.
 
 See [`@softprobe/web-record`](/en/blackbox/reference/web-record) and [`WebRecordInitOptions`](/en/blackbox/reference/web-record#webrecordinitoptions) for every option.
 
 ### AI agent server (`@softprobe/vercel-ai-sdk` and `softprobe-py`)
 
-In `vercel-ai-blackbox`, [`docker/blackbox/init-vercel-ai.mjs`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/init-vercel-ai.mjs) runs via `NODE_OPTIONS="--import /opt/softprobe/node/init-vercel-ai.mjs"` before `agents/vercel-ai/server.mjs` starts:
+In `vercel-ai-blackbox`, [`docker/blackbox/init-vercel-ai.mjs`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/init-vercel-ai.mjs) runs via `NODE_OPTIONS="--import /opt/softprobe/node/init-vercel-ai.mjs"` before `agents/vercel-ai/server.mjs` starts:
 
 ```js
 import { context } from "@opentelemetry/api";
@@ -204,11 +213,11 @@ initVercelAiTelemetry({
 });
 ```
 
-In `langgraph-py-blackbox` and `google-adk-py-blackbox`, [`docker/blackbox/sitecustomize.py`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/sitecustomize.py) loads via `PYTHONPATH=/opt/softprobe/python`, attaches `SoftprobeClient.from_env(service_name="travel-agent", use_simple_processor=True)` and `softprobe.langchain.CallbackHandler`, and propagates W3C `traceparent` and `baggage` (`session.id` and `sp.session.id`) headers to `travel-ota`.
+In `langgraph-py-blackbox` and `google-adk-py-blackbox`, [`docker/blackbox/sitecustomize.py`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/sitecustomize.py) loads via `PYTHONPATH=/opt/softprobe/python`, configures the agent runtime tracer and its instrumented integrations, and propagates W3C `traceparent` and `baggage` (`session.id` and `sp.session.id`) headers to `travel-ota`.
 
 ### Java backend (OpenTelemetry OBI)
 
-[`docker/Dockerfile.classic-blackbox`](https://github.com/softprobe/demo-ota/blob/main/docker/Dockerfile.classic-blackbox) and the AI `-blackbox` Dockerfiles install official OpenTelemetry OBI `v1.0.0` inside the container. [`docker/blackbox/20-obi-post-start.sh`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/20-obi-post-start.sh) renders [`docker/blackbox/obi.yaml.template`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/obi.yaml.template), selects the `app.jar` Java process (`OTEL_SERVICE_NAME=travel-ota`), propagates W3C `headers`, enables PostgreSQL query capture, redacts `cardNumber` and `cvv` on payment routes, and extracts JSON bodies for `/api/flights/*`, `/api/bookings/*`, `/v1/payments/*`, `/v1/notifications/*`, and `/ndc/v21.3/*`.
+[`docker/Dockerfile.classic-blackbox`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/Dockerfile.classic-blackbox) and the AI `-blackbox` Dockerfiles install official OpenTelemetry OBI `v1.0.0` inside the container. [`docker/blackbox/20-obi-post-start.sh`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/20-obi-post-start.sh) renders [`docker/blackbox/obi.yaml.template`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/obi.yaml.template), selects the `app.jar` Java process (`OTEL_SERVICE_NAME=travel-ota`), propagates W3C `headers`, enables PostgreSQL query capture, redacts `cardNumber` and `cvv` on payment routes, and extracts JSON bodies for `/api/flights/*`, `/v1/payments/*`, `/v1/notifications/*`, and `/ndc/v21.3/*`.
 
 To use OBI with another service, follow the [Blackbox OBI instrumentation guide](/en/blackbox/instrumentation/obi).
 

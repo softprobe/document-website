@@ -106,7 +106,7 @@ In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer S
 # Paste the Default Workspace Ingestion Key when prompted.
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
-export OTEL_SERVICE_NAME="checkout"
+export OTEL_SERVICE_NAME="travel-ota"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
