@@ -4,7 +4,7 @@ title: 用 Trino 查询会话
 
 # 用 Trino 查询会话
 
-通过[兼容的 Iceberg Catalog](/zh/blackbox/query/iceberg) 读取 DuckLake 仓库的原始文件。已验证的配置使用 Trino 484 和 DuckIceLake，连接现有的 PostgreSQL DuckLake Catalog 和 S3 仓库。为桥接服务配置 [Trino Iceberg Connector](https://trino.io/docs/484/connector/iceberg.html)，并授予查询引擎对仓库路径的只读权限。
+通过[兼容的 Iceberg Catalog](/zh/blackbox/query/iceberg) 读取 DuckLake 仓库的原始文件。已验证的配置使用 Trino 484 和[带补丁的 DuckIceLake v2 示例](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg)，连接现有的 PostgreSQL DuckLake Catalog 和 S3 仓库。为桥接服务配置 [Trino Iceberg Connector](https://trino.io/docs/484/connector/iceberg.html)，并授予查询引擎对仓库路径的只读权限。
 
 使用 Trino 配置的 Catalog 和命名空间，先查询桥接服务为该表发布的源快照。
 
@@ -14,7 +14,7 @@ FROM iceberg.telemetry."traces$properties"
 WHERE key = 'ducklake.snapshot-id';
 ```
 
-在会话查询中，将 `57` 换成返回的快照 ID，并填写 Explorer 中的会话 ID。
+在会话查询中，将 `57` 换成返回的快照 ID，并填写 Explorer 中的会话 ID 和 UTC 时间范围。
 
 ```sql
 SELECT trace_id, span_id, service_name, http_response_status_code,
@@ -22,10 +22,12 @@ SELECT trace_id, span_id, service_name, http_response_status_code,
        CAST("timestamp" AS varchar) AS recorded_at
 FROM iceberg.telemetry.traces FOR VERSION AS OF BIGINT '57'
 WHERE session_id = 'SESSION_ID'
+  AND "timestamp" >= TIMESTAMP '2026-12-12 06:12:36.872593000'
+  AND "timestamp" < TIMESTAMP '2026-12-12 06:12:48.167631000'
 ORDER BY trace_id, span_id;
 ```
 
-按 [Iceberg 指南](/zh/blackbox/query/iceberg) 中的方法，用源快照的 `ducklake_list_files` 核对每个 `source_file`。参考配置中的桥接版本可按会话 ID 查询。在与 DuckDB 比对时，按 UTC 时间范围筛选返回的时间戳。
+按 [Iceberg 指南](/zh/blackbox/query/iceberg) 中的方法，用源快照的 `ducklake_list_files` 核对每个 `source_file`。在 DuckDB 中应用相同的 UTC 时间范围，核对 span ID、采集时间、HTTP 状态和请求体与响应体。
 
 ## 确认原生 DuckLake Connector 兼容性
 

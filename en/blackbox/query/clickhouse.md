@@ -6,7 +6,7 @@ title: Query sessions with ClickHouse
 
 Use an Iceberg REST catalog to query Blackbox’s existing Parquet files from ClickHouse. [Set up an Iceberg catalog integration](/en/blackbox/query/iceberg).
 
-ClickHouse `26.11.17.11` was verified against an Iceberg v2 table from a locally corrected DuckIceLake `4de2eab`. The unmodified revision omits the source ID and transform from partition fields in the Avro manifests and writes microsecond bounds for nanosecond timestamps. Use a catalog that publishes complete manifest partition specs and accurate nanosecond bounds before running this example. [Iceberg partition specification](https://iceberg.apache.org/spec/#partition-specs).
+ClickHouse `26.11.17.11` was verified with default pruning against the [patched DuckIceLake v2 example](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg). Use a catalog that publishes complete manifest partition specs and accurate nanosecond bounds. [Iceberg partition specification](https://iceberg.apache.org/spec/#partition-specs)
 
 The example uses an OAuth client and separate read-only credentials for S3-compatible storage. Substitute your catalog URL, warehouse, token URL, namespace scopes, and storage settings. Run `CREATE DATABASE` with `allow_database_iceberg` enabled on this ClickHouse version. [ClickHouse Iceberg setup](https://clickhouse.com/docs/reference/engines/database-engines/datalake).
 

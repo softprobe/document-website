@@ -6,7 +6,7 @@ title: 用 ClickHouse 查询会话
 
 通过 Iceberg REST Catalog，使用 ClickHouse 直接查询 Blackbox 仓库中原有的 Parquet 文件。[配置 Iceberg Catalog 集成](/zh/blackbox/query/iceberg)。
 
-此示例使用 ClickHouse `26.11.17.11` 在经过本地修复的 DuckIceLake `4de2eab` 上验证，表格式为 Iceberg v2。未经修复的版本在 Avro 清单的分区字段中省略了源字段 ID 和转换方式，还将纳秒时间戳的边界值写成微秒。运行示例前，请选用能够发布完整分区规范和准确纳秒边界值的 Catalog。[Iceberg 分区规范](https://iceberg.apache.org/spec/#partition-specs)。
+此示例使用 ClickHouse `26.11.17.11` 在[带补丁的 DuckIceLake v2 示例](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg)上验证，采用默认剪枝设置。Catalog 必须发布完整的分区规范和准确的纳秒边界值。[Iceberg 分区规范](https://iceberg.apache.org/spec/#partition-specs)
 
 示例使用 OAuth 客户端和独立的 S3 兼容存储只读凭证。请替换 Catalog URL、仓库、令牌 URL、命名空间权限范围和存储配置。此 ClickHouse 版本执行 `CREATE DATABASE` 前需启用 `allow_database_iceberg`。[ClickHouse Iceberg 配置](https://clickhouse.com/docs/reference/engines/database-engines/datalake)。
 
