@@ -25,11 +25,13 @@ title: Softprobe Blackbox
 
 ## 从第一性原理看可观测性 {#observability-from-first-principles}
 
-在 S3 Standard 存储 1 GB 数据，每月大约只需 2 美分。为什么要丢掉能帮助你了解业务实际运行情况的细节？
+**完整采集会话，按需查询。** Blackbox 将完整记录保留在低成本对象存储中。即使历史数据不断增长，也可以按会话 ID 和时间范围缩小读取范围。
+
+美国东部（弗吉尼亚北部）的 S3 Standard 前 50 TB，每 GB 每月只需 2.3 美分。[Amazon S3 定价](https://aws.amazon.com/s3/pricing/)
 
 **1 GB 能存多少会话？** [TheLake](https://github.com/softprobe/thelake) 是为 Blackbox 存储会话的开源数据湖。在其 2026 年 12 月 8 日的基准测试中，32 个 writer 将 29,175,360 个带完整消息体的 span 写入 Google Cloud Storage，占用 196.37 GB 压缩 Parquet 存储。每个基准会话包含 160 个 span，平均约占 1.1 MB。按相同的数据密度，50 个完整会话约占 54 MB，1 GB 是其 10 倍以上。[TheLake 基准测试与负载](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
 
-参考价格为美国东部（弗吉尼亚北部）S3 Standard 前 50 TB 每 GB 每月 2.3 美分。请按实际保留的数据量估算存储费，并单独计算请求、传输、摄取和查询计算费用。[Amazon S3 定价](https://aws.amazon.com/s3/pricing/) · [AWS 定价计算器说明](https://aws.amazon.com/calculator/calculator-assumptions/)
+**一次会话查询需要读取多少数据？** 在同一项基准测试中，查询跳过了超过 99% 的 Parquet 文件。预热后的查询延迟中位数为 396 毫秒，返回会话中全部 160 个 span。[TheLake 会话读取基准测试](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
 
 ## 查询会话 {#query-your-sessions}
 
