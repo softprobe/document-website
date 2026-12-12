@@ -39,7 +39,7 @@ OTEL_PHP_AUTOLOAD_ENABLED=true php app.php
 
 ## 体验 PHP Travel OTA 会话
 
-使用已发布的 `v3.0.0-rc.4-classic-php` 配置，其中包含 PHP 8.4.28、Slim 4.16.1 和 Guzzle 7.18.0。外置采集包使用 OpenTelemetry PHP SDK 1.19.0、OTLP exporter 1.7.0、PHP 扩展 1.5.0，以及 Slim 和 Guzzle 埋点 1.5.1。[已发布的 PHP 配置](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.4-classic-php) · [可运行的采集示例](https://github.com/softprobe/blackbox/tree/ec588f67ff70f9320a8f9958920804ce183708c0/examples/ingestion/php)
+使用已发布的 `v3.0.0-rc.4-classic-php` 配置，其中包含 PHP 8.4.28、Slim 4.16.1 和 Guzzle 7.18.0。外置采集包使用 OpenTelemetry PHP SDK 1.19.0、OTLP exporter 1.7.0、PHP 扩展 1.5.0，以及 Slim 和 Guzzle 埋点 1.5.1。[已发布的 PHP 配置](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.4-classic-php) · [可运行的采集示例](https://github.com/softprobe/blackbox/tree/ff2fe8a657cd32d914700245bdfb39892604d7f5/examples/ingestion/php)
 
 ```text
 docker.io/softprobe/demo-ota:v3.0.0-rc.4-classic-php@sha256:2aeb3f12f0f8b23ab8f1a7572b69a924a44ffbb67d69e711284a000680b6cef9

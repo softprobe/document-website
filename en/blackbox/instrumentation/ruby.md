@@ -12,7 +12,7 @@ Use the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-dest
 
 ## Try the Ruby Travel OTA session
 
-Start with the published `v3.0.0-rc.3-classic-ruby` profile, which uses Ruby 3.4.13 and Rack 3.2.9. Build the external capture bundle and run the committed-session verifier. The bundle pins OpenTelemetry Ruby SDK 1.14.0, OTLP exporter 0.37.1, Rack instrumentation 0.32.0 and Net::HTTP instrumentation 0.30.0. [Published Ruby profile](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.3-classic-ruby) · [Runnable capture recipe](https://github.com/softprobe/blackbox/tree/4183846474cb3c988b27b8b0a7cabc4cebbbfed8/examples/ingestion/ruby)
+Start with the published `v3.0.0-rc.3-classic-ruby` profile, which uses Ruby 3.4.13 and Rack 3.2.9. Build the external capture bundle and run the committed-session verifier. The bundle pins OpenTelemetry Ruby SDK 1.14.0, OTLP exporter 0.37.1, Rack instrumentation 0.32.0 and Net::HTTP instrumentation 0.30.0. [Published Ruby profile](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.3-classic-ruby) · [Runnable capture recipe](https://github.com/softprobe/blackbox/tree/ff2fe8a657cd32d914700245bdfb39892604d7f5/examples/ingestion/ruby)
 
 The verified session links the classic browser to Rack and the separate payment and ticket notification calls. Search, booking, pay-and-issue and order lookup retain approved HTTP bodies and browser replay. The Rack capture masks document numbers, card numbers and CVVs. The browser sends telemetry to a same-origin gateway that adds the workspace ingestion key on the server.
 
