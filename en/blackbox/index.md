@@ -4,13 +4,13 @@ title: Softprobe Blackbox
 
 # Softprobe Blackbox
 
-**Full-fidelity, end-to-end session tracing for AI agents, web apps, and backend services.**
+A customer says, “Checkout failed.” Open their session to see what they clicked, which tool the AI agent called, and what the server sent back. Follow the evidence to the exact step that failed.
 
-When a session goes wrong, start with what the user saw and follow the evidence to the exact call behind the problem.
+**Full-fidelity, end-to-end session tracing for AI agents, web apps, and backend services.**
 
 - **Inspect the full session in [Softprobe Explorer](https://explorer.softprobe.ai).** Replay the browser session, read model inputs and outputs, and trace tool calls into backend traces with full HTTP request and response bodies. Trajectory shows what happened in order. Session Graph shows how the calls connect.
 - **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Explore traces and logs in Grafana with TraceQL and LogQL, or analyze open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
-- **Keep the evidence that used to cost too much to store.** Teams sample traces and drop payloads to control storage costs, sometimes losing the exact details they need to debug. Blackbox uses [thelake](https://github.com/softprobe/thelake)’s compressed Parquet storage to make it affordable to retain full HTTP bodies, model messages, and tool results at scale.
+- **Keep the evidence that used to cost too much to store.** Teams sample traces and drop payloads to control storage costs. Blackbox uses [thelake](https://github.com/softprobe/thelake)’s compressed Parquet to make it practical to retain full HTTP bodies, model messages, and tool results at scale. When you self-host, you choose where the evidence lives.
 
 ## Watch a session in Explorer {#watch-a-session-in-explorer}
 
@@ -20,6 +20,14 @@ Follow a flight search from the traveler's browser to the airline's response. Th
   <source src="/videos/blackbox/session-walkthrough.mp4" type="video/mp4">
   <track kind="captions" src="/videos/blackbox/session-walkthrough.en.vtt" srclang="en" label="English" default>
 </video>
+
+## Observability from first principles {#observability-from-first-principles}
+
+A gigabyte of S3 Standard storage costs about two cents a month. Why throw away the payload that could explain what went wrong?
+
+**What a gigabyte buys.** In TheLake’s December 8, 2026 benchmark, 32 writers stored 29,175,360 full-payload spans in 196.37 GB of compressed Parquet on Google Cloud Storage. At 160 spans per session, that’s about 1.1 MB per benchmark session. At the same density, 50 sessions would take about 54 MB. One gigabyte is more than 10 times that footprint. [TheLake benchmark and workload](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#1-sustained-full-payload-ingestion--single-session-read-1w-to-32w)
+
+The reference rate is 2.3¢ per GB-month for the first 50 TB in US East (N. Virginia). Use your actual retained bytes and estimate requests, transfer, ingestion, and query compute separately. [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/) · [AWS pricing calculator assumptions](https://aws.amazon.com/calculator/calculator-assumptions/)
 
 ## Query your sessions {#query-your-sessions}
 
