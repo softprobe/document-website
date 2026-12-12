@@ -1,8 +1,19 @@
 ---
-title: OpenTelemetry for JavaScript / TypeScript
+title: Instrument Node.js
 ---
 
-# OpenTelemetry for JavaScript / TypeScript
+# Node.js
+
+Send traces from JavaScript and TypeScript servers to Blackbox over OTLP. Choose the route that fits your application.
+
+| Your application | Start here |
+| --- | --- |
+| Already sends OpenTelemetry | [Add Blackbox to your existing Collector](/en/blackbox/how-to/send-otlp-with-collector) or [send OTLP directly](/en/blackbox/how-to/send-otlp-directly). |
+| Needs standard server and library traces | Use the [OpenTelemetry SDK](#set-up-export) or [automatic instrumentation](#automatic-instrumentation). |
+| Needs custom model, agent, or tool observations | Use the [`@softprobe/tracing` server SDK](/en/blackbox/reference/tracing). |
+| Uses an AI framework | Follow the [Vercel AI](/en/blackbox/vercel-ai-sdk) or [LangChain and LangGraph](/en/blackbox/langchain) setup. |
+
+For a web frontend, [set up browser recording](/en/blackbox/reference/web-record) to capture DOM replay and browser requests.
 
 ## Set up export
 
@@ -26,7 +37,7 @@ span?.setAttribute("http.request.body", requestJson);
 span?.setAttribute("http.response.body", responseJson);
 ```
 
-For browser traces, use the [OpenTelemetry web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/) and set the attribute on the span you create. Point its HTTP exporter at a browser-reachable endpoint that allows your origin. Keep workspace credentials behind your own proxy, or use the [Blackbox browser recording integration](/en/blackbox/instrumentation/#browser-and-ai-frameworks) when you need DOM replay.
+For a frontend that already uses the [OpenTelemetry web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/), set the same attribute on its browser spans and send them through a browser-reachable endpoint that allows your origin. Keep workspace credentials behind your own proxy.
 
 ## Automatic instrumentation {#automatic-instrumentation}
 

@@ -1,10 +1,21 @@
 ---
-title: JavaScript / TypeScript 的 OpenTelemetry 埋点
+title: Node.js 埋点
 ---
 
-# JavaScript / TypeScript 的 OpenTelemetry 埋点
+# Node.js
 
-## 配置上报
+通过 OTLP 将 JavaScript 和 TypeScript 服务端 trace 发送给 Blackbox。
+
+| 应用场景 | 接入方式 |
+| --- | --- |
+| 已经在发送 OpenTelemetry 数据 | [在现有 Collector 中添加 Blackbox](/zh/blackbox/how-to/send-otlp-with-collector)，或[直接发送 OTLP](/zh/blackbox/how-to/send-otlp-directly)。 |
+| 需要标准的服务端和库调用 trace | 使用 [OpenTelemetry SDK](#set-up-export) 或[自动埋点](#automatic-instrumentation)。 |
+| 需要自定义模型、Agent 或工具观测 | 使用 [`@softprobe/tracing` 服务端 SDK](/zh/blackbox/reference/tracing)。 |
+| 使用 AI 框架 | 参考 [Vercel AI](/zh/blackbox/vercel-ai-sdk) 或 [LangChain 与 LangGraph](/zh/blackbox/langchain) 的接入步骤。 |
+
+对于 Web 前端，可使用[浏览器录制](/zh/blackbox/reference/web-record)采集 DOM 回放和浏览器请求。
+
+## 配置上报 {#set-up-export}
 
 在 Node.js 中安装 `@opentelemetry/sdk-node` 和 `@opentelemetry/exporter-trace-otlp-proto`。启动时调用 `new NodeSDK({ traceExporter: new OTLPTraceExporter() }).start()`，使用 HTTP protobuf exporter。在应用导入服务器库之前加载初始化代码。 [官方 SDK 指南](https://opentelemetry.io/docs/languages/js/exporters/)
 
@@ -26,7 +37,7 @@ span?.setAttribute("http.request.body", requestJson);
 span?.setAttribute("http.response.body", responseJson);
 ```
 
-浏览器 trace 可使用 [OpenTelemetry Web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/)，在创建的 span 上设置同一属性。HTTP exporter 需要浏览器可访问且允许你所在来源的地址。工作区凭证应保存在自己的代理服务端。如需 DOM 回放，请使用 [Blackbox 浏览器录制集成](/zh/blackbox/instrumentation/#browser-and-ai-frameworks)。
+如果前端已使用 [OpenTelemetry Web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/)，可以在浏览器 span 上设置同一属性，再发往浏览器可访问且允许当前来源的地址。工作区凭证应保存在自己的代理服务端。
 
 ## 自动埋点 {#automatic-instrumentation}
 

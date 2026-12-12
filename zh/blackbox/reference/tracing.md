@@ -4,7 +4,7 @@ title: "@softprobe/tracing"
 
 # `@softprobe/tracing`
 
-安装核心包：
+用 `@softprobe/tracing` 在 Node.js 服务和 Agent 中记录自定义操作、模型生成、工具调用和评分。在服务端应用中安装该包。
 
 ```bash
 npm install @softprobe/tracing
@@ -49,4 +49,4 @@ const client = SoftprobeClient.fromEnv({ serviceName: "my-agent" });
 | `useSimpleProcessor` | `boolean` | `false` | 使用 `SimpleSpanProcessor` 替代 `BatchSpanProcessor` |
 | `retryExport` | `boolean` | `true` | 使用 `RetryingSpanExporter` 包装 OTLP 导出器 |
 
-[Node.js 环境变量](/zh/blackbox/reference/softprobe-js#environment-variables)
+[Node.js 环境变量](/zh/blackbox/reference/nodejs-environment)

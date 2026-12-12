@@ -17,7 +17,7 @@ Choose how to produce spans, then send them to Blackbox over OTLP.
 
 ## AI and browser integrations {#browser-and-ai-frameworks}
 
-- [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) captures model calls and tool activity in Node.js.
+- [Vercel AI](/en/blackbox/vercel-ai-sdk) captures model calls and tool activity in Node.js.
 - [LangChain and LangGraph](/en/blackbox/langchain) capture runs, model calls, and tool calls in Python or JavaScript.
 - [OpenCode](/en/blackbox/opencode) and [Pi](/en/blackbox/pi) capture coding-agent sessions.
 - [Python SDK](/en/blackbox/reference/softprobe-py) covers OpenAI and custom Python apps. [GenAI payload attributes](/en/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads) work with compatible instrumentation.
@@ -29,8 +29,8 @@ These guides cover the language SDKs listed by OpenTelemetry. Languages with a z
 
 | Language | Instrumentation |
 | --- | --- |
-| [JavaScript / TypeScript](/en/blackbox/instrumentation/javascript) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/javascript#automatic-instrumentation) |
-| [Python](/en/blackbox/instrumentation/python) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/python#automatic-instrumentation) |
+| [Node.js](/en/blackbox/instrumentation/javascript) | OpenTelemetry SDK · [Automatic instrumentation](/en/blackbox/instrumentation/javascript#automatic-instrumentation) · [Softprobe tracing](/en/blackbox/reference/tracing) |
+| [Python](/en/blackbox/instrumentation/python) | OpenTelemetry SDK · [Automatic instrumentation](/en/blackbox/instrumentation/python#automatic-instrumentation) · [Softprobe Python SDK](/en/blackbox/reference/softprobe-py) |
 | [Java](/en/blackbox/instrumentation/java) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/java#automatic-instrumentation) |
 | [.NET](/en/blackbox/instrumentation/dotnet) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/dotnet#automatic-instrumentation) |
 | [Go](/en/blackbox/instrumentation/go) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/go#automatic-instrumentation) |

@@ -105,3 +105,9 @@ Session 会自动关联到 Workspace Ingestion Key 所属的工作区；配置�
 | 追踪不完整 | 确保进程存活足够久以 flush；无服务器 / 短生命周期主机可能需要显式 flush |
 
 包来源：[`@softprobe/opencode-plugin`](https://www.npmjs.com/package/@softprobe/opencode-plugin)。
+
+## 插件参考 {#plugin-reference}
+
+插件将编码 Agent 的对话轮次、模型生成、工具调用和子任务发送给 Blackbox。
+
+[Node.js 环境变量](/zh/blackbox/reference/nodejs-environment)

@@ -135,3 +135,13 @@ Generation span 会自动采集 `ChatOpenAI`（含流式输出）、`ChatAnthrop
 | Session 被拆分 | 跨轮次复用同一个应用 thread 或 chat ID |
 
 已发布软件包包括 Python 版的 [`softprobe`](https://pypi.org/project/softprobe/) 与 TypeScript 版的 [`@softprobe/langchain`](https://www.npmjs.com/package/@softprobe/langchain)。
+
+## JavaScript 与 TypeScript API {#javascript-api}
+
+- `instrument(params?: CallbackHandlerParams): CallbackHandler` 注册 LangChain 配置钩子，采集当前异步上下文中的运行。
+- `uninstrument(): void` 移除当前钩子的处理器。
+- `isInstrumented(): boolean` 和 `getHandler(): CallbackHandler | null` 用于检查埋点状态及获取处理器。
+- `autoInstrumentFromEnv(params?, env?): CallbackHandler | null` 从环境变量读取配置并启用埋点。
+- `CallbackHandler` 继承 `@langchain/core/callbacks/base` 的 `BaseCallbackHandler`，可传入 `softprobeClient`、`sessionId`、`userId`、`tags`、`metadata`、`version` 和 `parentSpanContext`。用 `handler.flush()` 发出尚未发送的 span，用 `handler.lastTraceId` 获取最近一次 trace 的 ID。
+
+[Node.js 环境变量](/zh/blackbox/reference/nodejs-environment)

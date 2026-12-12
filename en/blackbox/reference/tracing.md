@@ -4,7 +4,7 @@ title: "@softprobe/tracing"
 
 # `@softprobe/tracing`
 
-Install the core package:
+Use `@softprobe/tracing` in Node.js services and agents to record custom operations, model generations, tool calls, and scores. Install it in your server application.
 
 ```bash
 npm install @softprobe/tracing
@@ -108,4 +108,4 @@ const openai = observeOpenAI(new OpenAI(), {
 - `normalizeToolDefinitions(tools)`, `normalizeToolCalls(toolCalls)`, `recordToolDefinitions(obs, tools)`, `recordToolCalls(obs, toolCalls)`, `toolResultEventPayload(...)`, `accumulateToolCallDeltas(...)`, `finalizeToolCallDeltas(...)`
 - `resolveSoftprobeConfigFromEnv(env?)`, `resolveSoftprobeConfigFromObject(obj)`, `deriveOtlpEndpoint(base)`
 
-[Node.js environment variables](/en/blackbox/reference/softprobe-js#environment-variables)
+[Node.js environment variables](/en/blackbox/reference/nodejs-environment)

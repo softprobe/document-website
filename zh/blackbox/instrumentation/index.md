@@ -17,7 +17,7 @@ title: 为应用接入埋点
 
 ## AI 与浏览器集成 {#browser-and-ai-frameworks}
 
-- [Vercel AI SDK](/en/blackbox/vercel-ai-sdk)采集 Node.js 中的模型调用和工具操作（英文）。
+- [Vercel AI](/zh/blackbox/vercel-ai-sdk) 采集 Node.js 中的模型调用和工具操作。
 - [LangChain 和 LangGraph](/zh/blackbox/langchain)采集 Python 或 JavaScript 中的运行过程、模型调用和工具调用。
 - [OpenCode](/zh/blackbox/opencode) 和 [Pi](/en/blackbox/pi)采集编码 Agent 会话（Pi 指南为英文）。
 - [Python SDK](/en/blackbox/reference/softprobe-py)（英文）支持 OpenAI 和自定义 Python 应用。兼容的埋点可以使用 [GenAI 消息体属性](/zh/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads)。
@@ -29,8 +29,8 @@ title: 为应用接入埋点
 
 | 语言 | 埋点方式 |
 | --- | --- |
-| [JavaScript / TypeScript](/zh/blackbox/instrumentation/javascript) | SDK · [自动埋点](/zh/blackbox/instrumentation/javascript#automatic-instrumentation) |
-| [Python](/zh/blackbox/instrumentation/python) | SDK · [自动埋点](/zh/blackbox/instrumentation/python#automatic-instrumentation) |
+| [Node.js](/zh/blackbox/instrumentation/javascript) | OpenTelemetry SDK · [自动埋点](/zh/blackbox/instrumentation/javascript#automatic-instrumentation) · [Softprobe tracing](/zh/blackbox/reference/tracing) |
+| [Python](/zh/blackbox/instrumentation/python) | OpenTelemetry SDK · [自动埋点](/zh/blackbox/instrumentation/python#automatic-instrumentation) · [Softprobe Python SDK](/en/blackbox/reference/softprobe-py)（英文） |
 | [Java](/zh/blackbox/instrumentation/java) | SDK · [自动埋点](/zh/blackbox/instrumentation/java#automatic-instrumentation) |
 | [.NET](/zh/blackbox/instrumentation/dotnet) | SDK · [自动埋点](/zh/blackbox/instrumentation/dotnet#automatic-instrumentation) |
 | [Go](/zh/blackbox/instrumentation/go) | SDK · [自动埋点](/zh/blackbox/instrumentation/go#automatic-instrumentation) |

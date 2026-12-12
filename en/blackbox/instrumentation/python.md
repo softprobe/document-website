@@ -1,8 +1,17 @@
 ---
-title: OpenTelemetry for Python
+title: Instrument Python
 ---
 
-# OpenTelemetry for Python
+# Python
+
+Send traces from Python services and agents to Blackbox over OTLP.
+
+| Your application | Start here |
+| --- | --- |
+| Already sends OpenTelemetry | [Add Blackbox to your existing Collector](/en/blackbox/how-to/send-otlp-with-collector) or [send OTLP directly](/en/blackbox/how-to/send-otlp-directly). |
+| Needs standard server and library traces | Use the [OpenTelemetry SDK](#set-up-export) or [automatic instrumentation](#automatic-instrumentation). |
+| Needs custom AI observations or the OpenAI wrapper | Use the [`softprobe` Python SDK](/en/blackbox/reference/softprobe-py). |
+| Uses LangChain or LangGraph | Follow the [LangChain and LangGraph guide](/en/blackbox/langchain). |
 
 ## Set up export
 

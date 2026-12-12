@@ -343,10 +343,13 @@ function javascriptSdkSidebar(locale: DocLocale) {
     text: 'JavaScript / TypeScript',
     link: `${base}/softprobe-js`,
     collapsed: true,
-    items: ['tracing', 'web-record', 'vercel-ai-sdk', 'langchain', 'opencode-plugin', 'react-native', 'e2e'].map(name => ({
+    items: ['tracing', 'web-record', 'react-native', 'e2e'].map(name => ({
       text: `@softprobe/${name}`,
       link: `${base}/${name}`,
-    })),
+    })).concat({
+      text: locale === 'zh' ? 'Node.js 环境变量' : 'Node.js environment variables',
+      link: `${base}/nodejs-environment`,
+    }),
   }
 }
 
@@ -366,7 +369,7 @@ const agentQaSidebarEn = [
   {
     text: 'AI and browser integrations',
     items: [
-      { text: 'Vercel AI SDK', link: '/en/blackbox/vercel-ai-sdk' },
+      { text: 'Vercel AI', link: '/en/blackbox/vercel-ai-sdk' },
       { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
       { text: 'OpenCode', link: '/en/blackbox/opencode' },
       { text: 'Pi', link: '/en/blackbox/pi' },
@@ -394,10 +397,10 @@ const agentQaSidebarEn = [
       { text: 'Session IDs and payloads', link: '/en/blackbox/instrumentation/session-attributes' },
       { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/en/blackbox/instrumentation/obi' },
       {
-        text: 'OpenTelemetry language guides',
+        text: 'Language guides',
         collapsed: true,
         items: [
-          { text: 'JavaScript / TypeScript', link: '/en/blackbox/instrumentation/javascript' },
+          { text: 'Node.js', link: '/en/blackbox/instrumentation/javascript' },
           { text: 'Python', link: '/en/blackbox/instrumentation/python' },
           { text: 'Java', link: '/en/blackbox/instrumentation/java' },
           { text: '.NET', link: '/en/blackbox/instrumentation/dotnet' },
@@ -495,6 +498,7 @@ const agentQaSidebarZh = [
   {
     text: 'AI 与浏览器集成',
     items: [
+      { text: 'Vercel AI', link: '/zh/blackbox/vercel-ai-sdk' },
       { text: 'OpenCode', link: '/zh/blackbox/opencode' },
       { text: 'LangChain', link: '/zh/blackbox/langchain' },
       { text: '浏览器录制', link: '/zh/blackbox/reference/web-record' },
@@ -521,10 +525,10 @@ const agentQaSidebarZh = [
       { text: '会话 ID 和消息体', link: '/zh/blackbox/instrumentation/session-attributes' },
       { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/zh/blackbox/instrumentation/obi' },
       {
-        text: 'OpenTelemetry 语言指南',
+        text: '语言指南',
         collapsed: true,
         items: [
-          { text: 'JavaScript / TypeScript', link: '/zh/blackbox/instrumentation/javascript' },
+          { text: 'Node.js', link: '/zh/blackbox/instrumentation/javascript' },
           { text: 'Python', link: '/zh/blackbox/instrumentation/python' },
           { text: 'Java', link: '/zh/blackbox/instrumentation/java' },
           { text: '.NET', link: '/zh/blackbox/instrumentation/dotnet' },
