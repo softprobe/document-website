@@ -4,7 +4,7 @@ title: Query sessions with Trino
 
 # Query sessions with Trino
 
-Read the original DuckLake warehouse files using a [compatible Iceberg catalog](/en/blackbox/query/iceberg). The verified setup uses Trino 484 and DuckIceLake over an existing PostgreSQL DuckLake catalog and S3 warehouse. Configure the [Trino Iceberg connector](https://trino.io/docs/484/connector/iceberg.html) for the bridge and grant read-only access to the warehouse path.
+Read the original DuckLake warehouse files using a [compatible Iceberg catalog](/en/blackbox/query/iceberg). The verified setup uses Trino 484 and the [patched DuckIceLake v2 example](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg) over an existing PostgreSQL DuckLake catalog and S3 warehouse. Configure the [Trino Iceberg connector](https://trino.io/docs/484/connector/iceberg.html) for the bridge and grant read-only access to the warehouse path.
 
 Use the catalog and namespace from your Trino configuration. Find the source snapshot the bridge published for the table.
 
@@ -14,7 +14,7 @@ FROM iceberg.telemetry."traces$properties"
 WHERE key = 'ducklake.snapshot-id';
 ```
 
-Use that snapshot in the session query. Replace `57` with the returned snapshot ID and set the session ID from Explorer.
+Use that snapshot in the session query. Replace `57` with the returned snapshot ID and set the session ID and UTC window from Explorer.
 
 ```sql
 SELECT trace_id, span_id, service_name, http_response_status_code,
@@ -22,10 +22,12 @@ SELECT trace_id, span_id, service_name, http_response_status_code,
        CAST("timestamp" AS varchar) AS recorded_at
 FROM iceberg.telemetry.traces FOR VERSION AS OF BIGINT '57'
 WHERE session_id = 'SESSION_ID'
+  AND "timestamp" >= TIMESTAMP '2026-12-12 06:12:36.872593000'
+  AND "timestamp" < TIMESTAMP '2026-12-12 06:12:48.167631000'
 ORDER BY trace_id, span_id;
 ```
 
-Check each `source_file` against `ducklake_list_files` at the source snapshot, as shown in the [Iceberg guide](/en/blackbox/query/iceberg#verify-a-session-and-its-data-file). The reference bridge revision supports locating the session by ID. Apply the UTC window to the returned timestamps when comparing against DuckDB.
+Check each `source_file` against `ducklake_list_files` at the source snapshot, as shown in the [Iceberg guide](/en/blackbox/query/iceberg#verify-a-session-and-its-data-file). Use the same typed UTC bounds in DuckDB and compare the span IDs, recorded timestamps, HTTP statuses, and captured bodies.
 
 ## Check native DuckLake compatibility
 

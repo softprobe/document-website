@@ -48,3 +48,5 @@ Compare the span IDs and payloads with the same snapshot in DuckDB. The `source_
 ## Check connector compatibility
 
 The MotherDuck Spark connector supports DuckLake writes. For the Blackbox traces schema, both Spark 4.0.1 and 4.1.4 with the Iceberg 1.12.0 runtime rejected the Iceberg `timestamp_ns` type during planning. Use a Spark JDBC read for this schema. [MotherDuck connector scope](https://github.com/motherduckdb/ducklake-spark#limitations) · [Iceberg Spark types](https://iceberg.apache.org/docs/latest/spark-writes/)
+
+Spark 4.3.0 previews nanosecond timestamp types. The released Iceberg 1.12.0 Spark runtimes target Spark 3.5, 4.0 and 4.1. Use the verified JDBC path until a Spark 4.3 Iceberg runtime has been qualified against the original Blackbox schema. [Spark 4.3 release notes](https://spark.apache.org/releases/spark-release-4-3-0.html) · [Iceberg 1.12.0 support](https://iceberg.apache.org/blog/apache-iceberg-1.12.0-release/)

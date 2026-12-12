@@ -6,7 +6,7 @@ title: 用 Flink 查询会话
 
 通过 Iceberg REST Catalog，使用 Flink 批处理 SQL 直接查询 Blackbox 仓库中原有的 Parquet 文件。[配置 Iceberg Catalog 集成](/zh/blackbox/query/iceberg)。
 
-此示例已用 Flink `2.3.1`、适用于 Flink `2.3` 的 Iceberg Flink Runtime `1.12.0`、Iceberg AWS Bundle `1.12.0` 和 Hadoop 客户端 `3.4.3` 验证。Flink 将 span 时间戳读取为 `TIMESTAMP(9)`。请选择以纳秒为单位编码该列边界值的 Iceberg Catalog。未经修复的 DuckIceLake `4de2eab` 将边界值写成微秒，可能漏掉符合条件的 span，且不会报错。[Flink Iceberg 配置](https://iceberg.apache.org/docs/latest/flink-configuration/)。
+此示例已用 Flink `2.3.1`、适用于 Flink `2.3` 的 Iceberg Flink Runtime `1.12.0`、Iceberg AWS Bundle `1.12.0` 和 Hadoop 客户端 `3.4.3` 验证。Flink 将 span 时间戳读取为 `TIMESTAMP(9)`。请选择以纳秒为单位编码该列边界值的 Iceberg Catalog。[带补丁的 DuckIceLake v2 示例](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg)会发布纳秒边界值，并保留原始仓库路径。[Flink Iceberg 配置](https://iceberg.apache.org/docs/latest/flink-configuration/)。
 
 在 Flink 中加载连接器和存储依赖。打开 SQL Client，将 Catalog、OAuth 和 S3 只读凭证替换为实际配置。
 
