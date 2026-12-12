@@ -195,4 +195,4 @@ For JSON tabs, merge the server entry into your client's configuration file.
 
 ## Run Blackbox as a service you manage {#self-host}
 
-For long-term capture on your infrastructure, follow [Self-host Blackbox](/en/blackbox/self-hosting). The walkthrough starts with a single workspace on loopback and a persistent PostgreSQL catalog and Parquet warehouse. Configure authentication separately for a team deployment.
+To keep capturing sessions on your infrastructure, [choose a self-hosted deployment](/en/blackbox/self-hosting) for Kubernetes, a single server, or a local container stack.
