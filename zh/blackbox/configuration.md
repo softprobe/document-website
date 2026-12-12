@@ -11,7 +11,8 @@ title: Blackbox 配置
 | 本地数据目录或端口 | 使用 `blackbox up` 的参数。默认数据目录为 `~/.blackbox`，Explorer、API 与 MCP 监听 `127.0.0.1:8090`，OTLP/HTTP 监听 `127.0.0.1:4318`，OTLP/gRPC 监听 `127.0.0.1:4317`。 |
 | 终端查询或 stdio 桥接连接的服务 | 使用 `blackbox login` 把连接配置保存到 `~/.blackbox/config.toml`。用 `blackbox use` 切换配置，也可用 `--profile` 或 `--url` 指定单次命令。 |
 | 应用上报遥测的地址 | 配置应用的 OpenTelemetry exporter，或通过 `blackbox run` 启动应用。默认本地 OTLP/HTTP 基础地址是 `http://127.0.0.1:4318`，完整追踪地址是 `http://127.0.0.1:4318/v1/traces`。 |
-| 自托管的 Catalog、Parquet 存储、监听地址或鉴权 | 使用 `blackbox serve`，通过 `CONFIG_FILE` 指定 YAML 文件，并设置服务端环境变量。参见[服务端示例](/zh/blackbox/self-hosting#run-one-server-with-postgresql)。 |
+| 自管服务器上的 Catalog、存储、监听地址或鉴权 | 使用 `blackbox serve`，通过 `CONFIG_FILE` 指定 YAML 文件，并设置服务端环境变量。参见[服务端示例](/zh/blackbox/self-hosting#run-one-server-with-postgresql)。 |
+| Kubernetes 上的 Catalog、存储或副本数 | 设置 [Helm 配置项](#helm-values)。 |
 
 未设置 `CONFIG_FILE` 时，`serve` 会在当前工作目录查找 `config.yaml`。找不到该文件时，使用内置的服务端默认配置。
 
@@ -93,3 +94,54 @@ blackbox use local
 `login` 保存服务的基础 URL 并选中新配置。`--url` 和 `--token` 可以覆盖单次命令的连接设置。请像保护其他含访问令牌的文件一样保护此配置文件。
 
 使用 `blackbox run` 启动向托管服务上报的应用时，请在 `OTEL_EXPORTER_OTLP_HEADERS` 中设置采集密钥。未设置该变量时，`blackbox run` 会把当前连接配置中的令牌传给 exporter。
+
+## Helm 配置项 {#helm-values}
+
+以下配置适用于[使用 Helm 安装 Blackbox](/zh/blackbox/install-helm)的部署。
+
+### Catalog 和存储 {#helm-storage}
+
+| `catalog.type` | 部署方式 | `catalog.workspaceScope` | 要求 |
+| --- | --- | --- | --- |
+| `sqlite` | `all`，单副本 | `isolated` | Catalog 需要持久卷。Parquet 写入对象存储时也需要该持久卷。 |
+| `postgres` | `all` 或 `split` | `isolated` 或 `shared` | 可访问的 PostgreSQL 数据库，以及通过 `catalog.existingSecret` 指定的、包含 `dsn` 键的 Secret。 |
+
+| `storage.type` | 所需配置 |
+| --- | --- |
+| `filesystem` | 由 chart 创建 PVC，或通过 `persistence.existingClaim` 指定已有 PVC。多 Pod 部署需要共享卷，并设置 `persistence.accessMode: ReadWriteMany`。 |
+| `s3` | 设置 `storage.bucket`、`storage.region` 和 `storage.existingSecret`。Secret 包含 `AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和可选的 `AWS_SESSION_TOKEN`。如需指定自定义 S3 端点，请设置 `storage.endpoint`。 |
+| `gcs` | 设置 `storage.bucket` 和 `storage.existingSecret`。Secret 包含 `GCS_HMAC_ACCESS_KEY_ID` 和 `GCS_HMAC_SECRET`。 |
+| `minio` | 设置 `storage.bucket`、`storage.endpoint` 和指向 S3 凭证 Secret 的 `storage.existingSecret`。 |
+| `azure` | 将 `storage.bucket` 设为 Blob 容器名，将 `storage.endpoint` 设为以该容器为后端的 S3 网关地址，并通过 `storage.existingSecret` 指定网关的 S3 凭证 Secret。 |
+
+对象存储需要已有的存储桶或 Blob 容器。`storage.prefix` 指定 Parquet 文件在对象存储中的前缀。
+
+### 工作负载 {#helm-workloads}
+
+`topology: all` 使用 `roles.all`。`topology: split` 使用 `roles.query`、`roles.ingest`、`roles.maintenance` 和 `roles.session-summary`。每个工作负载都可设置 `replicas` 和 `resources`。拆分部署中的查询工作负载同时运行 `query`、`admin`、`mcp` 和 `ui` 角色。
+
+拆分工作负载设为 `replicas: 0` 时，chart 会省略对应的 Deployment 和 Service。每个部署至少需要一个副本。
+
+### Service 和 API 端点 {#helm-services}
+
+Chart 创建使用 HTTP `8090` 端口的集群内部 `ClusterIP` Service。下表以 release 名 `blackbox` 为例。[Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/#type-clusterip)
+
+| 部署方式 | Service | 用途 |
+| --- | --- | --- |
+| `all` | `blackbox` | Explorer、MCP、查询、工作区管理和遥测接收 |
+| `split` | `blackbox-query` | Explorer、MCP、查询和工作区管理 |
+| `split` | `blackbox-ingest` | OTLP/HTTP 和评分接收 |
+
+各 Service 提供 `GET /health` 和 `GET /ready`。在拆分部署中，维护与会话摘要工作负载在 Pod 上提供这两个探针端点。
+
+| 操作 | 请求 | 拆分部署的 Service |
+| --- | --- | --- |
+| 打开 Explorer | `GET /` | 查询 |
+| 连接 MCP | `POST /mcp` | 查询 |
+| 搜索已记录的遥测 | `POST /v1/sessions/search`、`POST /v1/traces/search` 或 `POST /v1/spans/search` | 查询 |
+| 获取一条记录 | `GET /v1/sessions/{session_id}`、`GET /v1/traces/{trace_id}` 或 `GET /v1/spans/{span_id}` | 查询 |
+| 在隔离工作区中运行 SQL | `POST /v1/query/sql` | 查询 |
+| 发送 OTLP/HTTP | `POST /v1/traces`、`POST /v1/logs` 或 `POST /v1/metrics` | 接收 |
+| 提交评分 | `POST /v1/scores` | 接收 |
+
+Explorer 通过查询 Service 访问 `GET /api/workspaces` 和 `GET /api/auth/config`。启用鉴权的 MCP 使用同一 Service 上的 `/oauth/` 和 `/.well-known/` 端点。[HTTP API 请求示例](/zh/blackbox/query/http-api)

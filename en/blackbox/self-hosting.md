@@ -4,9 +4,17 @@ title: Self-host Blackbox
 
 # Self-host Blackbox
 
-Use `blackbox up` for [local development](/en/blackbox/getting-started#run-on-your-machine). Use `blackbox serve` when you want to configure storage and run Blackbox as a service. Both serve Explorer, telemetry ingestion, the query API, and MCP from one process.
+Run Blackbox on your infrastructure to keep recorded sessions in storage you manage. Each deployment provides Explorer, telemetry ingestion, the query API, and MCP.
 
-On Kubernetes, [install Blackbox with Helm](/en/blackbox/install-helm) to run one pod or scale ingestion and queries independently.
+## Choose a deployment
+
+| Where you want to run Blackbox | What to use |
+| --- | --- |
+| Kubernetes | [Install with Helm](/en/blackbox/install-helm). Run one pod with SQLite or use PostgreSQL to scale workloads independently. |
+| A server you manage | [Run one server with PostgreSQL](#run-one-server-with-postgresql). Use the Blackbox executable and a persistent Parquet directory. |
+| A local container stack | [Run Explorer with Docker Compose](#run-explorer-with-docker-compose). Start Explorer, PostgreSQL, and the telemetry services together. |
+
+To try Blackbox on your machine with the executable, follow [Run Blackbox locally](/en/blackbox/getting-started#run-on-your-machine).
 
 ## Run one server with PostgreSQL
 
@@ -41,11 +49,11 @@ The server accepts SQLite with isolated workspace storage, or PostgreSQL with is
 
 ## Run Explorer with Docker Compose
 
-The Explorer repository also provides a local Docker Compose setup with one workspace in `AUTH_MODE=local`.
+The Explorer repository includes a Compose file for a local workspace. Run these commands on a machine with Docker Compose.
 
 ### 1. Start the local stack
 
-Clone the repository and start Explorer with Docker Compose:
+Clone the Explorer repository and start the services.
 
 ```bash
 git clone https://github.com/softprobe/explorer.git
@@ -53,7 +61,7 @@ cd explorer
 docker compose up -d
 ```
 
-Explorer starts in `AUTH_MODE=local` and opens directly into a local workspace at `http://127.0.0.1:8787` without a login screen.
+Open `http://127.0.0.1:8787`. With `AUTH_MODE=local`, Explorer opens your workspace without a sign-in prompt.
 
 ### 2. Send telemetry to your local Explorer
 
@@ -66,13 +74,11 @@ export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 
-Run your application or agent, then open `http://127.0.0.1:8787` to inspect captured Sessions, spans, and traces.
+Run your app or agent. Open Explorer to inspect the captured sessions, spans, and traces.
 
 ### 3. Connect local MCP
 
-Connect your coding agent to the local MCP server at `http://127.0.0.1:8787/mcp` under `blackbox-local`:
-
-For OpenCode, run the setup command from the project directory where you want to use this server. OpenCode writes it to the project config by default.
+Connect your coding agent to `http://127.0.0.1:8787/mcp`. For OpenCode, run the command from your project directory so it saves the server to your project configuration.
 
 ::: code-group
 
@@ -141,14 +147,12 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 
 :::
 
-When `AUTH_MODE=local` is enabled, local MCP requests use the local workspace directly and do not require OAuth sign-in. Ask your coding agent to call `list_agents` or `search_sessions` to confirm the connection.
+With `AUTH_MODE=local`, your agent can use MCP without signing in. Ask it to call `search_sessions` to confirm the connection.
 
-## Switch to Managed Cloud
+## Confirm your installation
 
-When you are ready for shared team workspaces, hosted storage, and OAuth-backed MCP access without running containers, sign in at [explorer.softprobe.ai](https://explorer.softprobe.ai) and follow the [Quick start](/en/blackbox/getting-started).
+Send a trace from your app, open it in Explorer, and retrieve it with MCP. After a restart, check that the trace is still available. [Check a self-hosted workspace](/en/blackbox/how-to/verify-self-hosting)
 
-## Next
+## Use Managed Cloud
 
-- [Quick start](/en/blackbox/getting-started)
-- [Investigate with a coding agent](/en/blackbox/coding-agent-skills)
-- [End-to-end session tracing](/en/blackbox/end-to-end-session-tracing)
+For hosted storage and shared team workspaces, [connect an app to Managed Cloud](/en/blackbox/getting-started#connect-an-app-to-managed-cloud).

@@ -4,7 +4,10 @@ title: Install Blackbox with Helm
 
 # Install Blackbox with Helm
 
-Use the Blackbox Helm chart to run Explorer, MCP, and telemetry ingestion on Kubernetes. Start with one pod and SQLite, or use PostgreSQL to scale the query, ingest, maintenance, and session-summary workloads independently.
+Use Helm to run Blackbox on your Kubernetes cluster. Choose the installation that meets your scaling and storage needs.
+
+- [Install a single pod](#install-one-pod) to run Explorer, MCP, and ingestion together. The example uses SQLite and a persistent volume.
+- [Install split workloads](#install-split-workloads) to scale queries, ingestion, maintenance, and session summaries independently. This option requires PostgreSQL.
 
 ## Prepare the chart and image {#prepare-the-chart-and-image}
 
@@ -17,7 +20,7 @@ make image IMAGE=softprobe/blackbox:local
 kind load docker-image softprobe/blackbox:local
 ```
 
-For another cluster, make the image available in a registry the cluster can pull from. Set `image.repository` and `image.tag` to that image when you install.
+For a cluster that pulls images from a registry, push the image to a registry that the cluster can access. Set `image.repository` and `image.tag` to the image you pushed.
 
 ## Install a single pod {#install-one-pod}
 
@@ -33,11 +36,11 @@ helm upgrade --install blackbox deploy/helm/blackbox \
 kubectl -n blackbox port-forward svc/blackbox 8090:http
 ```
 
-Open Explorer at `http://127.0.0.1:8090/`, connect an MCP client to `http://127.0.0.1:8090/mcp`, and point your OTLP/HTTP trace exporter at `http://127.0.0.1:8090/v1/traces`. See [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) and [Query sessions with MCP](/en/blackbox/query/mcp).
+[Confirm the installation](#confirm-the-installation) after Helm reports the release is deployed.
 
 ## Install split workloads {#install-split-workloads}
 
-For a split installation, use a PostgreSQL database that the Blackbox pods can reach. The database user needs permission to create and migrate the application schemas. Precreate the namespace and a Secret with a `dsn` key containing a libpq connection string.
+Use a PostgreSQL database that the Blackbox pods can reach. Give the database user permission to create and migrate the application schemas. Create the namespace and a Secret with a `dsn` key containing a libpq connection string.
 
 ```sh
 kubectl create namespace blackbox
@@ -53,7 +56,7 @@ kubectl -n blackbox create secret generic blackbox-object-store \
   --from-file=AWS_SECRET_ACCESS_KEY=/path/to/minio-secret-key
 ```
 
-Set `storage.endpoint` to the MinIO Service URL and save the values as `blackbox-values.yaml`. Give each installation its own database and warehouse prefix.
+Set `storage.endpoint` to the MinIO Service URL. Give each installation its own database and warehouse prefix. Save the values as `blackbox-values.yaml`. To use a different storage provider, follow [Helm catalog and storage settings](/en/blackbox/configuration#helm-storage).
 
 ```yaml
 image:
@@ -88,48 +91,23 @@ helm upgrade --install blackbox deploy/helm/blackbox \
 kubectl -n blackbox port-forward svc/blackbox-query 8090:http
 ```
 
-Explorer and MCP use the forwarded query Service. Export traces from inside the cluster to `http://blackbox-ingest.blackbox.svc:8090/v1/traces`. To scale a workload, update its `roles.<role>.replicas` value and rerun the Helm command.
+To scale a workload, update its `roles.<role>.replicas` value and rerun the Helm command. [Helm workload settings](/en/blackbox/configuration#helm-workloads)
 
-The split query workload runs Blackbox's `query`, `admin`, `mcp`, and `ui` runtime roles together. Set a split workload's replicas to `0` to omit it and its Service, if it has one. Keep at least one replica in the installation.
+## Confirm the installation {#confirm-the-installation}
 
-## Choose catalog and storage {#catalog-and-storage}
+Open Explorer at `http://127.0.0.1:8090/` and connect your MCP client to `http://127.0.0.1:8090/mcp`. Use the trace ingestion URL for your installation.
 
-SQLite supports one pod with `topology: all` and an isolated workspace. Its catalog stays on a PVC even when you use object storage. PostgreSQL supports isolated or shared workspace storage and either topology.
-
-| `storage.type` | What to configure |
+| Installation | OTLP/HTTP trace ingestion URL |
 | --- | --- |
-| `filesystem` | Set `persistence.existingClaim` to use an existing PVC, or let the chart provision one. Multi-pod installs need a shared volume with `persistence.accessMode: ReadWriteMany`. |
-| `s3` | Set `storage.bucket`, `storage.region`, and `storage.existingSecret`. The Secret holds `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and optionally `AWS_SESSION_TOKEN`. Set `storage.endpoint` for a custom S3 endpoint. |
-| `gcs` | Set `storage.bucket` and `storage.existingSecret`. The Secret holds `GCS_HMAC_ACCESS_KEY_ID` and `GCS_HMAC_SECRET`. |
-| `minio` | Set `storage.bucket`, `storage.endpoint`, and `storage.existingSecret` with the S3 credentials. |
-| `azure` | Set `storage.bucket` to the Blob container and `storage.endpoint` to an S3 gateway backed by that container. Set `storage.existingSecret` to the Secret with the gateway's S3 credentials. |
+| Single pod, through the forwarded Service | `http://127.0.0.1:8090/v1/traces` |
+| Split workloads, from inside the cluster | `http://blackbox-ingest.blackbox.svc:8090/v1/traces` |
 
-Precreate your object bucket or Blob container. Set `storage.prefix` to place the Parquet files under a dedicated prefix.
+Send a trace from your app and confirm that Explorer and MCP can read it. [Check a self-hosted workspace](/en/blackbox/how-to/verify-self-hosting)
 
-## Services and endpoints {#services-and-endpoints}
+## Share the deployment with your team {#share-with-your-team}
 
-The chart creates internal `ClusterIP` Services on HTTP port `8090`. Use port-forwarding or configure your own Ingress or Gateway for access from outside the cluster. Send telemetry over OTLP/HTTP. [Kubernetes Services](https://kubernetes.io/docs/concepts/services-networking/service/#type-clusterip)
+The examples use `auth.mode: local`. Keep the Services on a trusted network because any client that reaches them can access the workspace.
 
-| Topology | Service for a release named `blackbox` | Endpoints |
-| --- | --- | --- |
-| `all` | `blackbox` | Explorer, MCP, queries, workspace administration, and ingestion on one Service |
-| `split` | `blackbox-query` | Explorer, MCP, queries, and workspace administration |
-| `split` | `blackbox-ingest` | OTLP/HTTP and score ingestion |
+For team access, use PostgreSQL and set `auth.mode: supabase`. Set `auth.existingSecret` to a Secret with your Supabase configuration. Include `EXPLORER_PUBLIC_URL` in the Secret and set it to the external HTTPS URL of Explorer.
 
-The Services serve `GET /health` and `GET /ready`. Maintenance and session-summary expose these probes on their pods and have no Kubernetes Services.
-
-| To | Use |
-| --- | --- |
-| Open Explorer | `GET /` on the all-in-one or query Service |
-| Connect MCP | `POST /mcp` on the all-in-one or query Service |
-| Search recorded telemetry | `POST /v1/sessions/search`, `POST /v1/traces/search`, or `POST /v1/spans/search` on the all-in-one or query Service |
-| Fetch a record | `GET /v1/sessions/{session_id}`, `GET /v1/traces/{trace_id}`, or `GET /v1/spans/{span_id}` on the all-in-one or query Service |
-| Run SQL in an isolated workspace | `POST /v1/query/sql` on the all-in-one or query Service |
-| Send OTLP/HTTP | `POST /v1/traces`, `POST /v1/logs`, or `POST /v1/metrics` on the all-in-one or ingest Service |
-| Submit a score | `POST /v1/scores` on the all-in-one or ingest Service |
-
-The query workload also serves Explorer's workspace APIs, such as `GET /api/workspaces` and `GET /api/auth/config`. For authenticated MCP, route the OAuth endpoints under `/oauth/` and `/.well-known/` to the same Service. [HTTP API examples](/en/blackbox/query/http-api)
-
-### Share access with a team
-
-The chart defaults to `auth.mode: local`, which grants workspace access to clients that can reach the Services. Keep this mode on a trusted network. For an authenticated team installation, use PostgreSQL, set `auth.mode: supabase`, and reference a Secret with the server's Supabase configuration in `auth.existingSecret`. Include `EXPLORER_PUBLIC_URL` in that Secret and set it to the external HTTPS URL of Explorer. In split mode, route Explorer and MCP to the query Service and telemetry exporters to the ingest Service. [Self-host Blackbox](/en/blackbox/self-hosting)
+Configure an Ingress or Gateway to expose the Services over HTTPS. For split workloads, route Explorer, MCP, and queries to `blackbox-query`. Route telemetry to `blackbox-ingest`. [Helm Services and endpoints](/en/blackbox/configuration#helm-services)
