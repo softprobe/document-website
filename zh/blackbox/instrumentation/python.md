@@ -21,6 +21,8 @@ title: Python 埋点
 
 如果当前没有 span，请用 `with trace.get_tracer("travel-api").start_as_current_span("review-credit"):` 包裹请求处理函数。
 
+[Travel OTA Python LangGraph 示例](/zh/blackbox/langchain#run-python-openllmetry) 使用标准 HTTP/Protobuf 导出器，并通过 OpenLLMetry 记录模型和工具 Span。按该示例完成搜索、预订、支付授权和出票。
+
 ## 添加会话 ID 和可选消息体
 
 在请求中取得应用的会话或对话 ID 后，给 span 添加属性。如果是自己创建的 span，请在它结束前设置。可选消息体属性仅用于应用已采集且允许保留的内容。[会话和消息体格式](/zh/blackbox/instrumentation/session-attributes)

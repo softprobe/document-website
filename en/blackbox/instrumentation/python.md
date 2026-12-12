@@ -21,6 +21,8 @@ Use the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-dest
 
 If you have no active span yet, wrap the handler in `with trace.get_tracer("travel-api").start_as_current_span("review-credit"):`.
 
+The [Travel OTA Python LangGraph example](/en/blackbox/langchain#run-python-openllmetry) uses the standard HTTP/protobuf exporter and adds OpenLLMetry for model and tool spans. Follow that recipe for the full trip through search, booking, payment authorization and ticket issuance.
+
 ## Attach the session ID and optional bodies
 
 Use the app’s session or conversation ID inside a request after it becomes available. If you are starting your own span, set the attributes before it ends. Only set the optional body attributes when the application has collected and approved those payloads. [Session and payload format](/en/blackbox/instrumentation/session-attributes)

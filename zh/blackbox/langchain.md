@@ -170,9 +170,16 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
 在 Agent 启动时将埋点接入同一个 provider。通过 `configurable.thread_id` 将对话 ID 传给 LangGraph，并保留浏览器、Agent 和 REST span 的[会话关联](/zh/blackbox/instrumentation/session-attributes)。
 
 ```python
+from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from opentelemetry.instrumentation.langchain import LangchainInstrumentor
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
+provider = TracerProvider()
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+trace.set_tracer_provider(provider)
 LangchainInstrumentor(use_attributes=True).instrument(tracer_provider=provider)
 HTTPXClientInstrumentor().instrument(tracer_provider=provider)
 ```
