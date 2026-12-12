@@ -30,6 +30,12 @@ span.SetAttributes(
 )
 ```
 
+## Run the Travel OTA SDK example
+
+The [Go REST example](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/rest-sdk#go) uses Go `1.26.12`, OpenTelemetry `1.48.0`, and `otelhttp` `0.73.0`. It reads approved JSON at the HTTP boundary before the business handler maps it into Go structs. This preserves the request field names and sensitive fields that must be masked before export.
+
+The shared verifier checks the browser and REST span ancestry for search, booking, payment, issuance, and order lookup. It compares the stored HTTP payloads with the synthetic booking and requires browser replay.
+
 ## Automatic instrumentation {#automatic-instrumentation}
 
 Use [OBI](/en/blackbox/instrumentation/obi) to attach to a running Linux binary. If you control the build, use OpenTelemetry's compile-time tool `otelc`. The tool is stable as of v1.0.0. [OpenTelemetry compile-time setup](https://opentelemetry.io/docs/zero-code/go/compile-time/)

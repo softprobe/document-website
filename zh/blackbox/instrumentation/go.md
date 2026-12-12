@@ -30,6 +30,12 @@ span.SetAttributes(
 )
 ```
 
+## 运行 Travel OTA SDK 示例
+
+[Go REST 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/rest-sdk#go)使用 Go `1.26.12`、OpenTelemetry `1.48.0` 和 `otelhttp` `0.73.0`。示例在业务处理程序将请求映射为 Go 结构体之前，从 HTTP 边界读取允许采集的 JSON。这样可以保留原始字段名，并对需要脱敏的字段在导出前进行遮蔽。
+
+共享验证器检查搜索、预订、付款、出票和订单查询的浏览器与 REST span 的父子关系。验证器会将已存储的 HTTP 消息体与实际合成预订进行核对，并验证浏览器回放。
+
 ## 自动埋点 {#automatic-instrumentation}
 
 可使用 [OBI](/zh/blackbox/instrumentation/obi) 附加到正在运行的 Linux 二进制文件。如果能控制构建，可使用 OpenTelemetry 的编译期工具 `otelc`。该工具从 v1.0.0 起已稳定。[OpenTelemetry 编译期埋点指南](https://opentelemetry.io/docs/zero-code/go/compile-time/)
