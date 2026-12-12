@@ -14,8 +14,8 @@ Follow a request from the browser or agent into the backend, all the way to the 
 
 ## Run on your machine {#run-on-your-machine}
 
-1. Download the `blackbox-linux-amd64` artifact from a successful `main` run in [Blackbox CI](https://github.com/softprobe/blackbox/actions/workflows/ci.yml). Sign in to GitHub to download it. See [Blackbox Releases](https://github.com/softprobe/blackbox/releases) for versioned builds.
-2. Unpack `blackbox-linux-amd64.tar.gz` and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. The first start downloads DuckDB extensions over HTTPS.
+1. Download the archive and checksum for your Linux or macOS architecture from [Blackbox Releases](https://github.com/softprobe/blackbox/releases). For release-candidate archives, sign in to GitHub and use the artifacts from a successful [native release rehearsal](https://github.com/softprobe/blackbox/actions/workflows/release.yml?query=branch%3Afeat%2Frc).
+2. Verify the archive checksum, unpack it, and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. Archives that include `lib/duckdb-core/` can start, receive local OTLP and query stored data offline. Earlier CI archives download extensions on first start.
 
    ```bash
    ./bin/blackbox up
