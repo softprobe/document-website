@@ -8,7 +8,7 @@ Use Spark's JDBC reader with DuckDB to query the existing DuckLake catalog. Duck
 
 Create a local SQL setup file that loads the extensions, configures read-only storage access and [attaches the catalog as `blackbox`](/en/blackbox/query/duckdb#connect-to-a-postgresql-catalog). Restrict the file to your user if it contains credentials. Make it available to the process running this local Spark example.
 
-Save the following as `query-session.py`. Replace the SQL setup path, table schema, source snapshot ID, session ID and UTC window with values for your workspace.
+Save the following as `query-session.py`. Replace the SQL setup path, table schema, source snapshot ID, session ID and UTC window with values for your workspace. Use UTC bounds ending in `Z`, with up to nine fractional digits.
 
 ```python
 from pyspark.sql import SparkSession
@@ -21,8 +21,8 @@ SELECT trace_id, span_id, parent_span_id, service_name, http_request_path,
        epoch_ns(timestamp) AS timestamp_ns, filename AS source_file
 FROM blackbox.telemetry.traces AT (VERSION => 57)
 WHERE session_id = 'SESSION_ID'
-  AND timestamp >= TIMESTAMPTZ 'FROM_UTC'::TIMESTAMP_NS
-  AND timestamp < TIMESTAMPTZ 'TO_UTC'::TIMESTAMP_NS
+  AND timestamp >= CAST('FROM_UTC' AS TIMESTAMP_NS)
+  AND timestamp < CAST('TO_UTC' AS TIMESTAMP_NS)
 """
 result = (
     spark.read.format("jdbc")

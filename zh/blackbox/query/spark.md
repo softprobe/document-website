@@ -8,7 +8,7 @@ title: 用 Spark 查询会话
 
 准备一份本地 SQL 初始化文件，加载扩展、配置存储只读权限，并将 [Catalog 接入为 `blackbox`](/zh/blackbox/query/duckdb#connect-to-a-postgresql-catalog)。如果文件含凭据，请仅允许当前用户读取，并确保运行本机 Spark 示例的进程可访问该文件。
 
-将以下代码保存为 `query-session.py`，将初始化文件路径、表所属 Schema、源快照 ID、会话 ID 和 UTC 时间范围替换为工作区中的实际值。
+将以下代码保存为 `query-session.py`，将初始化文件路径、表所属 Schema、源快照 ID、会话 ID 和 UTC 时间范围替换为工作区中的实际值。 使用以 `Z` 结尾的 UTC 时间，秒的小数部分最多保留九位。
 
 ```python
 from pyspark.sql import SparkSession
@@ -21,8 +21,8 @@ SELECT trace_id, span_id, parent_span_id, service_name, http_request_path,
        epoch_ns(timestamp) AS timestamp_ns, filename AS source_file
 FROM blackbox.telemetry.traces AT (VERSION => 57)
 WHERE session_id = 'SESSION_ID'
-  AND timestamp >= TIMESTAMPTZ 'FROM_UTC'::TIMESTAMP_NS
-  AND timestamp < TIMESTAMPTZ 'TO_UTC'::TIMESTAMP_NS
+  AND timestamp >= CAST('FROM_UTC' AS TIMESTAMP_NS)
+  AND timestamp < CAST('TO_UTC' AS TIMESTAMP_NS)
 """
 result = (
     spark.read.format("jdbc")
