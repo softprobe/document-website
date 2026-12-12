@@ -6,12 +6,21 @@ title: Query sessions with Trino
 
 Read the original DuckLake warehouse files using a [compatible Iceberg catalog](/en/blackbox/query/iceberg). The verified setup uses Trino 484 and DuckIceLake over an existing PostgreSQL DuckLake catalog and S3 warehouse. Configure the [Trino Iceberg connector](https://trino.io/docs/484/connector/iceberg.html) for the bridge and grant read-only access to the warehouse path.
 
-In the query, use the catalog and namespace from your Trino configuration. Set the session ID from Explorer.
+Use the catalog and namespace from your Trino configuration. Find the source snapshot the bridge published for the table.
 
 ```sql
-SELECT trace_id, span_id, service_name, http_response_status_code, timestamp,
-       http_request_body, http_response_body, "$path" AS source_file
-FROM iceberg.telemetry.traces
+SELECT value AS ducklake_snapshot
+FROM iceberg.telemetry."traces$properties"
+WHERE key = 'ducklake.snapshot-id';
+```
+
+Use that snapshot in the session query. Replace `57` with the returned snapshot ID and set the session ID from Explorer.
+
+```sql
+SELECT trace_id, span_id, service_name, http_response_status_code,
+       http_request_body, http_response_body, "$path" AS source_file,
+       CAST("timestamp" AS varchar) AS recorded_at
+FROM iceberg.telemetry.traces FOR VERSION AS OF BIGINT '57'
 WHERE session_id = 'SESSION_ID'
 ORDER BY trace_id, span_id;
 ```
