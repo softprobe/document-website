@@ -170,9 +170,16 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
 During agent startup, attach the instrumentors to that provider. Give the LangGraph call its conversation ID in `configurable.thread_id` and keep [session correlation](/en/blackbox/instrumentation/session-attributes) on the browser, agent and REST spans.
 
 ```python
+from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from opentelemetry.instrumentation.langchain import LangchainInstrumentor
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
+provider = TracerProvider()
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+trace.set_tracer_provider(provider)
 LangchainInstrumentor(use_attributes=True).instrument(tracer_provider=provider)
 HTTPXClientInstrumentor().instrument(tracer_provider=provider)
 ```
