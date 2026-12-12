@@ -113,6 +113,27 @@ handler.flush()
 
 Blackbox 原生接收 OpenTelemetry GenAI（`gen_ai.*`）、Arize OpenInference（`openinference-instrumentation-langchain` 与 `@arizeai/openinference-instrumentation-langchain`）以及 Traceloop OpenLLMetry（`opentelemetry-instrumentation-langchain`）生成的 span。如果服务已启用上述任一 OpenTelemetry 埋点，无需额外注册第二个 callback handler，只需将标准 OTLP HTTP 追踪导出至 `https://explorer.softprobe.ai/api/thelake/v1/traces`，携带 `Authorization=Bearer spk_...` 并设置独立的 `OTEL_SERVICE_NAME`。请在 span 上传递 `gen_ai.conversation.id` 或 `session.id`，以便将多轮对话归入同一 Session。
 
+### 将 Python OpenInference 工具与 HTTP 调用关联 {#link-a-python-openinference-tool-to-its-http-calls}
+
+demo-ota v3.0.0 Python LangGraph 流程使用 `openinference-instrumentation-langchain==0.1.87` 和 OpenTelemetry HTTP exporter `1.46.1` 验证了 `http/protobuf`。使用同一个 tracer provider，通过 `LangChainInstrumentor` 和 `HTTPXClientInstrumentor` 分别为 LangChain 和 HTTPX 添加埋点。如果已安装 Softprobe 自动埋点，将 `SOFTPROBE_LANGCHAIN` 设为 `0`。在 LangChain 调用的 `metadata["session_id"]` 中传入对话 ID。[Arize Python 埋点](https://pypi.org/project/openinference-instrumentation-langchain/0.1.87/)
+
+工具向 REST 服务发送请求前，将现有的 OpenInference 工具 span 设置为当前 span。
+
+```python
+from contextlib import nullcontext
+
+from openinference.instrumentation.langchain import get_current_span
+from opentelemetry.trace import use_span
+
+async def request_ota(client, url, payload):
+    tool_span = get_current_span()
+    context = use_span(tool_span, end_on_exit=False) if tool_span else nullcontext()
+    with context:
+        return await client.post(url, json=payload)
+```
+
+在同一会话中，确认 HTTPX 客户端 span 是原始工具 span 的子 span，Java REST span 是对应 HTTPX span 的子 span。需要结算流程的请求体和响应体时，请在 Agent 服务和 REST 服务上启用 HTTP 请求体和响应体采集。[已验证的 LangGraph 流程和 span ID](https://github.com/softprobe/dev/issues/516#issuecomment-7658538695) · [Java Collector 配置](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2)
+
 ## 验证
 
 1. 运行一轮会调用工具的 Agent 对话。
