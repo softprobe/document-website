@@ -32,7 +32,7 @@ Choose your engine below for connection details and a sample session query.
 | [BigQuery](/en/blackbox/query/bigquery) | Setup guide for a Lakehouse catalog and Cloud Storage metadata. The managed session check requires a catalog over the original files. |
 | [ClickHouse](/en/blackbox/query/clickhouse) | 26.11.17.11 reads Iceberg metadata over the original files. Verified nanosecond UTC filters, standard pruning and HTTP bodies. |
 | [Databricks](/en/blackbox/query/databricks) | Setup guide for Unity Catalog federation. The managed session check requires a compatible external catalog and SQL warehouse. |
-| [DataFusion](/en/blackbox/query/datafusion) | 54.0.0 reads scalar spans and HTTP bodies through the Iceberg table provider and original files. The native DuckLake connector has a VARIANT type limitation. |
+| [DataFusion](/en/blackbox/query/datafusion) | Use the Iceberg table provider with 54.0.0 for scalar spans and HTTP bodies on the original files. |
 | [Dremio](/en/blackbox/query/dremio) | Setup guide for the Enterprise or Cloud Iceberg REST catalog. The session check requires a scoped instance. |
 | [DuckDB](/en/blackbox/query/duckdb) | 2.0.1 attaches the original DuckLake catalog read-only. Verified full session data with nanosecond UTC filters. |
 | [Flink](/en/blackbox/query/flink) | 2.3.1 uses Iceberg batch reads over the original files. Verified nanosecond UTC filters and HTTP bodies. |
@@ -43,6 +43,6 @@ Choose your engine below for connection details and a sample session query.
 | [Snowflake](/en/blackbox/query/snowflake) | Setup guide for a catalog-linked database and an external Iceberg table. The managed session check requires a catalog over the original files. |
 | [Spark](/en/blackbox/query/spark) | 4.1.4 uses DuckDB JDBC for the full schema and nanosecond UTC filters. Its native Iceberg row reader verifies scalar spans and HTTP bodies. |
 | [StarRocks](/en/blackbox/query/starrocks) | 4.2.0 uses an unpartitioned Iceberg metadata projection. Verified scalar spans, HTTP bodies and original file paths. |
-| [Trino](/en/blackbox/query/trino) | 484 uses the Iceberg bridge over the original files. Verified nanosecond UTC filters, HTTP bodies and original file paths. |
+| [Trino](/en/blackbox/query/trino) | Use the Iceberg connector with 484. Verified nanosecond UTC filters, HTTP bodies and original file paths. |
 
 For recurring filters on attributes such as `user.id` and `order.id`, see [column promotion](/en/blackbox/query/column-promotion).

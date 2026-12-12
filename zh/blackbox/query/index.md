@@ -31,7 +31,7 @@ Blackbox 将会话数据存为 Parquet 文件，由 DuckLake 管理表与快照�
 | [BigQuery](/zh/blackbox/query/bigquery) | 提供 Lakehouse Catalog 和 Cloud Storage 元数据的配置步骤。会话验证需要指向原始文件的 Catalog。 |
 | [ClickHouse](/zh/blackbox/query/clickhouse) | 26.11.17.11 通过 Iceberg 元数据读取原始文件。已验证纳秒级 UTC 筛选、标准文件剪枝和 HTTP 消息体。 |
 | [Databricks](/zh/blackbox/query/databricks) | 提供 Unity Catalog 联邦配置步骤。会话验证需要兼容的外部 Catalog 和 SQL Warehouse。 |
-| [DataFusion](/zh/blackbox/query/datafusion) | 54.0.0 通过 Iceberg 表提供程序读取原始文件中的标量 span 字段和 HTTP 消息体。原生 DuckLake Connector 存在 VARIANT 类型限制。 |
+| [DataFusion](/zh/blackbox/query/datafusion) | 使用 54.0.0 的 Iceberg 表提供程序读取原始文件中的标量 span 字段和 HTTP 消息体。 |
 | [Dremio](/zh/blackbox/query/dremio) | 提供 Enterprise 或 Cloud 的 Iceberg REST Catalog 配置步骤。会话验证需要具备权限的实例。 |
 | [DuckDB](/zh/blackbox/query/duckdb) | 2.0.1 以只读方式连接原始 DuckLake Catalog。已通过纳秒级 UTC 筛选验证完整会话数据。 |
 | [Flink](/zh/blackbox/query/flink) | 2.3.1 通过 Iceberg 批量读取原始文件。已验证纳秒级 UTC 筛选和 HTTP 消息体。 |
@@ -42,6 +42,6 @@ Blackbox 将会话数据存为 Parquet 文件，由 DuckLake 管理表与快照�
 | [Snowflake](/zh/blackbox/query/snowflake) | 提供 Catalog 链接数据库和外部 Iceberg 表的配置步骤。会话验证需要指向原始文件的 Catalog。 |
 | [Spark](/zh/blackbox/query/spark) | 4.1.4 通过 DuckDB JDBC 查询完整 schema 和使用纳秒级 UTC 筛选。原生 Iceberg 行读取器可验证标量 span 字段和 HTTP 消息体。 |
 | [StarRocks](/zh/blackbox/query/starrocks) | 4.2.0 使用无分区的 Iceberg 元数据投影。已验证标量 span 字段、HTTP 消息体和原始文件路径。 |
-| [Trino](/zh/blackbox/query/trino) | 484 通过 Iceberg 桥接读取原始文件。已验证纳秒级 UTC 筛选、HTTP 消息体和原始文件路径。 |
+| [Trino](/zh/blackbox/query/trino) | 使用 484 的 Iceberg Connector。已验证纳秒级 UTC 筛选、HTTP 消息体和原始文件路径。 |
 
 如果经常按 `user.id` 或 `order.id` 等属性筛选，可以查看[列提升指南](/zh/blackbox/query/column-promotion)。

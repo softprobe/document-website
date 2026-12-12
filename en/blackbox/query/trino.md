@@ -4,7 +4,7 @@ title: Query sessions with Trino
 
 # Query sessions with Trino
 
-Read the original DuckLake warehouse files using a [compatible Iceberg catalog](/en/blackbox/query/iceberg). The verified setup uses Trino 484 and the [patched DuckIceLake v2 example](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg) over an existing PostgreSQL DuckLake catalog and S3 warehouse. Configure the [Trino Iceberg connector](https://trino.io/docs/484/connector/iceberg.html) for the bridge and grant read-only access to the warehouse path.
+Use Trino's Iceberg connector and a [compatible Iceberg catalog](/en/blackbox/query/iceberg) to query the original DuckLake warehouse files in place, with zero warehouse data copies. The verified setup uses Trino 484 and the [patched DuckIceLake v2 example](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg) over an existing PostgreSQL DuckLake catalog and S3 warehouse. Configure the [Trino Iceberg connector](https://trino.io/docs/484/connector/iceberg.html) for the bridge and grant read-only access to the warehouse path.
 
 Use the catalog and namespace from your Trino configuration. Find the source snapshot the bridge published for the table.
 

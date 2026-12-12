@@ -4,7 +4,7 @@ title: 用 Trino 查询会话
 
 # 用 Trino 查询会话
 
-通过[兼容的 Iceberg Catalog](/zh/blackbox/query/iceberg) 读取 DuckLake 仓库的原始文件。已验证的配置使用 Trino 484 和[带补丁的 DuckIceLake v2 示例](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg)，连接现有的 PostgreSQL DuckLake Catalog 和 S3 仓库。为桥接服务配置 [Trino Iceberg Connector](https://trino.io/docs/484/connector/iceberg.html)，并授予查询引擎对仓库路径的只读权限。
+使用 Trino 的 Iceberg Connector 和[兼容的 Iceberg Catalog](/zh/blackbox/query/iceberg) 原位查询 DuckLake 仓库的原始文件，无需复制仓库数据。已验证的配置使用 Trino 484 和[带补丁的 DuckIceLake v2 示例](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg)，连接现有的 PostgreSQL DuckLake Catalog 和 S3 仓库。为桥接服务配置 [Trino Iceberg Connector](https://trino.io/docs/484/connector/iceberg.html)，并授予查询引擎对仓库路径的只读权限。
 
 使用 Trino 配置的 Catalog 和命名空间，先查询桥接服务为该表发布的源快照。
 
