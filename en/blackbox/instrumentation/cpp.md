@@ -32,3 +32,9 @@ span->SetAttribute("http.response.body", response_json);
 To observe a supported C++ service on Linux without source changes, see [OBI](/en/blackbox/instrumentation/obi).
 
 Run an app action and [check the session in Explorer](/en/blackbox/how-to/confirm-first-session).
+
+## Run the Travel OTA example
+
+Build the C++ REST variant of demo-ota v3.0.0 with Debian's OpenTelemetry C++ SDK package `1.19.0-3` and OTLP/HTTP protobuf. Use `flavor=cpp` and synthetic booking data. [Runnable C++ example](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/rest-sdk#build-and-verify-the-session)
+
+The browser completes search, booking, payment, ticket issuance and order lookup. The C++ backend extracts the browser's W3C context and session baggage, then propagates them to downstream HTTP calls. The verifier checks the browser and REST spans in one stored session, including masked JSON bodies, payment authorization and the ticket issuance notification.
