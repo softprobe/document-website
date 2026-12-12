@@ -44,4 +44,6 @@ client.force_flush()
 - **OpenAI 与 Gemini。** 用 `observe_openai()` 包装 OpenAI 兼容客户端，采集生成过程。[包装器用法（英文）](/en/blackbox/reference/softprobe-py#openai-and-gemini-softprobe-openai)
 - **LangChain 与 LangGraph。** 用自动埋点或 `CallbackHandler` 采集运行、模型与工具调用。[接入指南](/zh/blackbox/langchain)
 
+Python LangGraph Travel OTA 的部署适配器在工作线程中调用同步的 `observe_openai()`，并通过 `start_observation()` 记录自定义审核步骤。OpenAI 兼容与 Gemini 兼容测试接口均完成浏览器、Agent 与 C++ REST 服务的完整流程。已存储的数据包含模型和工具的输入输出、使用量、支付与出票。[已存储的会话和版本](https://github.com/softprobe/dev/issues/516#issuecomment-7660405639)
+
 完整的参数、上下文传递和评分方法见 [Python SDK API 参考（英文）](/en/blackbox/reference/softprobe-py)。

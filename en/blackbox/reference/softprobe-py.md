@@ -133,17 +133,19 @@ from openai import OpenAI
 from softprobe import SoftprobeClient
 from softprobe.openai import observe_openai
 
-sp = SoftprobeClient.from_env(service_name="openai-service")
-client = observe_openai(OpenAI(), softprobe_client=sp, session_id="thread-1")
+sp = SoftprobeClient.from_env(service_name="travel-agent")
+client = observe_openai(OpenAI(), softprobe_client=sp, session_id="travel-session-42")
 
 response = client.chat.completions.create(
     model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "What is 1+1?"}],
-    name="math-task",
+    messages=[{"role": "user", "content": "Find flights from LHR to CDG."}],
+    name="travel-search",
 )
 print(client.last_generation_trace_id, client.last_generation_span_id)
 sp.force_flush()
 ```
+
+On the Python LangGraph Travel OTA profile, a deployment adapter called this synchronous wrapper on a worker thread for the existing model invocation. The run also recorded a custom approval step through `start_observation()`. OpenAI-compatible and Gemini-compatible test endpoints passed the full browser, agent and C++ REST journey with committed input, output, usage and issuance. [Committed sessions and exact versions](https://github.com/softprobe/dev/issues/516#issuecomment-7660405639)
 
 ### Functions
 
