@@ -45,6 +45,12 @@ spark-submit --master 'local[2]' --packages org.duckdb:duckdb_jdbc:2.0.1.0 query
 
 在 DuckDB 中查询同一快照，核对 span ID 和消息体。对于已写入数据文件的行，`source_file` 列显示对应的原始仓库对象。
 
+## 用原生 Spark 读取已发布的快照 {#read-a-published-snapshot-with-native-spark}
+
+Spark 4.1.4 配合 Iceberg 1.12.0，可通过仅包含标量列的 Iceberg 表结构读取 trace ID、HTTP 状态码和消息体文本。请使用已发布的无分区 Iceberg 元数据快照，运行[原生 Spark 验证示例](https://github.com/softprobe/blackbox/blob/feat/rc/examples/iceberg/README.md#read-scalar-session-data-with-native-spark)。示例将已有的 manifest 交给 Spark，并使用 Parquet 行读取器。Spark 直接读取 DuckLake 的原始文件，并与 DuckDB 比较每个 span 对应的文件路径。
+
+需要完整表结构或纳秒时间戳条件时，请使用上面的 JDBC 示例。
+
 ## 确认 Connector 兼容性
 
 MotherDuck Spark Connector 支持写入 DuckLake。Spark 4.0.1 和 4.1.4 配合 Iceberg 1.12.0，在为 Blackbox trace 表生成查询计划时会拒绝 Iceberg 的 `timestamp_ns` 类型。可通过上述 Spark JDBC 路径读取该表。[MotherDuck Connector 支持范围](https://github.com/motherduckdb/ducklake-spark#limitations) · [Iceberg Spark 类型](https://iceberg.apache.org/docs/latest/spark-writes/)
