@@ -14,7 +14,7 @@ Use `@softprobe/pi` to send Pi coding-agent sessions or embedded Pi agent-core r
 
 ## Install and configure the coding-agent extension
 
-After the package is published, install it with:
+Install the published `@softprobe/pi` extension. The install was verified with version 0.2.12.
 
 ```sh
 pi install npm:@softprobe/pi
@@ -134,4 +134,4 @@ Configure the OTLP environment variables before starting the application. The sh
 
 The extension records Pi's conversation and assistant messages and tool arguments and results. Its provider request event depends on Pi's provider and transport and can contain an incremental request. It does not guarantee raw HTTP request or response bytes. The tracing SDK redacts configured sensitive structured keys, but it cannot reliably remove secrets embedded in text. Export failures do not stop Pi. A process that exits abruptly may lose buffered spans.
 
-Run `pi remove npm:@softprobe/pi` to remove the extension and restart Pi. To stop export in an embedded host, remove the extension from its resource loader.
+Run `pi remove npm:@softprobe/pi` to remove the extension and restart Pi. In an embedded host, load the extension once. If your resource loader registers the factory, remove the npm extension from the embedded host’s package list to avoid duplicate spans.
