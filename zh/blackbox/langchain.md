@@ -40,7 +40,7 @@ export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 | `INGESTION_KEY` | 是 | Explorer **Settings → Ingestion Keys** 签发的 Workspace Ingestion Key（`spk_...`），作为标准 OTLP `Authorization` bearer 值 |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | 否 | 完整 traces URL，按原样使用；省略时 SDK 使用 production endpoint。通用 `OTEL_EXPORTER_OTLP_ENDPOINT` 会追加 `/v1/traces` |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | 是 | 标准 OTLP headers；`Authorization` 使用 Ingestion Key |
-| `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | 否 | 使用 `http/protobuf`；trace-specific protocol 优先于通用 OTLP protocol |
+| `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | 否 | Python 使用 `http/protobuf`。Node.js 的 Softprobe exporter 使用 `http/json`，也接受 `http/protobuf` 作为兼容值。 |
 | `OTEL_SERVICE_NAME` | 否 | 当前 Agent 服务的 OpenTelemetry `service.name`，用于在 **Graph** 与 **Span Detail** 中区分多层服务 |
 | `SOFTPROBE_AGENT_NAME` | 否 | 可选，写入 span 的 `agent.name` 属性，让 Explorer 自动发现该 AI Agent |
 | `OTEL_RESOURCE_ATTRIBUTES` | 否 | OpenTelemetry resource attributes，例如 `deployment.environment.name=staging` |
@@ -84,6 +84,8 @@ agent.invoke(inputs, config={"configurable": {"thread_id": chat_id, "user_id": u
 ```
 
 如需关闭自动埋点，设置 `SOFTPROBE_LANGCHAIN=0` 或调用 `uninstrument()`。
+
+已发布的 TypeScript LangGraph Travel OTA 版本使用 `@softprobe/langchain@0.2.12` 分别验证了导入即启用和显式调用 `instrument()` 两种启动方式。如需显式启用，在导入包之前设置 `SOFTPROBE_LANGCHAIN=0`，并在 Agent 启动时调用 `instrument()`。已存储的数据包含模型输入和输出、token 用量、工具参数和结果、支付与出票。[已验证的启动会话](https://github.com/softprobe/dev/issues/516#issuecomment-7660397183)
 
 ## 手动追加 CallbackHandler
 

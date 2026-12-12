@@ -41,7 +41,7 @@ export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 | `SOFTPROBE_BASE_URL` | No | Optional API base for explicit score writes. It does not select the trace destination. |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | No | Full traces URL, used as written. If omitted, Softprobe uses its production endpoint. A generic `OTEL_EXPORTER_OTLP_ENDPOINT` base instead gets `/v1/traces` appended. |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | Yes | Standard OTLP headers; trace-specific headers override `OTEL_EXPORTER_OTLP_HEADERS`. |
-| `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | No | Use `http/protobuf`; trace-specific protocol overrides the generic OTLP protocol. |
+| `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | No | Python uses `http/protobuf`. The Node.js Softprobe exporter uses `http/json` and accepts `http/protobuf` as a compatibility value. |
 | `OTEL_SERVICE_NAME` | No | OpenTelemetry `service.name` for this agent service so multi-tier traces stay distinct in **Graph** and **Span Detail** |
 | `SOFTPROBE_AGENT_NAME` | No | Optional `agent.name` attribute stamped onto spans so Explorer discovers this AI agent automatically |
 | `OTEL_RESOURCE_ATTRIBUTES` | No | Additional resource attributes, such as `deployment.environment.name=staging` |
@@ -84,6 +84,8 @@ agent.invoke(inputs, config={"configurable": {"thread_id": chat_id, "user_id": u
 ```
 
 To disable auto-instrumentation, set `SOFTPROBE_LANGCHAIN=0` or call `uninstrument()`.
+
+The published TypeScript LangGraph Travel OTA profile passed separate startup tests with `@softprobe/langchain@0.2.12` using the import and explicit `instrument()` paths. For the explicit startup path, set `SOFTPROBE_LANGCHAIN=0` before loading the package and call `instrument()` during agent startup. The committed checks matched model input and output, token counts, tool arguments and results, payment and issuance. [Verified startup sessions](https://github.com/softprobe/dev/issues/516#issuecomment-7660397183)
 
 ## Append a callback handler manually
 
