@@ -4,12 +4,12 @@ title: "@softprobe/e2e"
 
 # `@softprobe/e2e`
 
-> 本参考供已有集成查阅。当前 Blackbox 浏览器采集与回放请参阅[浏览器 SDK 指南](/zh/blackbox/reference/web-record)。
+> 本参考供使用 [0.2.12 版本](https://www.npmjs.com/package/@softprobe/e2e/v/0.2.12) 的已有集成查阅。当前 Blackbox 浏览器采集与回放请参阅[浏览器 SDK 指南](/zh/blackbox/reference/web-record)。
 
 面向 Node.js 22.13 及以上环境的 `@playwright/test`、Web `e2e` 与移动端 `@softprobe/e2e/mobile` 全栈 UI 测试 SDK。通过 W3C `traceparent` 与 `baggage` 请求头关联客户端请求，并借助 `BlackboxSink` 断言后端发出的下游 `CLIENT` HTTP 调用。完整用法见 [Softprobe UI 测试](/zh/ui-testing/)、[如何从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)与[如何测试 iOS 与 Android 应用](/zh/ui-testing/mobile)。
 
 ```bash
-npm install -D @softprobe/e2e @playwright/test
+npm install -D @softprobe/e2e@0.2.12 @playwright/test
 ```
 
 运行 Web `e2e` 套件时需同时安装 `e2e@0.24.0`、`@e2e-dev/web@0.16.1` 与 `zod`。运行 iOS 与 Android 套件时需安装 `e2e@0.24.0`、`@e2e-dev/mobile@0.12.8` 与 `zod`。
