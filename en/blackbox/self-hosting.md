@@ -6,6 +6,8 @@ title: Self-host Blackbox
 
 Use `blackbox up` for [local development](/en/blackbox/getting-started#run-on-your-machine). Use `blackbox serve` when you want to configure storage and run Blackbox as a service. Both serve Explorer, telemetry ingestion, the query API, and MCP from one process.
 
+On Kubernetes, [install Blackbox with Helm](/en/blackbox/install-helm) to run one pod or scale ingestion and queries independently.
+
 ## Run one server with PostgreSQL
 
 Start with one workspace on loopback and send telemetry directly to it. Blackbox uses a PostgreSQL database for the DuckLake catalog and a persistent directory for Parquet files. Use the executable from [Quick start](/en/blackbox/getting-started#run-on-your-machine) and a PostgreSQL database that the Blackbox process can reach.

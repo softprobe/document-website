@@ -6,6 +6,8 @@ title: 自托管 Blackbox
 
 在本机开发时，使用 [`blackbox up`](/zh/blackbox/getting-started#run-on-your-machine)。需要自定义存储并将 Blackbox 作为服务运行时，使用 `blackbox serve`。两种方式均由单个进程提供 Explorer、遥测接收、查询 API 和 MCP。
 
+在 Kubernetes 上，[使用 Helm 安装 Blackbox](/zh/blackbox/install-helm)，可以运行单个 Pod，也可以独立扩缩遥测接收和查询工作负载。
+
 ## 使用 PostgreSQL 运行单个服务 {#run-one-server-with-postgresql}
 
 此示例在回环地址运行单工作区 Blackbox。PostgreSQL 存放 DuckLake Catalog，Parquet 文件保存在持久化目录中。准备[快速开始](/zh/blackbox/getting-started#run-on-your-machine)中的可执行文件，以及 Blackbox 进程能够访问的 PostgreSQL 数据库。

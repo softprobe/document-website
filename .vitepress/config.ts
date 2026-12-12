@@ -314,6 +314,7 @@ function blackboxSidebar(locale: DocLocale) {
         page(label('End-to-end session tracing', '端到端会话追踪'), 'end-to-end-session-tracing'),
         page(label('Concepts', '概念'), 'concepts'),
         page(label('Self-hosting', '自托管'), 'self-hosting'),
+        page(label('Install with Helm', '使用 Helm 安装'), 'install-helm'),
       ],
     },
     {
