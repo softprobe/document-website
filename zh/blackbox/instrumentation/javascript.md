@@ -47,6 +47,10 @@ span?.setAttribute("http.response.body", responseJson);
 
 如需在 Explorer 中查看语义操作和 DOM 回放，请使用[浏览器录制](/zh/blackbox/reference/web-record)。
 
+### 在 Travel OTA 中验证标准 SDK
+
+[Travel OTA LangGraph 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/langgraph-js) 通过 JavaScript 预加载模块启动 OpenTelemetry SDK，然后加载 TypeScript 智能体。示例使用 Node.js 22.24.0、NodeSDK 0.57.2 和 OTLP/HTTP Protobuf 导出器 0.57.2。预加载模块为已授权的结算请求添加请求和响应体，并将 W3C 上下文传递给现有 Java REST API。OpenInference 在智能体内记录模型和工具调用。按示例完成搜索、预订、付款授权和出票，再检查已写入的会话以及浏览器回放。
+
 ## 自动埋点 {#automatic-instrumentation}
 
 安装 `@opentelemetry/api` 和 `@opentelemetry/auto-instrumentations-node`，在应用之前加载注册模块。使用上面的代码为已埋点的请求处理函数标记当前服务端 span。 [官方配置指南](https://opentelemetry.io/docs/zero-code/js/)

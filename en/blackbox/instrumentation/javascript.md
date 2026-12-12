@@ -47,6 +47,10 @@ The [classic demo-ota example](https://github.com/softprobe/blackbox/tree/feat/r
 
 Use [browser recording](/en/blackbox/reference/web-record) when Explorer also needs semantic actions and DOM replay.
 
+### Verify the standard SDK on Travel OTA
+
+The [Travel OTA LangGraph example](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/langgraph-js) starts the OpenTelemetry SDK from a JavaScript preload before the TypeScript agent. It uses Node.js 22.24.0, NodeSDK 0.57.2 and the OTLP/HTTP protobuf exporter 0.57.2. The same preload adds approved checkout bodies and W3C context for calls to the existing Java REST API. OpenInference records model and tool observations in the agent. Follow the example to search, book, authorize payment and issue a ticket, then check the committed session and browser replay.
+
 ## Automatic instrumentation {#automatic-instrumentation}
 
 Install `@opentelemetry/api` and `@opentelemetry/auto-instrumentations-node`. Load the registration module before the app. The same snippet tags the current server span in an instrumented handler. [Official setup instructions](https://opentelemetry.io/docs/zero-code/js/)
