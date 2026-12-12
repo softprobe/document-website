@@ -113,6 +113,27 @@ handler.flush()
 
 Blackbox natively ingests OpenTelemetry GenAI (`gen_ai.*`), Arize OpenInference (`openinference-instrumentation-langchain` and `@arizeai/openinference-instrumentation-langchain`), and Traceloop OpenLLMetry (`opentelemetry-instrumentation-langchain`) spans. If your service already uses one of these OpenTelemetry instrumentations, export OTLP HTTP traces with the standard `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, `OTEL_EXPORTER_OTLP_TRACES_HEADERS`, and `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` settings instead of adding a second callback handler. Include `gen_ai.conversation.id` or `session.id` on spans so turns group into Sessions.
 
+### Link a Python OpenInference tool to its HTTP calls
+
+The demo-ota v3.0.0 Python LangGraph trip was verified with `openinference-instrumentation-langchain==0.1.87` and the OpenTelemetry HTTP exporter `1.46.1` using `http/protobuf`. Instrument LangChain with `LangChainInstrumentor` and HTTPX with `HTTPXClientInstrumentor` using the same tracer provider. Set `SOFTPROBE_LANGCHAIN=0` if the Softprobe auto-instrumentation is installed. Carry your conversation ID in the LangChain call's `metadata["session_id"]`. [Arize Python instrumentation](https://pypi.org/project/openinference-instrumentation-langchain/0.1.87/)
+
+In the tool’s REST client call, make the existing OpenInference observation current before sending the request.
+
+```python
+from contextlib import nullcontext
+
+from openinference.instrumentation.langchain import get_current_span
+from opentelemetry.trace import use_span
+
+async def request_ota(client, url, payload):
+    tool_span = get_current_span()
+    context = use_span(tool_span, end_on_exit=False) if tool_span else nullcontext()
+    with context:
+        return await client.post(url, json=payload)
+```
+
+Verify that the HTTPX client span is a child of the original tool span and that the Java REST span is a child of that HTTPX span in the same session. Enable HTTP payload capture on the agent and REST services when the checkout requires bodies. [Verified LangGraph trip and span IDs](https://github.com/softprobe/dev/issues/516#issuecomment-7658538695) · [Java Collector setup](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2)
+
 ## Verify
 
 1. Run one agent turn that calls a tool.
