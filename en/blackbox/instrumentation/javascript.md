@@ -37,7 +37,15 @@ span?.setAttribute("http.request.body", requestJson);
 span?.setAttribute("http.response.body", responseJson);
 ```
 
-For a frontend that already uses the [OpenTelemetry web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/), set the same attribute on its browser spans and send them through a browser-reachable endpoint that allows your origin. Keep workspace credentials behind your own proxy.
+### Trace a browser session with the OpenTelemetry web SDK {#browser-sdk}
+
+Use the web SDK to export the browser's HTTP CLIENT spans over OTLP/HTTP. Give each span your application's opaque session ID and attach only approved request and response fields. Propagate W3C `traceparent` to your REST service so Explorer can show the server span under the corresponding browser request.
+
+Send exports to a Collector or credential proxy that allows your frontend origin. Keep the Blackbox ingestion key in that service's exporter configuration. The browser only needs the collector URL.
+
+The [classic demo-ota example](https://github.com/softprobe/blackbox/tree/feat/rc/e2e#verify-a-standard-opentelemetry-browser-session) uses `@opentelemetry/sdk-trace` 3.1.2 and the OTLP protobuf exporter 0.302.0. It follows search, booking, payment, ticket issuance and order lookup. Inspect the browser's approved request and response bodies and the linked Java service spans in Explorer. The example uses Chromium. OpenTelemetry classifies [browser instrumentation as experimental](https://opentelemetry.io/docs/languages/js/getting-started/browser/).
+
+Use [browser recording](/en/blackbox/reference/web-record) when Explorer also needs semantic actions and DOM replay.
 
 ## Automatic instrumentation {#automatic-instrumentation}
 
