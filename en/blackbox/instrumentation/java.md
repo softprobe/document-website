@@ -10,7 +10,7 @@ Add `opentelemetry-sdk-extension-autoconfigure` and `opentelemetry-exporter-otlp
 
 Use the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-destination) for the target service. You can export to Blackbox directly or point the exporter at a Collector that forwards to Blackbox.
 
-Add an HTTP instrumentation library or create a span with `tracer.spanBuilder("review-credit").startSpan()`. Use `span.makeCurrent()` in a try-with-resources block and call `span.end()` when the work finishes.
+Add an HTTP instrumentation library or create a span with `tracer.spanBuilder("POST /api/flights/book").startSpan()`. Use `span.makeCurrent()` in a try-with-resources block and call `span.end()` when the work finishes.
 
 ## Attach the session ID and optional bodies
 
@@ -23,9 +23,15 @@ import io.opentelemetry.api.trace.Span;
 Span span = Span.current();
 span.setAttribute("session.id", sessionId);
 // Optional. These are approved, serialized JSON strings.
-span.setAttribute("http.request.body", requestJson);
-span.setAttribute("http.response.body", responseJson);
+span.setAttribute("http.request.body.content", requestJson);
+span.setAttribute("http.response.body.content", responseJson);
 ```
+
+## Verify the Travel OTA Java SDK session
+
+The classic Java 21 Travel OTA profile uses the OpenTelemetry Java 1.69.0 SDK with its OTLP HTTP/protobuf exporter. The example initializes the SDK in an external Spring initializer and uses the original browser and Java REST service. Use the example with the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-destination). The same-origin verification gateway adds the browser ingestion credential on the server. [Build and verify the Java SDK example](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/java-sdk)
+
+Run search, booking, payment and order lookup in the demo. The verifier compares the stored browser and Java trace parents and checks approved input and output bodies, masking, replay, and the separate payment authorization and ticket issuance calls.
 
 ## Automatic instrumentation {#automatic-instrumentation}
 
