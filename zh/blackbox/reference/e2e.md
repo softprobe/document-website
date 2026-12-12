@@ -27,13 +27,15 @@ npm install -D @softprobe/e2e @playwright/test
 |------|------|--------|------|
 | `sink` | `SoftprobeSinkConfig` | 从选项与环境变量解析 | 显式 Blackbox 配置 `{ kind: "blackbox", endpoint, token?, workspaceId?, explorerUrl? }` |
 | `endpoint` | `string` | `SOFTPROBE_SINK_ENDPOINT`、`SOFTPROBE_TRACE_ENDPOINT`、`SOFTPROBE_URL` 或 `https://explorer.softprobe.ai/api/thelake` | Blackbox 链路查询基础地址 |
-| `token` | `string` | `SOFTPROBE_API_KEY`、`SOFTPROBE_TOKEN` 或 `INGESTION_KEY` | Blackbox 链路查询 Bearer 令牌 |
+| `token` | `string` | `SOFTPROBE_API_KEY`、`SOFTPROBE_TOKEN` 或 `INGESTION_KEY` | 具备 trace 查询权限的令牌。仅用于采集的 `spk_…` 密钥不能授权查询。 |
 | `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | 查询 Blackbox 时发送的 `X-Workspace-Id` 请求头 |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` 或从 `endpoint` 推导 | 生成报错信息中 `explorerTraceUrl` 的基础地址 |
 | `apiOrigins` | `readonly (string \| RegExp)[]` | `[app.url]` | 由 `browser.route` 拦截并关联 `traceparent` 的目标源列表 |
 | `pollTimeoutMs` | `number` | `30000` | 轮询后端 `SERVER` span 与下游 `CLIENT` 调用的最大毫秒数（兼容别名 `traceTimeoutMs`） |
 | `pollIntervalMs` | `number` | `250` | 两次 Blackbox 链路轮询之间的间隔毫秒数 |
 | `settleMs` | `number` | `150` | `trace.expectNoOutboundHttp` 在收到后端 `SERVER` span 后的额外观察窗口毫秒数 |
+
+在托管环境查询 trace 时，将 `SOFTPROBE_API_KEY` 设置为有查询权限的工作区 API 密钥，也可在 sink 中明确配置查询令牌。应用的 OTLP 配置继续使用采集密钥。[Blackbox 查询权限](/zh/blackbox/query/http-api)
 
 ## `TraceScope` 夹具与错误类型
 
@@ -70,7 +72,7 @@ npm install -D @softprobe/e2e @playwright/test
 | `serviceName` | `string` | `"softprobe-e2e-mobile"` | 宿主机导出的 `softprobe.ui.action` span 上的 `service.name` 资源属性 |
 | `sink` | `SoftprobeSinkConfig` | 从选项与环境变量解析 | 显式 Blackbox 或 Arex 后端存储配置 |
 | `endpoint` | `string` | 环境变量或 `https://explorer.softprobe.ai/api/thelake` | OTLP 动作导出与 `trace` 查询共用的基础地址 |
-| `token` | `string` | `SOFTPROBE_API_KEY`、`SOFTPROBE_TOKEN`、`SP_TOKEN` 或 `INGESTION_KEY` | 查询与导出的 Bearer 令牌 |
+| `token` | `string` | `SOFTPROBE_API_KEY`、`SOFTPROBE_TOKEN`、`SP_TOKEN` 或 `INGESTION_KEY` | Sink 请求的 Bearer 令牌。查找 trace 需要查询凭据，OTLP 导出需要有权采集的凭据。 |
 | `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | 查询 Blackbox 时附带的 Workspace ID 请求头 |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` | 生成 `explorerTraceUrl` 排障链接的基础地址 |
 | `pollTimeoutMs` | `number` | `30000` | 轮询后端 `SERVER` 与 `CLIENT` span 的最大毫秒数（支持别名 `traceTimeoutMs`） |

@@ -22,10 +22,10 @@ For a client that requires stdio, launch `blackbox mcp`. It forwards tool calls 
 
 | Task | Example |
 | --- | --- |
-| Start an instrumented app with OTLP settings | `blackbox run --agent otel --service checkout -- node server.js` |
+| Capture a complete example session | [Run Travel OTA v3.0.0](/en/blackbox/end-to-end-session-tracing) |
 | Find a session, inspect it, or fetch its browser recording | `blackbox sessions search`, `blackbox sessions get SESSION_ID`, `blackbox sessions recording SESSION_ID` |
-| Find traces or inspect one trace | `blackbox traces search --service checkout`, `blackbox traces get TRACE_ID` |
-| Query logs using LogQL | `blackbox logs search --query '{service_name="checkout"}'` |
+| Find traces or inspect one trace | `blackbox traces search --service travel-ota`, `blackbox traces get TRACE_ID` |
+| Query logs using LogQL | `blackbox logs search --query '{service_name="travel-ota"}'` |
 
 Replace `SESSION_ID` and `TRACE_ID` with IDs from your search results. Use `--json` for machine-readable query and profile output. Run `blackbox COMMAND --help` for flags.
 

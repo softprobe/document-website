@@ -4,31 +4,52 @@ title: 端到端会话追踪
 
 # 端到端会话追踪
 
-运行 Travel OTA 演示，在同一个 Blackbox 会话中查看订票页面的回放、AI Agent 的工具调用，以及 Java 后端的 HTTP 请求和响应。
+使用 [Travel OTA v3.0.0](https://github.com/softprobe/demo-ota/releases/tag/v3.0.0) 搜索航班、订座、支付并出票。在同一个 Blackbox 会话中查看浏览器、REST 后端，以及 AI 版本中的模型调用和工具执行。
+
+经典网页直接调用 REST 后端。AI 版本的 Agent 服务负责 `/agent/api/*`、对话状态、预订审核、模型调用和工具编排。Java 后端负责搜索、订座、订单查询、支付和出票。其他语言的后端可沿用同一组 REST 契约，Agent API 仍由 Agent 服务提供。[Travel OTA v3.0.0 接口契约](https://github.com/softprobe/demo-ota/blob/v3.0.0/contracts/agent-protocol.md)
 
 ## 运行演示 {#run-the-demo-in-one-docker-command}
 
-准备 Docker、Gemini API 密钥，以及 [Softprobe Explorer](https://explorer.softprobe.ai) 工作区的采集密钥。在 Explorer 中打开 **Settings → Ingestion Keys** 获取采集密钥。演示使用虚构的旅客信息。
+准备 Docker 和 [Softprobe Explorer](https://explorer.softprobe.ai) 工作区的采集密钥。在 Explorer 中打开 **Settings → Ingestion Keys** 获取密钥。仅使用演示中的虚构旅客和支付信息。
+
+| 版本 | 预埋点标签 | 应用镜像标签 |
+| --- | --- | --- |
+| 经典网页 | `v3.0.0-classic-blackbox` | `v3.0.0-classic` |
+| Vercel AI | `v3.0.0-vercel-ai-blackbox` | `v3.0.0-vercel-ai` |
+| LangGraph | `v3.0.0-langgraph-py-blackbox` | `v3.0.0-langgraph-py` |
+| Google ADK | `v3.0.0-google-adk-py-blackbox` | `v3.0.0-google-adk-py` |
+
+经典网页无需模型密钥。每次在端口 `8080` 上启动一个版本。
 
 ```sh
 export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
-export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_GEMINI_API_KEY"
 
-docker run --rm --privileged -p 8080:8080 \
-  -e INGESTION_KEY="$INGESTION_KEY" \
-  -e GOOGLE_GENERATIVE_AI_API_KEY="$GOOGLE_GENERATIVE_AI_API_KEY" \
-  docker.io/softprobe/demo-ota:vercel-ai-blackbox
+docker run --rm --privileged -p 127.0.0.1:8080:8080 \
+  -e INGESTION_KEY \
+  docker.io/softprobe/demo-ota:v3.0.0-classic-blackbox
 ```
 
-也可以将镜像标签换成 `langgraph-py-blackbox` 或 `google-adk-py-blackbox`，体验 Python Agent。
+运行 AI 版本时，为 Agent 配置 Gemini API 密钥。使用表中的标签即可切换框架。
+
+```sh
+export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_GEMINI_API_KEY"
+
+docker run --rm --privileged -p 127.0.0.1:8080:8080 \
+  -e INGESTION_KEY \
+  -e GOOGLE_GENERATIVE_AI_API_KEY \
+  docker.io/softprobe/demo-ota:v3.0.0-vercel-ai-blackbox
+```
 
 ## 在 Session Graph 中查看订票过程 {#_3-run-a-journey-and-inspect-the-session-graph}
 
-1. 打开 [订票 Agent](http://127.0.0.1:8080/agent)，让它搜索一趟从伦敦希思罗机场到巴黎戴高乐机场的航班。
-2. 选择机票，输入示例旅客姓名 `Alex Demo`，然后确认订单和出票。
-3. 在 Explorer 中打开 **Sessions**，按 `travel-ota-demo` 筛选并打开最新会话。切换到 **Graph**，从浏览器操作跟到模型生成、工具调用和后端响应。
+1. 打开[经典网页](http://127.0.0.1:8080/)或[订票 Agent](http://127.0.0.1:8080/agent)，搜索未来某天从 LHR 到 CDG 的单程经济舱航班。
+2. 选择机票，输入示例旅客姓名 `Alex Demo`，确认预订并记录订单编号。
+3. 使用演示的沙盒支付信息完成支付和出票。
+4. 在 Explorer 中打开 **Sessions**，选择本次行程。用 **Graph** 和 **Span Detail** 对照各段请求和响应，确认支付及出票对应同一笔订单。
 
-完成后，在终端按 `Ctrl+C` 停止演示。
+经典网页使用 `travel-ota-web` 服务名。AI 版本使用 `travel-web` 和 `travel-agent`，两个版本的传统后端均使用 `travel-ota`。在 REST span 中核对 `/api/flights/search`、`/api/flights/book`、实际调用的 `/api/flights/orders/query` 和 `/api/flights/payandissue`。如果采集到了下游消息体，请检查支付授权及关联的 `TICKET_ISSUED` 确认通知。AI 版本还应查看模型输入输出、工具参数和结果，以及模型提供的推理 span。消息体是否可见取决于埋点配置与协议。
+
+复制会话 ID 和采集的 UTC 时间范围，即可[查询同一个会话](/zh/blackbox/query/)。完成后按 `Ctrl+C` 停止演示。
 
 ## 接入你的应用 {#use-your-own-app}
 

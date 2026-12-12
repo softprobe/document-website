@@ -22,10 +22,10 @@ title: Blackbox CLI
 
 | 任务 | 示例 |
 | --- | --- |
-| 为已埋点的应用设置 OTLP 并启动 | `blackbox run --agent otel --service checkout -- node server.js` |
+| 采集完整的示例会话 | [运行 Travel OTA v3.0.0](/zh/blackbox/end-to-end-session-tracing) |
 | 搜索会话、查看会话或获取浏览器录制 | `blackbox sessions search`、`blackbox sessions get SESSION_ID`、`blackbox sessions recording SESSION_ID` |
-| 搜索 trace 或查看单条 trace | `blackbox traces search --service checkout`、`blackbox traces get TRACE_ID` |
-| 使用 LogQL 查询日志 | `blackbox logs search --query '{service_name="checkout"}'` |
+| 搜索 trace 或查看单条 trace | `blackbox traces search --service travel-ota`、`blackbox traces get TRACE_ID` |
+| 使用 LogQL 查询日志 | `blackbox logs search --query '{service_name="travel-ota"}'` |
 
 将 `SESSION_ID` 和 `TRACE_ID` 替换为查询结果中的 ID。查询与连接配置命令支持 `--json`，便于脚本读取。使用 `blackbox COMMAND --help` 查看具体参数。
 

@@ -27,13 +27,15 @@ Extends `@e2e-dev/web` `WebOptions`:
 |--------|------|---------|-------------|
 | `sink` | `SoftprobeSinkConfig` | Resolved from options and env | Explicit Blackbox sink `{ kind: "blackbox", endpoint, token?, workspaceId?, explorerUrl? }` |
 | `endpoint` | `string` | `SOFTPROBE_SINK_ENDPOINT`, `SOFTPROBE_TRACE_ENDPOINT`, `SOFTPROBE_URL`, or `https://explorer.softprobe.ai/api/thelake` | Blackbox trace query base URL |
-| `token` | `string` | `SOFTPROBE_API_KEY`, `SOFTPROBE_TOKEN`, or `INGESTION_KEY` | Bearer token for Blackbox trace queries |
+| `token` | `string` | `SOFTPROBE_API_KEY`, `SOFTPROBE_TOKEN`, or `INGESTION_KEY` | Credential with trace query access. An ingest-only `spk_…` key cannot authorize queries. |
 | `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | Sent as `X-Workspace-Id` on Blackbox trace lookups |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` or derived from `endpoint` | Base URL for `explorerTraceUrl` links |
 | `apiOrigins` | `readonly (string \| RegExp)[]` | `[app.url]` | Origins matched by `browser.route` for `traceparent` correlation |
 | `pollTimeoutMs` | `number` | `30000` | Maximum milliseconds to poll for the backend `SERVER` span and matching `CLIENT` call, also accepted as `traceTimeoutMs` |
 | `pollIntervalMs` | `number` | `250` | Delay in milliseconds between Blackbox trace polls |
 | `settleMs` | `number` | `150` | Post-`SERVER` observation window in milliseconds for `trace.expectNoOutboundHttp` |
+
+For hosted trace lookups, set `SOFTPROBE_API_KEY` to a workspace API key with query access or supply an explicit query token in the sink configuration. Keep ingestion credentials in the application's telemetry configuration. [Blackbox query API access](/en/blackbox/query/http-api#choose-your-query-url)
 
 ## `TraceScope` fixture and errors
 
@@ -76,7 +78,7 @@ Extends `@e2e-dev/mobile` `MobileOptions` (`platform`, `device`, `session`, `sna
 | `serviceName` | `string` | `"softprobe-e2e-mobile"` | `service.name` resource attribute on host-exported `softprobe.ui.action` spans |
 | `sink` | `SoftprobeSinkConfig` | Resolved from options and env | Explicit Blackbox or Arex sink configuration |
 | `endpoint` | `string` | Env or `https://explorer.softprobe.ai/api/thelake` | Sink base URL for OTLP action export and `trace` queries |
-| `token` | `string` | `SOFTPROBE_API_KEY`, `SOFTPROBE_TOKEN`, `SP_TOKEN`, or `INGESTION_KEY` | Bearer token for sink queries and OTLP export |
+| `token` | `string` | `SOFTPROBE_API_KEY`, `SOFTPROBE_TOKEN`, `SP_TOKEN`, or `INGESTION_KEY` | Bearer token used for sink requests. Use query credentials for trace lookup. OTLP export requires an authorized ingestion credential. |
 | `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | Workspace header for Blackbox queries |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` | Base URL for `explorerTraceUrl` links |
 | `pollTimeoutMs` | `number` | `30000` | Maximum milliseconds to poll for backend `SERVER` and `CLIENT` spans (`traceTimeoutMs` alias supported) |

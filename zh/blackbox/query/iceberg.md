@@ -6,6 +6,8 @@ title: 通过 Iceberg 接入 Blackbox 表
 
 将 Iceberg 引擎连接到提供 Blackbox 表的 Catalog。兼容的 Catalog 桥接将 DuckLake 快照转换成 Iceberg 元数据，并指向仓库中已有的 Parquet 文件。引擎直接读取这些文件，源表仍由 DuckLake 管理。[Iceberg REST Catalog 规范](https://iceberg.apache.org/rest-catalog-spec/)
 
+这种方式适用于直接读取仓库文件。集成和引擎都需要兼容相应的快照与表特性。如只需要固定的会话数据，请[导出单个会话](/zh/blackbox/query/export-parquet)。
+
 ## 连接 Catalog
 
 1. 确认工作区的 DuckLake Catalog、元数据 Schema 和仓库路径。先接入一个工作区，并为引擎授予仅读取该工作区的表与文件的权限。

@@ -4,19 +4,19 @@ title: Search traces with TraceQL
 
 # Search traces with TraceQL
 
-Find error spans in a service through Blackbox's Tempo-compatible query API. Run a request that records an error span and note the service name.
+Find the REST operations in your captured [Travel OTA session](/en/blackbox/end-to-end-session-tracing) through Blackbox's Tempo-compatible API. Choose the time window of your run.
 
-Paste this selector into [Grafana Explore](/en/blackbox/query/grafana) with your Tempo data source, replacing `checkout` with your OpenTelemetry service name.
+Paste this selector into [Grafana Explore](/en/blackbox/query/grafana) with your Tempo data source.
 
 ```text
-{ resource.service.name = "checkout" && status = error }
+{ resource.service.name = "travel-ota" }
 ```
 
 On a local Blackbox server, you can run the same search from the terminal.
 
 ```bash
 curl -fsS -G http://127.0.0.1:8090/api/search \
-  --data-urlencode 'q={ resource.service.name = "checkout" && status = error }' \
+  --data-urlencode 'q={ resource.service.name = "travel-ota" }' \
   --data-urlencode 'limit=20'
 ```
 

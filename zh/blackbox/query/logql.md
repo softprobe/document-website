@@ -4,19 +4,19 @@ title: 用 LogQL 查询日志
 
 # 用 LogQL 查询日志
 
-通过 Blackbox 兼容 Loki 的查询 API 查找失败请求的日志。发送 OpenTelemetry 日志时，将资源属性 `service.name` 设为要查看的服务名。
+用 Blackbox 的 Loki 兼容 API 查询 [Travel OTA](/zh/blackbox/end-to-end-session-tracing)应用日志。请单独采集应用日志，并将 OpenTelemetry 资源属性 `service.name` 设为 `travel-ota`。
 
-在 [Grafana Explore](/zh/blackbox/query/grafana) 中选择 Loki 数据源，换成你的服务名和要搜索的文本后运行。
+在 [Grafana Explore](/zh/blackbox/query/grafana) 中选择 Loki 数据源后使用演示的服务名。按需添加匹配实际日志内容的文本过滤条件。
 
 ```text
-{service_name="checkout"} |= "timeout"
+{service_name="travel-ota"}
 ```
 
 使用本地 Blackbox 时，可以在终端查询最近一小时。
 
 ```bash
 curl -fsS -G http://127.0.0.1:8090/loki/api/v1/query_range \
-  --data-urlencode 'query={service_name="checkout"} |= "timeout"' \
+  --data-urlencode 'query={service_name="travel-ota"}' \
   --data-urlencode 'since=1h' \
   --data-urlencode 'limit=20'
 ```

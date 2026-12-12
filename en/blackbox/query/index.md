@@ -4,7 +4,7 @@ title: Query your sessions
 
 # Query your sessions
 
-Pick a tool based on what you want to do with your recorded sessions.
+To follow the examples with the same data, complete the [Travel OTA v3.0.0 journey](/en/blackbox/end-to-end-session-tracing). Copy the session ID and UTC time window from Explorer. Follow the search, booking, and pay-and-issue spans in each tool.
 
 | Your task | Start here |
 | --- | --- |
@@ -16,12 +16,14 @@ Pick a tool based on what you want to do with your recorded sessions.
 
 ## Connect an external engine
 
-Blackbox stores session data in Parquet, with DuckLake managing the tables and their snapshots. You can connect in two ways. Both read the **same warehouse files in place**.
+Blackbox stores session data in Parquet, with DuckLake managing the tables and their snapshots. Choose between querying the live table and making a bounded copy.
 
 - **Connect directly to DuckLake.** If your engine has a compatible DuckLake connector, give it access to the workspace catalog and warehouse. [DuckDB](/en/blackbox/query/duckdb) shows how to attach a local SQLite or self-hosted PostgreSQL catalog.
 - **Connect through Iceberg.** If your engine reads Iceberg, use a catalog integration that exposes the Blackbox tables as Iceberg metadata pointing to the existing files. [Configure an Iceberg catalog](/en/blackbox/query/iceberg).
 
-Choose your engine below for connection details and a sample session query. The [Trino guide](/en/blackbox/query/trino) covers both catalog paths.
+- **Export a snapshot.** Use DuckDB to [export one session to a Parquet file](/en/blackbox/query/export-parquet). Spark, DataFusion, or another Parquet reader can query the file independently of the warehouse. Run a new export to include later data.
+
+Choose your engine below for connection details and a sample session query.
 
 ## Query engines {#query-engines}
 

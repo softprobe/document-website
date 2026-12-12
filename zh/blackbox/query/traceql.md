@@ -4,19 +4,19 @@ title: 用 TraceQL 查询 trace
 
 # 用 TraceQL 查询 trace
 
-通过 Blackbox 兼容 Tempo 的查询 API 查找服务中的错误 span。先触发一次会记录错误 span 的请求，并记下服务名。
+使用 Blackbox 的 Tempo 兼容 API，查询 [Travel OTA 会话](/zh/blackbox/end-to-end-session-tracing)中的 REST 调用。选择实际运行的时间范围。
 
-在 [Grafana Explore](/zh/blackbox/query/grafana) 中选中 Tempo 数据源，把 `checkout` 换成你的 OpenTelemetry 服务名后运行查询。
+在 [Grafana Explore](/zh/blackbox/query/grafana) 中选中 Tempo 数据源后运行下面的查询。
 
 ```text
-{ resource.service.name = "checkout" && status = error }
+{ resource.service.name = "travel-ota" }
 ```
 
 使用本地 Blackbox 时，也可以在终端运行同样的查询。
 
 ```bash
 curl -fsS -G http://127.0.0.1:8090/api/search \
-  --data-urlencode 'q={ resource.service.name = "checkout" && status = error }' \
+  --data-urlencode 'q={ resource.service.name = "travel-ota" }' \
   --data-urlencode 'limit=20'
 ```
 

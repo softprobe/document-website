@@ -106,7 +106,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 # 在提示时粘贴默认工作区采集密钥。
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
-export OTEL_SERVICE_NAME="checkout"
+export OTEL_SERVICE_NAME="travel-ota"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
