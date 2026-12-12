@@ -4,33 +4,25 @@ title: Instrument your app
 
 # Instrument your app
 
-Choose how to produce spans, then send them to Blackbox over OTLP.
+There are two ways to instrument your app. Both send OpenTelemetry data to Blackbox over OTLP.
 
-| Your starting point | Where to begin |
-| --- | --- |
-| You want framework-specific AI capture or browser replay | [Pick an AI or browser integration](#browser-and-ai-frameworks). |
-| Your app already emits OTLP | [Send traces directly](/en/blackbox/how-to/send-otlp-directly) or [add Blackbox to your Collector](/en/blackbox/how-to/send-otlp-with-collector). |
-| You want to instrument application code or attach a runtime agent | [Pick your language](#language-guides). The guides show where to add session IDs and optional payloads. |
-| You want to observe a running Linux service | [Use OpenTelemetry eBPF Instrumentation (OBI)](/en/blackbox/instrumentation/obi). |
+1. **[Use OpenTelemetry](#use-opentelemetry).** Keep the SDK or Collector you already use, or start with the official SDK or automatic instrumentation for your language.
+2. **[Use a Softprobe SDK or integration](#browser-and-ai-frameworks).** Build on OpenTelemetry with browser replay, framework-specific AI capture, or custom agent and model observations.
 
-[Add a session ID and optional payloads](/en/blackbox/instrumentation/session-attributes) to group related traces into a user journey and inspect what crossed each boundary.
+## Use OpenTelemetry {#use-opentelemetry}
 
-## AI and browser integrations {#browser-and-ai-frameworks}
+- **Already sending traces?** [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) or [add Blackbox to your existing Collector](/en/blackbox/how-to/send-otlp-with-collector).
+- **Starting with an SDK or runtime agent?** Pick your language below. Each guide shows where to set the session ID and optional payloads.
+- **Instrumenting a running Linux service?** Use [OpenTelemetry eBPF Instrumentation (OBI)](/en/blackbox/instrumentation/obi).
 
-- [Vercel AI SDK](/en/blackbox/vercel-ai-sdk) captures model calls and tool activity in Node.js.
-- [LangChain and LangGraph](/en/blackbox/langchain) capture runs, model calls, and tool calls in Python or JavaScript.
-- [OpenCode](/en/blackbox/opencode) and [Pi](/en/blackbox/pi) capture coding-agent sessions.
-- [Python SDK](/en/blackbox/reference/softprobe-py) covers OpenAI and custom Python apps. [GenAI payload attributes](/en/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads) work with compatible instrumentation.
-- [Browser recording](/en/blackbox/reference/softprobe-js#softprobe-web-record) captures DOM replay and browser requests.
-
-## Language guides {#language-guides}
+### Official language SDKs {#language-guides}
 
 These guides cover the language SDKs listed by OpenTelemetry. Languages with a zero-code setup guide also show how to use it with Blackbox. [OpenTelemetry language status](https://opentelemetry.io/docs/languages/#status-and-releases)
 
 | Language | Instrumentation |
 | --- | --- |
-| [JavaScript / TypeScript](/en/blackbox/instrumentation/javascript) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/javascript#automatic-instrumentation) |
-| [Python](/en/blackbox/instrumentation/python) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/python#automatic-instrumentation) |
+| [Node.js](/en/blackbox/instrumentation/javascript) | OpenTelemetry SDK · [Automatic instrumentation](/en/blackbox/instrumentation/javascript#automatic-instrumentation) |
+| [Python](/en/blackbox/instrumentation/python) | OpenTelemetry SDK · [Automatic instrumentation](/en/blackbox/instrumentation/python#automatic-instrumentation) |
 | [Java](/en/blackbox/instrumentation/java) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/java#automatic-instrumentation) |
 | [.NET](/en/blackbox/instrumentation/dotnet) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/dotnet#automatic-instrumentation) |
 | [Go](/en/blackbox/instrumentation/go) | SDK · [Automatic instrumentation](/en/blackbox/instrumentation/go#automatic-instrumentation) |
@@ -41,6 +33,19 @@ These guides cover the language SDKs listed by OpenTelemetry. Languages with a z
 | [Ruby](/en/blackbox/instrumentation/ruby) | SDK and instrumentation libraries |
 | [Rust](/en/blackbox/instrumentation/rust) | SDK |
 | [Swift](/en/blackbox/instrumentation/swift) | SDK |
+
+## Use a Softprobe SDK or integration {#browser-and-ai-frameworks}
+
+| What you want to capture | Integration |
+| --- | --- |
+| Model calls and tools in your AI framework | [Vercel AI](/en/blackbox/vercel-ai-sdk), [LangChain and LangGraph](/en/blackbox/langchain) |
+| Coding-agent sessions | [OpenCode](/en/blackbox/opencode), [Pi](/en/blackbox/pi) |
+| Custom agent steps, model generations, and tool calls | [Node.js SDK](/en/blackbox/reference/tracing), [Python SDK](/en/blackbox/reference/softprobe-py) |
+| DOM replay and browser requests | [Browser recording](/en/blackbox/reference/web-record) |
+
+## Connect the session
+
+Use the two paths together across your stack. For example, use Softprobe browser recording on the frontend and OpenTelemetry in your backend. Propagate trace context and use the same session ID across requests to see the complete journey in Explorer. [Session IDs and optional payloads](/en/blackbox/instrumentation/session-attributes)
 
 ## Set the OTLP destination {#set-the-otlp-destination}
 

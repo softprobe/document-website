@@ -1,10 +1,19 @@
 ---
-title: Python 的 OpenTelemetry 埋点
+title: Python 埋点
 ---
 
-# Python 的 OpenTelemetry 埋点
+# Python
 
-## 配置上报
+通过 OTLP 将 Python 服务和 Agent 的 trace 发送给 Blackbox。
+
+| 应用场景 | 接入方式 |
+| --- | --- |
+| 已经在发送 OpenTelemetry 数据 | [在现有 Collector 中添加 Blackbox](/zh/blackbox/how-to/send-otlp-with-collector)，或[直接发送 OTLP](/zh/blackbox/how-to/send-otlp-directly)。 |
+| 需要标准的服务端和库调用 trace | 使用 [OpenTelemetry SDK](#set-up-export) 或[自动埋点](#automatic-instrumentation)。 |
+| 需要自定义 AI 观测或 OpenAI 包装器 | 使用 [`softprobe` Python SDK](/en/blackbox/reference/softprobe-py)（英文）。 |
+| 使用 LangChain 或 LangGraph | 参考 [LangChain 与 LangGraph 指南](/zh/blackbox/langchain)。 |
+
+## 配置上报 {#set-up-export}
 
 安装 `opentelemetry-sdk` 和 `opentelemetry-exporter-otlp-proto-http`。应用启动时，用 `trace.set_tracer_provider` 注册一个 `TracerProvider`，并使用 SDK 和 HTTP exporter 添加 `BatchSpanProcessor(OTLPSpanExporter())`。 [官方 SDK 指南](https://opentelemetry.io/docs/languages/python/exporters/)
 

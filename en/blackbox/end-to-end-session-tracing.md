@@ -181,11 +181,11 @@ The [`docker/blackbox/`](https://github.com/softprobe/demo-ota/tree/main/docker/
 [`docker/blackbox/10-blackbox.sh`](https://github.com/softprobe/demo-ota/blob/main/docker/blackbox/10-blackbox.sh) generates `/__softprobe/ota-init.js` and `/__softprobe/chat-init.js` at container startup and injects `<script src="/__softprobe/web-record.js"></script><script src="/__softprobe/chat-init.js"></script>` into HTML responses through Nginx `sub_filter`:
 
 - Sets `serviceName: "travel-web"` (and `travel-ota-web` on `/`), enables `captureSemanticActions: true` and `inputCapture: "secrets-only"`, and exports OTLP traces and rrweb DOM recordings.
-- Configures [`httpBodyCapture.routes`](/en/blackbox/reference/softprobe-js#httpbodycaptureoptions-and-httpbodycaptureroute) with wildcard `*` segments to trace business `POST` calls while skipping background `GET` polling.
+- Configures [`httpBodyCapture.routes`](/en/blackbox/reference/web-record#httpbodycaptureoptions-and-httpbodycaptureroute) with wildcard `*` segments to trace business `POST` calls while skipping background `GET` polling.
 - Captures JSON bodies up to 64 KiB and replaces `cardNumber`, `cvv`, `cvc`, `password`, and `secret` with `[REDACTED]`.
 - Adopts `ses_*` session IDs automatically from `/agent/api/sessions` responses and `sessionStorage`.
 
-See [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) and [`WebRecordInitOptions`](/en/blackbox/reference/softprobe-js#webrecordinitoptions) for every option.
+See [`@softprobe/web-record`](/en/blackbox/reference/web-record) and [`WebRecordInitOptions`](/en/blackbox/reference/web-record#webrecordinitoptions) for every option.
 
 ### AI agent server (`@softprobe/vercel-ai-sdk` and `softprobe-py`)
 
@@ -216,15 +216,15 @@ To use OBI with another service, follow the [Blackbox OBI instrumentation guide]
 
 To apply this pattern to your own stack, assign a distinct OpenTelemetry `service.name` to each tier:
 
-1. **Web app.** For bundled apps (Vite, Next.js, Webpack), install [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) and call [`RecordSdk.init`](/en/blackbox/reference/softprobe-js#recordsdk-init-options) with `ingestionKey` and `serviceName`. For plain HTML pages without a bundler, load `web-record.js` before your app script, call `window.RecordSdk.init(...)`, and allow your OTLP endpoint origin in `connect-src`. Use [`httpBodyCapture`](/en/blackbox/reference/softprobe-js#httpbodycaptureoptions-and-httpbodycaptureroute) to scope routes or add `redactJsonPaths`.
-2. **AI agent server.** Install [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk) and [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing), then call [`initVercelAiTelemetry`](/en/blackbox/reference/softprobe-js#initvercelaitelemetry-options) at server startup. For Python, OpenAI, LangChain, LangGraph, Google ADK, OpenCode, or standard OpenTelemetry GenAI (`gen_ai.*`), see the [Python SDK (`softprobe-py`)](/en/blackbox/reference/softprobe-py) and [JavaScript and TypeScript SDK (`softprobe-js`)](/en/blackbox/reference/softprobe-js) references.
+1. **Web app.** For bundled apps (Vite, Next.js, Webpack), install [`@softprobe/web-record`](/en/blackbox/reference/web-record) and call [`RecordSdk.init`](/en/blackbox/reference/web-record#recordsdk-init-options) with `ingestionKey` and `serviceName`. For plain HTML pages without a bundler, load `web-record.js` before your app script, call `window.RecordSdk.init(...)`, and allow your OTLP endpoint origin in `connect-src`. Use [`httpBodyCapture`](/en/blackbox/reference/web-record#httpbodycaptureoptions-and-httpbodycaptureroute) to scope routes or add `redactJsonPaths`.
+2. **AI agent server.** Install [`@softprobe/vercel-ai-sdk`](/en/blackbox/vercel-ai-sdk#api-reference) and [`@softprobe/tracing`](/en/blackbox/reference/tracing), then call [`initVercelAiTelemetry`](/en/blackbox/vercel-ai-sdk#initvercelaitelemetry-options) at server startup. For Python, OpenAI, LangChain, LangGraph, Google ADK, OpenCode, or standard OpenTelemetry GenAI (`gen_ai.*`), see the [Python SDK (`softprobe-py`)](/en/blackbox/reference/softprobe-py) and [JavaScript and TypeScript SDK (`softprobe-js`)](/en/blackbox/reference/softprobe-js) references.
 3. **Backend services.** Use [OBI](/en/blackbox/instrumentation/obi) to capture a running Linux service, or follow the [OpenTelemetry guide for your language](/en/blackbox/instrumentation/#language-guides) to add session IDs and optional HTTP bodies.
 
 ## API references
 
-- [JavaScript and TypeScript SDK (`softprobe-js`)](/en/blackbox/reference/softprobe-js) for [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record), [`@softprobe/vercel-ai-sdk`](/en/blackbox/reference/softprobe-js#softprobe-vercel-ai-sdk), and [`@softprobe/tracing`](/en/blackbox/reference/softprobe-js#softprobe-tracing)
+- [JavaScript and TypeScript SDK (`softprobe-js`)](/en/blackbox/reference/softprobe-js) for [`@softprobe/web-record`](/en/blackbox/reference/web-record), [`@softprobe/vercel-ai-sdk`](/en/blackbox/vercel-ai-sdk#api-reference), and [`@softprobe/tracing`](/en/blackbox/reference/tracing)
 - [Python SDK (`softprobe-py`)](/en/blackbox/reference/softprobe-py) for `SoftprobeClient`, `observe_openai`, `softprobe.langchain`, and `softprobe.propagation`
-- [Vercel AI SDK guide](/en/blackbox/vercel-ai-sdk)
+- [Vercel AI guide](/en/blackbox/vercel-ai-sdk)
 - [OBI Config v2 reference](https://opentelemetry.io/docs/zero-code/obi/configure/config-v2/)
 
 <style scoped>

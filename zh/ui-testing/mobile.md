@@ -581,5 +581,5 @@ maestro test \
 
 - [如何从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)
 - [如何用 `e2e` 编写自然语言 UI 测试](/zh/ui-testing/natural-language)
-- [`@softprobe/e2e/mobile` 参考](/zh/blackbox/reference/softprobe-js#softprobe-e2e-mobile)
-- [`@softprobe/react-native` 参考](/zh/blackbox/reference/softprobe-js#softprobe-react-native)
+- [`@softprobe/e2e/mobile` 参考](/zh/blackbox/reference/e2e#softprobe-e2e-mobile)
+- [`@softprobe/react-native` 参考](/zh/blackbox/reference/react-native)

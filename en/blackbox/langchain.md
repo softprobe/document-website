@@ -139,4 +139,18 @@ Published packages are [`softprobe`](https://pypi.org/project/softprobe/) for Py
 ## API references
 
 - [Python SDK (`softprobe.langchain` and `softprobe.langchain_instrument`)](/en/blackbox/reference/softprobe-py#langchain-and-langgraph-softprobe-langchain) for `CallbackHandler`, `instrument()`, and `uninstrument()`, and [`SoftprobeClient`](/en/blackbox/reference/softprobe-py#softprobeclient)
-- [JavaScript / TypeScript SDK (`@softprobe/langchain`)](/en/blackbox/reference/softprobe-js#softprobe-langchain) for `CallbackHandler`, `instrument()`, and `SoftprobeClient`
+
+## JavaScript and TypeScript API {#javascript-api}
+
+<span id="exports"></span>
+
+- `instrument(params?: CallbackHandlerParams): CallbackHandler`: Registers a LangChain configure hook so all runs in the async context are traced.
+- `uninstrument(): void`: Clears the active LangChain hook handler.
+- `isInstrumented(): boolean` and `getHandler(): CallbackHandler | null`.
+- `autoInstrumentFromEnv(params?, env?): CallbackHandler | null`.
+- `CallbackHandler`: Extends `@langchain/core/callbacks/base` `BaseCallbackHandler`.
+  - Constructor `CallbackHandlerParams`: `softprobeClient?`, `sessionId?`, `userId?`, `tags?`, `metadata?`, `version?`, `parentSpanContext?`.
+  - `handler.flush(): Promise<void>` flushes pending spans.
+  - `handler.lastTraceId` exposes the most recent trace ID.
+
+[Node.js environment variables](/en/blackbox/reference/nodejs-environment)

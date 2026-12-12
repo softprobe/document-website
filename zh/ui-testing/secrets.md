@@ -34,7 +34,7 @@ RecordSdk.init({
 - **Android（`SoftprobeUiActionRecorder`）。** 将视图标识符或 `instrumentEditText` 的 `secretSlot` 参数映射到槽位名称。
 - **iOS（`SoftprobeUiActionRecorder`）。** 将控件标识符或 `recordFill` 的 `secretSlot` 参数映射到槽位名称。
 
-完整配置项请参阅 [JavaScript 与 TypeScript SDK 参考](/zh/blackbox/reference/softprobe-js#softprobe-web-record)。
+完整配置项请参阅[浏览器录制配置](/zh/blackbox/reference/web-record#webrecordinitoptions)。
 
 ## 常见槽位名称 {#slot-names}
 

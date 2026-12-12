@@ -106,7 +106,8 @@ Sessions ingest into the workspace authenticated by the Workspace Ingestion Key;
 
 Package source: [`@softprobe/opencode-plugin`](https://www.npmjs.com/package/@softprobe/opencode-plugin).
 
-## API references
+## Plugin reference {#plugin-reference}
 
-- [`@softprobe/opencode-plugin` reference](/en/blackbox/reference/softprobe-js#softprobe-opencode-plugin)
-- [JavaScript / TypeScript SDK environment variables](/en/blackbox/reference/softprobe-js#environment-variables)
+The plugin sends coding-agent turns, model generations, tool calls, and sub-agent tasks to Blackbox.
+
+[Node.js environment variables](/en/blackbox/reference/nodejs-environment)

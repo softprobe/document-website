@@ -177,4 +177,4 @@ When an existing `.e2e.ts` test already has recorded steps in `.e2e/cache/`, you
 
 - [Tutorial: Build your first generated UI and backend test](/en/ui-testing/tutorial)
 - [How to generate UI tests from recorded sessions](/en/ui-testing/from-sessions)
-- [JavaScript and TypeScript SDK reference](/en/blackbox/reference/softprobe-js#softprobe-e2e)
+- [JavaScript and TypeScript SDK reference](/en/blackbox/reference/e2e)

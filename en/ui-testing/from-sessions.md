@@ -15,7 +15,7 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 
 1. In [Softprobe Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** (or **Setup**) to copy your Workspace Ingestion Key and setup snippet (or ask your coding agent to call `bootstrap_project`).
 
-2. Initialize [`@softprobe/web-record`](/en/blackbox/reference/softprobe-js#softprobe-web-record) in your browser entrypoint with `captureSemanticActions: true` and `inputCapture: "secrets-only"`:
+2. Initialize [`@softprobe/web-record`](/en/blackbox/reference/web-record) in your browser entrypoint with `captureSemanticActions: true` and `inputCapture: "secrets-only"`:
 
 	```ts
 	import { RecordSdk } from "@softprobe/web-record";
@@ -218,4 +218,4 @@ expect(resentCall.status).toBe(200);
 
 - [Tutorial: Build your first generated UI and backend test](/en/ui-testing/tutorial)
 - [How to write natural-language UI tests with `e2e`](/en/ui-testing/natural-language)
-- [JavaScript and TypeScript SDK reference](/en/blackbox/reference/softprobe-js#softprobe-e2e)
+- [JavaScript and TypeScript SDK reference](/en/blackbox/reference/e2e)

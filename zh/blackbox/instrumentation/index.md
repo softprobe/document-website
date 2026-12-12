@@ -4,33 +4,25 @@ title: 为应用接入埋点
 
 # 为应用接入埋点
 
-选择生成 span 的方式，再通过 OTLP 将它们发送给 Blackbox。
+应用有两种接入方式。两种方式都通过 OTLP 将 OpenTelemetry 数据发送给 Blackbox。
 
-| 你的起点 | 从哪里开始 |
-| --- | --- |
-| 需要 AI 框架专用采集或浏览器回放 | [选择 AI 或浏览器集成](#browser-and-ai-frameworks)。 |
-| 应用已经上报 OTLP | [直接上报 trace](/zh/blackbox/how-to/send-otlp-directly)，或[在现有 Collector 中添加 Blackbox](/zh/blackbox/how-to/send-otlp-with-collector)。 |
-| 能修改应用代码或添加运行时 agent | [选择应用语言](#language-guides)。各指南演示如何添加会话 ID 和可选消息体。 |
-| 要观测正在运行的 Linux 服务 | [使用 OpenTelemetry eBPF Instrumentation（OBI）](/zh/blackbox/instrumentation/obi)。 |
+1. **[使用 OpenTelemetry](#use-opentelemetry)。** 沿用现有 SDK 或 Collector，也可以从对应语言的官方 SDK 或自动埋点开始。
+2. **[使用 Softprobe SDK 或集成](#browser-and-ai-frameworks)。** 在 OpenTelemetry 的基础上接入浏览器回放和 AI 框架专用采集，或记录自定义 Agent 与模型观测。
 
-[添加会话 ID 和可选消息体](/zh/blackbox/instrumentation/session-attributes)，把相关 trace 归到同一次用户操作，并查看每一层实际传输了什么。
+## 使用 OpenTelemetry {#use-opentelemetry}
 
-## AI 与浏览器集成 {#browser-and-ai-frameworks}
+- **已经在上报 trace？** 可以[直接上报 OTLP](/zh/blackbox/how-to/send-otlp-directly)，或[在现有 Collector 中添加 Blackbox](/zh/blackbox/how-to/send-otlp-with-collector)。
+- **要接入 SDK 或运行时 Agent？** 从下方选择应用语言。各指南演示如何设置会话 ID 和可选消息体。
+- **要采集已运行的 Linux 服务？** 使用 [OpenTelemetry eBPF Instrumentation（OBI）](/zh/blackbox/instrumentation/obi)。
 
-- [Vercel AI SDK](/en/blackbox/vercel-ai-sdk)采集 Node.js 中的模型调用和工具操作（英文）。
-- [LangChain 和 LangGraph](/zh/blackbox/langchain)采集 Python 或 JavaScript 中的运行过程、模型调用和工具调用。
-- [OpenCode](/zh/blackbox/opencode) 和 [Pi](/en/blackbox/pi)采集编码 Agent 会话（Pi 指南为英文）。
-- [Python SDK](/en/blackbox/reference/softprobe-py)（英文）支持 OpenAI 和自定义 Python 应用。兼容的埋点可以使用 [GenAI 消息体属性](/zh/blackbox/instrumentation/session-attributes#record-model-and-tool-payloads)。
-- [浏览器录制](/zh/blackbox/reference/softprobe-js#softprobe-web-record)采集 DOM 回放和浏览器请求。
-
-## 语言指南 {#language-guides}
+### 官方语言 SDK {#language-guides}
 
 这些指南覆盖 OpenTelemetry 官方语言 SDK。有零代码方案的语言也提供相应的 Blackbox 接入示例。[OpenTelemetry 各语言支持状态](https://opentelemetry.io/docs/languages/#status-and-releases)
 
 | 语言 | 埋点方式 |
 | --- | --- |
-| [JavaScript / TypeScript](/zh/blackbox/instrumentation/javascript) | SDK · [自动埋点](/zh/blackbox/instrumentation/javascript#automatic-instrumentation) |
-| [Python](/zh/blackbox/instrumentation/python) | SDK · [自动埋点](/zh/blackbox/instrumentation/python#automatic-instrumentation) |
+| [Node.js](/zh/blackbox/instrumentation/javascript) | OpenTelemetry SDK · [自动埋点](/zh/blackbox/instrumentation/javascript#automatic-instrumentation) |
+| [Python](/zh/blackbox/instrumentation/python) | OpenTelemetry SDK · [自动埋点](/zh/blackbox/instrumentation/python#automatic-instrumentation) |
 | [Java](/zh/blackbox/instrumentation/java) | SDK · [自动埋点](/zh/blackbox/instrumentation/java#automatic-instrumentation) |
 | [.NET](/zh/blackbox/instrumentation/dotnet) | SDK · [自动埋点](/zh/blackbox/instrumentation/dotnet#automatic-instrumentation) |
 | [Go](/zh/blackbox/instrumentation/go) | SDK · [自动埋点](/zh/blackbox/instrumentation/go#automatic-instrumentation) |
@@ -41,6 +33,19 @@ title: 为应用接入埋点
 | [Ruby](/zh/blackbox/instrumentation/ruby) | SDK 和埋点库 |
 | [Rust](/zh/blackbox/instrumentation/rust) | SDK |
 | [Swift](/zh/blackbox/instrumentation/swift) | SDK |
+
+## 使用 Softprobe SDK 或集成 {#browser-and-ai-frameworks}
+
+| 采集内容 | 集成 |
+| --- | --- |
+| AI 框架中的模型调用与工具调用 | [Vercel AI](/zh/blackbox/vercel-ai-sdk)、[LangChain 与 LangGraph](/zh/blackbox/langchain) |
+| 编码 Agent 会话 | [OpenCode](/zh/blackbox/opencode)、[Pi（英文）](/en/blackbox/pi) |
+| 自定义 Agent 步骤、模型生成与工具调用 | [Node.js SDK](/zh/blackbox/reference/tracing)、[Python SDK（英文）](/en/blackbox/reference/softprobe-py) |
+| DOM 回放与浏览器请求 | [浏览器录制](/zh/blackbox/reference/web-record) |
+
+## 串联会话
+
+同一个应用可以组合使用两种方式。例如，前端接入 Softprobe 浏览器录制，后端使用 OpenTelemetry。透传 trace 上下文，并在同一用户旅程的各次请求中复用会话 ID，就能在 Explorer 里查看完整过程。[会话 ID 和可选消息体](/zh/blackbox/instrumentation/session-attributes)
 
 ## 设置 OTLP 上报地址 {#set-the-otlp-destination}
 

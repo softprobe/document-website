@@ -34,7 +34,7 @@ Mobile SDKs support the same `secretSlots` option:
 - **Android (`SoftprobeUiActionRecorder`).** Maps view identifiers or `secretSlot` arguments on `instrumentEditText` to a slot name.
 - **iOS (`SoftprobeUiActionRecorder`).** Maps control identifiers or `secretSlot` arguments on `recordFill` to a slot name.
 
-See [JavaScript and TypeScript SDK reference](/en/blackbox/reference/softprobe-js#softprobe-web-record) for full configuration options.
+See the [browser recording options](/en/blackbox/reference/web-record#webrecordinitoptions) for configuration details.
 
 ## Common secret slot names {#slot-names}
 
