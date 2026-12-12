@@ -32,3 +32,9 @@ span->SetAttribute("http.response.body", response_json);
 如果希望在不修改源代码的情况下观测 Linux 上受支持的 C++ 服务，请使用 [OBI](/zh/blackbox/instrumentation/obi)。
 
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。
+
+## 运行 Travel OTA 示例 {#run-the-travel-ota-example}
+
+使用 Debian 的 OpenTelemetry C++ SDK 软件包 `1.19.0-3` 构建 demo-ota v3.0.0 的 C++ REST 版本，通过 OTLP/HTTP protobuf 上报。将 `flavor` 设为 `cpp`，并使用合成的预订数据。[可运行的 C++ 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/rest-sdk#build-and-verify-the-session)
+
+浏览器会完成搜索、预订、付款、出票和订单查询。C++ 后端读取浏览器传入的 W3C 追踪上下文和会话 baggage，并将它们传给下游 HTTP 服务。验证脚本会在同一个已存储的会话中检查浏览器与 REST span、脱敏后的 JSON 请求和响应、支付授权和出票通知。
