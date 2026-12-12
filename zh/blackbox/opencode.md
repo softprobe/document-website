@@ -6,10 +6,10 @@ title: OpenCode
 
 通过 `@softprobe/opencode-plugin` 为 [OpenCode](https://opencode.ai) 安装 Softprobe Blackbox。优先使用 Explorer 中的**复制粘贴提示**（见 [快速开始](/zh/blackbox/getting-started)）；本页为完整参考。该提示会要求编码 Agent 直接完成配置步骤，仅在卡住时再查阅文档或检查包 / 二进制。
 
-OpenCode 官方支持两种插件加载方式：配置中列出的 **npm 包**，或 plugins 目录下的**本地文件**。Softprobe 使用 npm 路径。参见 OpenCode 文档：
+以下步骤已在 OpenCode 1.19.6 与 `@softprobe/opencode-plugin` 0.2.12 上验证。OpenCode V1 支持两种插件加载方式：配置中列出的 **npm 包**，或 plugins 目录下的**本地文件**。Softprobe 使用 npm 路径。参见 OpenCode 文档：
 
-- [Config](https://opencode.ai/docs/config/) — `opencode.json` / `opencode.jsonc`、合并顺序、位置
-- [Plugins](https://opencode.ai/docs/plugins/) — npm `plugin` 字段、启动时 Bun 安装、本地插件目录
+- [Config](https://opencode.ai/v1/docs/config/) — `opencode.json` / `opencode.jsonc`、合并顺序、位置
+- [Plugins](https://opencode.ai/v1/docs/plugins/) — npm `plugin` 字段、启动时 Bun 安装、本地插件目录
 
 ## 1. 启用插件
 
@@ -45,7 +45,7 @@ OpenCode 启动时会用 Bun 自动安装 npm 插件（缓存于 `~/.cache/openc
   "ingestionKey": "<Ingestion Key>",
   "otlp": {
     "tracesEndpoint": "https://explorer-staging.softprobe.ai/api/thelake/v1/traces",
-    "protocol": "http/protobuf"
+    "protocol": "http/json"
   },
   "resourceAttributes": { "deployment.environment.name": "staging" }
 }
@@ -56,7 +56,7 @@ OpenCode 启动时会用 Bun 自动安装 npm 插件（缓存于 `~/.cache/openc
 | `ingestionKey` | 是 | Explorer **Settings → Ingestion Keys**（或 `bootstrap_project`）提供的 Workspace Ingestion Key（`spk_…`） |
 | `baseUrl` | 否 | 仅为显式 score API 请求选择 API base；不控制 trace 导出 |
 | `otlp.tracesEndpoint` | 否 | 完整 OTLP traces URL，按原样使用；省略时使用 production endpoint。`otlp.endpoint` 可设置通用 OTLP base URL，SDK 会追加 `/v1/traces` |
-| `otlp.protocol` | 否 | Softprobe exporter 支持 `http/protobuf` |
+| `otlp.protocol` | 否 | 插件使用 `http/json` 导出，也接受旧版 `http/protobuf` 设置作为别名 |
 | `otlp.headers` | 否 | 附加 OTLP request headers，不会发送到 score API |
 | `resourceAttributes` | 否 | OpenTelemetry resource attributes，例如 `deployment.environment.name: staging` 与可选的 `agent.name` |
 | `environment` | 否 | 写入 span 的部署环境标签 |
@@ -69,7 +69,7 @@ export INGESTION_KEY="spk_…"
 export SOFTPROBE_AGENT_NAME="opencode"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer-staging.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
-export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
+export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"
 ```
 
@@ -100,7 +100,7 @@ Session 会自动关联到 Workspace Ingestion Key 所属的工作区；配置�
 |------|------|
 | 没有 Session | `opencode.json` / `opencode.jsonc` 中已列出插件，`experimental.openTelemetry` 为 true，已重启 OpenCode，并执行了 `opencode run "What is 1+2?"` 或一轮真实对话 |
 | 鉴权 / 接入错误 | `ingestionKey` 或标准 OTLP `Authorization` header 与当前有效的工作区接入密钥一致；轮换 key 后已更新配置 |
-| 改错 OpenCode 配置文件 | 编辑你实际在用的文件（项目或 `~/.config/opencode` 下的 `opencode.json` / `opencode.jsonc`）；见 [OpenCode config](https://opencode.ai/docs/config/) |
+| 改错 OpenCode 配置文件 | 编辑你实际在用的文件（项目或 `~/.config/opencode` 下的 `opencode.json` / `opencode.jsonc`）；见 [OpenCode config](https://opencode.ai/v1/docs/config/) |
 | Softprobe 凭证路径不对 | 确认 `~/.config/opencode/opencode-softprobe.json`（或 `OPENCODE_CONFIG_DIR`）；文件中显式设置的字段覆盖环境变量，未设置的字段从环境变量读取 |
 | 追踪不完整 | 确保进程存活足够久以 flush；无服务器 / 短生命周期主机可能需要显式 flush |
 

@@ -87,7 +87,13 @@ agent.invoke(inputs, config={"configurable": {"thread_id": chat_id, "user_id": u
 
 ## 手动追加 CallbackHandler
 
-若你按调用粒度管理 callbacks，且只想在部分调用上启用 Softprobe，可将 `CallbackHandler` 追加到现有列表末尾：
+若你按调用粒度管理 callbacks，请在导入 `CallbackHandler` 前关闭自动埋点。同时启用两种方式会重复采集模型调用和工具调用。
+
+```bash
+export SOFTPROBE_LANGCHAIN=0
+```
+
+将 `CallbackHandler` 追加到需要采集的调用的 callbacks 列表中。
 
 ```python
 from softprobe.langchain import CallbackHandler

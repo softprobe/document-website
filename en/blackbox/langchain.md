@@ -87,7 +87,13 @@ To disable auto-instrumentation, set `SOFTPROBE_LANGCHAIN=0` or call `uninstrume
 
 ## Append a callback handler manually
 
-If you manage callbacks per call and want Softprobe only on selected invocations, append `CallbackHandler` to your existing list:
+If you manage callbacks per call, disable automatic instrumentation before importing `CallbackHandler`. Installing both handlers can capture the same model and tool calls twice.
+
+```bash
+export SOFTPROBE_LANGCHAIN=0
+```
+
+Append `CallbackHandler` to the callbacks for the invocations you want to trace.
 
 ```python
 from softprobe.langchain import CallbackHandler
