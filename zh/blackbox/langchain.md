@@ -134,6 +134,31 @@ async def request_ota(client, url, payload):
 
 在同一会话中，确认 HTTPX 客户端 span 是原始工具 span 的子 span，Java REST span 是对应 HTTPX span 的子 span。需要结算流程的请求体和响应体时，请在 Agent 服务和 REST 服务上启用 HTTP 请求体和响应体采集。[已验证的 LangGraph 流程和 span ID](https://github.com/softprobe/dev/issues/516#issuecomment-7658538695) · [Java Collector 配置](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2)
 
+### 通过标准 OTLP 使用 Python OpenLLMetry {#run-python-openllmetry}
+
+在 demo-ota v3.0.0 的 Python LangGraph Agent 环境中安装固定版本的 Traceloop 埋点。使用 [Blackbox OTLP 设置](/zh/blackbox/configuration#send-telemetry)，并在 Agent 导入 LangChain 前配置 OpenTelemetry tracer provider。
+
+```bash
+pip install opentelemetry-instrumentation-langchain==0.64.0 \
+  opentelemetry-instrumentation-httpx==0.67b1 \
+  opentelemetry-sdk==1.46.1 opentelemetry-exporter-otlp-proto-http==1.46.1
+export SOFTPROBE_LANGCHAIN=0
+export OTEL_SERVICE_NAME=travel-agent
+export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
+```
+
+在 Agent 启动时将埋点接入同一个 provider。通过 `configurable.thread_id` 将对话 ID 传给 LangGraph，并保留浏览器、Agent 和 REST span 的[会话关联](/zh/blackbox/instrumentation/session-attributes)。
+
+```python
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+from opentelemetry.instrumentation.langchain import LangchainInstrumentor
+
+LangchainInstrumentor(use_attributes=True).instrument(tracer_provider=provider)
+HTTPXClientInstrumentor().instrument(tracer_provider=provider)
+```
+
+使用 Java 后端的流程记录了模型消息、token 用量、工具参数和结果，以及完整的搜索调用父子关系。同一 LangGraph Agent 开启经过批准的结算载荷采集，并接入 [C++ REST SDK 示例](https://github.com/softprobe/blackbox/tree/e51ee56/examples/ingestion/rest-sdk)后，通过了完整的会话存储检查。该流程还保存了独立的出票请求和结果。[Traceloop 独立埋点](https://traceloop.com/docs/openllmetry/tracing/without-sdk) · [已存储的演示会话证据](https://github.com/softprobe/dev/issues/516#issuecomment-7659258408)
+
 ## 验证
 
 1. 运行一轮会调用工具的 Agent 对话。

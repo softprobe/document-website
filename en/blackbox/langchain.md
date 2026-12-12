@@ -134,6 +134,31 @@ async def request_ota(client, url, payload):
 
 Verify that the HTTPX client span is a child of the original tool span and that the Java REST span is a child of that HTTPX span in the same session. Enable HTTP payload capture on the agent and REST services when the checkout requires bodies. [Verified LangGraph trip and span IDs](https://github.com/softprobe/dev/issues/516#issuecomment-7658538695) · [Java Collector setup](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2)
 
+### Run Python OpenLLMetry with standard OTLP {#run-python-openllmetry}
+
+In the demo-ota v3.0.0 Python LangGraph agent's environment, install the pinned Traceloop instrumentation. Use the [Blackbox OTLP settings](/en/blackbox/configuration#send-telemetry) and configure an OpenTelemetry tracer provider before the agent imports LangChain.
+
+```bash
+pip install opentelemetry-instrumentation-langchain==0.64.0 \
+  opentelemetry-instrumentation-httpx==0.67b1 \
+  opentelemetry-sdk==1.46.1 opentelemetry-exporter-otlp-proto-http==1.46.1
+export SOFTPROBE_LANGCHAIN=0
+export OTEL_SERVICE_NAME=travel-agent
+export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
+```
+
+During agent startup, attach the instrumentors to that provider. Give the LangGraph call its conversation ID in `configurable.thread_id` and keep [session correlation](/en/blackbox/instrumentation/session-attributes) on the browser, agent and REST spans.
+
+```python
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+from opentelemetry.instrumentation.langchain import LangchainInstrumentor
+
+LangchainInstrumentor(use_attributes=True).instrument(tracer_provider=provider)
+HTTPXClientInstrumentor().instrument(tracer_provider=provider)
+```
+
+The Java-backed trip stored model messages, token usage, tool arguments and results, and the full search parent chain. The same LangGraph agent passed the complete stored-session check with approved checkout body capture and the [C++ REST SDK example](https://github.com/softprobe/blackbox/tree/e51ee56/examples/ingestion/rest-sdk). That run also stored the separate ticket issuance request and result. [Traceloop standalone instrumentation](https://traceloop.com/docs/openllmetry/tracing/without-sdk) · [Stored demo session evidence](https://github.com/softprobe/dev/issues/516#issuecomment-7659258408)
+
 ## Verify
 
 1. Run one agent turn that calls a tool.
