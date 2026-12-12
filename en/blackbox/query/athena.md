@@ -4,9 +4,9 @@ title: Query sessions with Amazon Athena
 
 # Query sessions with Amazon Athena
 
-Use Amazon Athena to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
+Athena reads compatible Iceberg v2 tables in place through AWS Glue. The Blackbox `traces` table uses the Iceberg v3 types `timestamp_ns` and `variant`. Query the original Blackbox table through [DuckDB](/en/blackbox/query/duckdb). [Athena Iceberg limits](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html#querying-iceberg-considerations-and-limitations)
 
-Select the AWS Glue Data Catalog and database where the workspace’s Iceberg table is registered. Give Athena read access to the catalog entry and its S3 data. Run the query in the Athena editor.
+For an existing compatible v2 table, select its AWS Glue database. Give Athena read access to the catalog entry and original S3 objects. Run the query in the Athena editor.
 
 Replace the example table and `session-123` with your table name and the session ID from Explorer.
 

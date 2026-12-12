@@ -4,9 +4,9 @@ title: Query sessions with BigQuery
 
 # Query sessions with BigQuery
 
-Use BigQuery to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
+BigQuery Iceberg external tables exclude nanosecond timestamps and `variant`, including in the Iceberg v3 preview. The Blackbox `traces` table uses both types. Query the original Blackbox table through [DuckDB](/en/blackbox/query/duckdb). [BigQuery Iceberg limits](https://docs.cloud.google.com/bigquery/docs/iceberg-external-tables#limitations)
 
-Query the workspace’s Iceberg table through the Lakehouse runtime catalog in BigQuery. For an existing Iceberg metadata file on Cloud Storage, you can instead create an Iceberg external table using that metadata URI. Run the query against the BigQuery table after it is registered.
+For an existing compatible Iceberg table, use the Lakehouse runtime catalog in BigQuery. If the table metadata is already in Cloud Storage, you can register an external table using that metadata URI. Both paths use the table's existing storage.
 
 Replace the example table and `session-123` with your table name and the session ID from Explorer.
 
