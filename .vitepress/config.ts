@@ -367,16 +367,6 @@ const agentQaSidebarEn = [
     ],
   },
   {
-    text: 'AI and browser integrations',
-    items: [
-      { text: 'Vercel AI', link: '/en/blackbox/vercel-ai-sdk' },
-      { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
-      { text: 'OpenCode', link: '/en/blackbox/opencode' },
-      { text: 'Pi', link: '/en/blackbox/pi' },
-      { text: 'Browser recording', link: '/en/blackbox/reference/web-record' },
-    ],
-  },
-  {
     text: 'How-tos',
     link: '/en/blackbox/workflows',
     collapsed: false,
@@ -385,8 +375,10 @@ const agentQaSidebarEn = [
       { text: 'Send traces directly from your app', link: '/en/blackbox/how-to/send-otlp-directly' },
       { text: 'Send traces through an OpenTelemetry Collector', link: '/en/blackbox/how-to/send-otlp-with-collector' },
       { text: 'Confirm your first session', link: '/en/blackbox/how-to/confirm-first-session' },
+      { text: 'Connect a coding agent to Blackbox', link: '/en/blackbox/coding-agent-skills' },
       { text: 'Investigate a session with your coding agent', link: '/en/blackbox/how-to/investigate-with-mcp' },
       { text: 'Share the exact span with a teammate', link: '/en/blackbox/how-to/share-a-span' },
+      { text: 'Generate UI tests from recorded sessions', link: '/en/ui-testing/from-sessions' },
       { text: 'Check a self-hosted workspace', link: '/en/blackbox/how-to/verify-self-hosting' },
     ],
   },
@@ -394,10 +386,8 @@ const agentQaSidebarEn = [
     text: 'Instrument your app',
     items: [
       { text: 'Choose an instrumentation method', link: '/en/blackbox/instrumentation/' },
-      { text: 'Session IDs and payloads', link: '/en/blackbox/instrumentation/session-attributes' },
-      { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/en/blackbox/instrumentation/obi' },
       {
-        text: 'Language guides',
+        text: 'OpenTelemetry SDKs and auto-instrumentation',
         collapsed: true,
         items: [
           { text: 'Node.js', link: '/en/blackbox/instrumentation/javascript' },
@@ -412,20 +402,28 @@ const agentQaSidebarEn = [
           { text: 'Ruby', link: '/en/blackbox/instrumentation/ruby' },
           { text: 'Rust', link: '/en/blackbox/instrumentation/rust' },
           { text: 'Swift', link: '/en/blackbox/instrumentation/swift' },
+          { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/en/blackbox/instrumentation/obi' },
         ],
       },
+      {
+        text: 'Softprobe SDKs and integrations',
+        collapsed: true,
+        items: [
+          { text: 'Vercel AI', link: '/en/blackbox/vercel-ai-sdk' },
+          { text: 'LangChain and LangGraph', link: '/en/blackbox/langchain' },
+          { text: 'OpenCode', link: '/en/blackbox/opencode' },
+          { text: 'Pi', link: '/en/blackbox/pi' },
+          { text: 'Browser recording', link: '/en/blackbox/reference/web-record' },
+          { text: 'Node.js tracing SDK', link: '/en/blackbox/reference/tracing' },
+          { text: 'Python tracing SDK', link: '/en/blackbox/reference/softprobe-py' },
+        ],
+      },
+      { text: 'Session IDs and payloads', link: '/en/blackbox/instrumentation/session-attributes' },
     ],
   },
   blackboxQuerySidebar('en'),
   {
-    text: 'Investigate Sessions',
-    items: [
-      { text: 'Blackbox MCP (coding agents)', link: '/en/blackbox/coding-agent-skills' },
-      { text: 'Generate UI tests from sessions', link: '/en/ui-testing/from-sessions' },
-    ],
-  },
-  {
-    text: 'SDK & API reference',
+    text: 'Softprobe SDK reference',
     items: [
       javascriptSdkSidebar('en'),
       { text: 'Python (softprobe-py)', link: '/en/blackbox/reference/softprobe-py' },
@@ -491,17 +489,6 @@ const agentQaSidebarZh = [
       { text: '配置', link: '/zh/blackbox/configuration' },
       { text: '自托管', link: '/zh/blackbox/self-hosting' },
       { text: '概念', link: '/zh/blackbox/concepts' },
-      { text: '用编码 Agent 排查', link: '/zh/blackbox/coding-agent-skills' },
-      { text: '从录制的会话生成 UI 测试', link: '/zh/ui-testing/from-sessions' },
-    ],
-  },
-  {
-    text: 'AI 与浏览器集成',
-    items: [
-      { text: 'Vercel AI', link: '/zh/blackbox/vercel-ai-sdk' },
-      { text: 'OpenCode', link: '/zh/blackbox/opencode' },
-      { text: 'LangChain', link: '/zh/blackbox/langchain' },
-      { text: '浏览器录制', link: '/zh/blackbox/reference/web-record' },
     ],
   },
   {
@@ -513,8 +500,10 @@ const agentQaSidebarZh = [
       { text: '从应用直接上报 trace', link: '/zh/blackbox/how-to/send-otlp-directly' },
       { text: '通过 OpenTelemetry Collector 上报 trace', link: '/zh/blackbox/how-to/send-otlp-with-collector' },
       { text: '确认应用的首个会话', link: '/zh/blackbox/how-to/confirm-first-session' },
+      { text: '将编码 Agent 连接到 Blackbox', link: '/zh/blackbox/coding-agent-skills' },
       { text: '用编码 Agent 排查会话', link: '/zh/blackbox/how-to/investigate-with-mcp' },
       { text: '将故障 span 分享给同事', link: '/zh/blackbox/how-to/share-a-span' },
+      { text: '从录制的会话生成 UI 测试', link: '/zh/ui-testing/from-sessions' },
       { text: '验证自托管工作区', link: '/zh/blackbox/how-to/verify-self-hosting' },
     ],
   },
@@ -522,10 +511,8 @@ const agentQaSidebarZh = [
     text: '为应用接入埋点',
     items: [
       { text: '选择埋点方式', link: '/zh/blackbox/instrumentation/' },
-      { text: '会话 ID 和消息体', link: '/zh/blackbox/instrumentation/session-attributes' },
-      { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/zh/blackbox/instrumentation/obi' },
       {
-        text: '语言指南',
+        text: 'OpenTelemetry SDK 与自动埋点',
         collapsed: true,
         items: [
           { text: 'Node.js', link: '/zh/blackbox/instrumentation/javascript' },
@@ -540,13 +527,28 @@ const agentQaSidebarZh = [
           { text: 'Ruby', link: '/zh/blackbox/instrumentation/ruby' },
           { text: 'Rust', link: '/zh/blackbox/instrumentation/rust' },
           { text: 'Swift', link: '/zh/blackbox/instrumentation/swift' },
+          { text: 'OpenTelemetry eBPF Instrumentation (OBI)', link: '/zh/blackbox/instrumentation/obi' },
         ],
       },
+      {
+        text: 'Softprobe SDK 与集成',
+        collapsed: true,
+        items: [
+          { text: 'Vercel AI', link: '/zh/blackbox/vercel-ai-sdk' },
+          { text: 'LangChain 与 LangGraph', link: '/zh/blackbox/langchain' },
+          { text: 'OpenCode', link: '/zh/blackbox/opencode' },
+          { text: 'Pi（英文）', link: '/en/blackbox/pi' },
+          { text: '浏览器录制', link: '/zh/blackbox/reference/web-record' },
+          { text: 'Node.js 追踪 SDK', link: '/zh/blackbox/reference/tracing' },
+          { text: 'Python 追踪 SDK（英文）', link: '/en/blackbox/reference/softprobe-py' },
+        ],
+      },
+      { text: '会话 ID 和消息体', link: '/zh/blackbox/instrumentation/session-attributes' },
     ],
   },
   blackboxQuerySidebar('zh'),
   {
-    text: 'SDK 与 API 参考',
+    text: 'Softprobe SDK 参考',
     items: [
       javascriptSdkSidebar('zh'),
     ],

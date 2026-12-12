@@ -76,6 +76,7 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 
 ## 为应用接入埋点 {#instrument-your-app}
 
-[选择埋点方式](/zh/blackbox/instrumentation/)，查看 AI 框架、浏览器、各语言 SDK、自动埋点和 OBI 的接入方法。
+- **[使用 OpenTelemetry](/zh/blackbox/instrumentation/#use-opentelemetry)。** 沿用已有 SDK 或 Collector，也可以从对应语言的官方 SDK 或自动埋点开始。
+- **[使用 Softprobe SDK 或集成](/zh/blackbox/instrumentation/#browser-and-ai-frameworks)。** 接入浏览器回放和 AI 框架采集，或记录自定义 Agent 与模型观测。
 
-应用已完成埋点？可以[直接上报 OTLP](/zh/blackbox/how-to/send-otlp-directly)，也可以[通过 Collector 转发](/zh/blackbox/how-to/send-otlp-with-collector)。
+两种方式都通过 OTLP 向 Blackbox 发送数据，可在同一个应用中组合使用。

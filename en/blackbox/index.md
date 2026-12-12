@@ -55,13 +55,14 @@ A DuckLake client reads the catalog and queries the existing Parquet files in pl
 
 ## Instrument your app {#instrument-your-app}
 
-[Choose an instrumentation method](/en/blackbox/instrumentation/) for your AI framework, browser, language SDK, automatic instrumentation, or OBI. Each path shows how to get your first session into Explorer.
+- **[Use OpenTelemetry](/en/blackbox/instrumentation/#use-opentelemetry).** Keep your existing SDK or Collector, or start with the official SDK or automatic instrumentation for your language.
+- **[Use a Softprobe SDK or integration](/en/blackbox/instrumentation/#browser-and-ai-frameworks).** Add browser replay, AI framework capture, or custom agent and model observations.
 
-Already instrumented? [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) or [forward with a Collector](/en/blackbox/how-to/send-otlp-with-collector).
+Both send data to Blackbox over OTLP. You can mix the two across your stack.
 
-## Investigate Sessions
+## How-tos {#investigate-sessions}
 
-After your app sends telemetry, connect [Blackbox MCP](/en/blackbox/coding-agent-skills) in Claude Code, Codex, Cursor, OpenCode, or Antigravity to query Sessions, spans, and traces over OAuth. You can also [generate UI tests from recorded sessions](/en/ui-testing/from-sessions) in `@playwright/test` or `e2e` and verify backend outbound HTTP calls in CI.
+After your app sends telemetry, [investigate a session with your coding agent](/en/blackbox/how-to/investigate-with-mcp) or [generate UI tests from recorded sessions](/en/ui-testing/from-sessions). See [all Blackbox how-tos](/en/blackbox/workflows).
 
 ## Label sessions
 
