@@ -4,6 +4,8 @@ title: "@softprobe/e2e"
 
 # `@softprobe/e2e`
 
+> 本参考供已有集成查阅。当前 Blackbox 浏览器采集与回放请参阅[浏览器 SDK 指南](/zh/blackbox/reference/web-record)。
+
 面向 Node.js 22.13 及以上环境的 `@playwright/test`、Web `e2e` 与移动端 `@softprobe/e2e/mobile` 全栈 UI 测试 SDK。通过 W3C `traceparent` 与 `baggage` 请求头关联客户端请求，并借助 `BlackboxSink` 断言后端发出的下游 `CLIENT` HTTP 调用。完整用法见 [Softprobe UI 测试](/zh/ui-testing/)、[如何从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)与[如何测试 iOS 与 Android 应用](/zh/ui-testing/mobile)。
 
 ```bash

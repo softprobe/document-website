@@ -454,8 +454,6 @@ const uiTestingSidebarEn = [
   {
     text: 'SDK reference',
     items: [
-      { text: '@softprobe/e2e', link: '/en/blackbox/reference/e2e' },
-      { text: '@softprobe/react-native', link: '/en/blackbox/reference/react-native' },
       { text: '@softprobe/web-record', link: '/en/blackbox/reference/web-record' },
     ],
   },
@@ -502,8 +500,6 @@ const uiTestingSidebarZh = [
   {
     text: 'SDK 参考',
     items: [
-      { text: '@softprobe/e2e', link: '/zh/blackbox/reference/e2e' },
-      { text: '@softprobe/react-native', link: '/zh/blackbox/reference/react-native' },
       { text: '@softprobe/web-record', link: '/zh/blackbox/reference/web-record' },
     ],
   },
