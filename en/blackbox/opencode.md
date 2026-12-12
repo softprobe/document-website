@@ -6,10 +6,10 @@ title: OpenCode
 
 Install Softprobe Blackbox for [OpenCode](https://opencode.ai) with the `@softprobe/opencode-plugin` package. Prefer the **copy/paste prompt** from Explorer ([Quick start](/en/blackbox/getting-started)); this page is the full reference. That prompt tells the coding agent to complete the config steps directly and to fetch docs or inspect packages/binaries only when stuck.
 
-This setup was verified with OpenCode 1.19.6 and `@softprobe/opencode-plugin` 0.2.12. OpenCode V1 loads plugins in two ways: **npm packages** listed in config, or **local files** under a plugins directory. Softprobe uses the npm path. See OpenCode’s docs:
+This setup was verified with OpenCode 1.19.6 and `@softprobe/opencode-plugin` 0.2.12. OpenCode V1 loads npm packages listed in config and local files in plugin directories. Softprobe uses the npm installation.
 
-- [Config](https://opencode.ai/v1/docs/config/) — `opencode.json` / `opencode.jsonc`, merge order, locations
-- [Plugins](https://opencode.ai/v1/docs/plugins/) — npm `plugin` field, Bun install on startup, local plugin dirs
+- Find config locations and merge order in the [OpenCode V1 config guide](https://opencode.ai/v1/docs/config/).
+- Find the npm `plugin` field and local plugin directories in the [OpenCode V1 plugin guide](https://opencode.ai/v1/docs/plugins/).
 
 ## 1. Enable the plugin
 
@@ -100,8 +100,8 @@ Sessions ingest into the workspace authenticated by the Workspace Ingestion Key;
 |---------|--------|
 | No Sessions appear | Plugin listed in `opencode.json` / `opencode.jsonc`, `experimental.openTelemetry` true, you restarted OpenCode, then `opencode run "What is 1+2?"` or one real chat turn |
 | Auth / ingest errors | `ingestionKey` is current and the OTLP trace endpoint targets the intended environment |
-| Wrong OpenCode config file | Edit the file you already use (`opencode.json` or `opencode.jsonc` under project or `~/.config/opencode`); see [OpenCode config](https://opencode.ai/v1/docs/config/) |
-| Wrong Softprobe credentials path | Confirm `~/.config/opencode/opencode-softprobe.json` (or `OPENCODE_CONFIG_DIR`); explicit fields in the file override environment values |
+| Wrong OpenCode config file | Edit your existing `opencode.json` or `opencode.jsonc` in the project or under `~/.config/opencode`. [OpenCode V1 config guide](https://opencode.ai/v1/docs/config/) |
+| Wrong Softprobe credentials path | Check for `opencode-softprobe.json` under `~/.config/opencode` or your `OPENCODE_CONFIG_DIR`. Explicit fields in the file override environment values. |
 | Partial traces | Ensure the process stays alive long enough to flush; serverless/short-lived hosts may need an explicit flush |
 
 Package source: [`@softprobe/opencode-plugin`](https://www.npmjs.com/package/@softprobe/opencode-plugin).
