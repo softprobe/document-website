@@ -6,12 +6,21 @@ title: 用 Trino 查询会话
 
 通过[兼容的 Iceberg Catalog](/zh/blackbox/query/iceberg) 读取 DuckLake 仓库的原始文件。已验证的配置使用 Trino 484 和 DuckIceLake，连接现有的 PostgreSQL DuckLake Catalog 和 S3 仓库。为桥接服务配置 [Trino Iceberg Connector](https://trino.io/docs/484/connector/iceberg.html)，并授予查询引擎对仓库路径的只读权限。
 
-在查询中使用 Trino 配置的 Catalog 和命名空间，以及 Explorer 中的会话 ID。
+使用 Trino 配置的 Catalog 和命名空间，先查询桥接服务为该表发布的源快照。
 
 ```sql
-SELECT trace_id, span_id, service_name, http_response_status_code, timestamp,
-       http_request_body, http_response_body, "$path" AS source_file
-FROM iceberg.telemetry.traces
+SELECT value AS ducklake_snapshot
+FROM iceberg.telemetry."traces$properties"
+WHERE key = 'ducklake.snapshot-id';
+```
+
+在会话查询中，将 `57` 换成返回的快照 ID，并填写 Explorer 中的会话 ID。
+
+```sql
+SELECT trace_id, span_id, service_name, http_response_status_code,
+       http_request_body, http_response_body, "$path" AS source_file,
+       CAST("timestamp" AS varchar) AS recorded_at
+FROM iceberg.telemetry.traces FOR VERSION AS OF BIGINT '57'
 WHERE session_id = 'SESSION_ID'
 ORDER BY trace_id, span_id;
 ```
