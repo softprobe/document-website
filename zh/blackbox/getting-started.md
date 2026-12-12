@@ -14,8 +14,8 @@ title: 快速开始
 
 ## 在本机运行 {#run-on-your-machine}
 
-1. 登录 GitHub，从 [Blackbox CI](https://github.com/softprobe/blackbox/actions/workflows/ci.yml) 的一次成功的 `main` 运行中下载 `blackbox-linux-amd64` 产物。[Blackbox Releases](https://github.com/softprobe/blackbox/releases) 提供带版本号的构建。
-2. 解压 `blackbox-linux-amd64.tar.gz`，在解压目录运行以下命令。保留 `bin/` 和 `lib/` 的目录结构。首次启动会通过 HTTPS 下载 DuckDB 扩展。
+1. 从 [Blackbox Releases](https://github.com/softprobe/blackbox/releases) 下载适用于你的 Linux 或 macOS 架构的压缩包和校验和。如需候选版，请登录 GitHub，从成功的[原生发布演练](https://github.com/softprobe/blackbox/actions/workflows/release.yml?query=branch%3Afeat%2Frc)下载构建产物。
+2. 核对校验和，解压压缩包，在解压目录运行以下命令。保留 `bin/` 和 `lib/` 的目录结构。包含 `lib/duckdb-core/` 的压缩包可离线启动、接收本机 OTLP 数据并查询已存储的数据。较早的 CI 压缩包首次启动时会下载扩展。
 
    ```bash
    ./bin/blackbox up
