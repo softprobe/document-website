@@ -4,26 +4,39 @@ title: Query sessions with Hive
 
 # Query sessions with Hive
 
-Hive can read compatible Iceberg tables in place. The Hive `4.2.1` storage handler rejects the `timestamp_ns` fields in the Blackbox demo schema during schema conversion. This applies even when the query selects only trace IDs, statuses, or bodies. [Hive Iceberg schema conversion](https://github.com/apache/hive/blob/rel/release-4.2.1/iceberg/iceberg-catalog/src/main/java/org/apache/iceberg/hive/HiveSchemaUtil.java#L358).
+Hive 4.2.1 verified the original Blackbox files with a scalar Iceberg schema and Parquet Java 1.18.2 first on the Hive classpath. The bundled reader fails on the original Parquet footer. The Hive Iceberg storage handler also rejects the full schema's `timestamp_ns` column. Use DuckDB or Trino for typed nanosecond time filters. [DuckDB](./duckdb.md) · [Trino](./trino.md)
 
-Hive 4.2.1 registered a scalar projection of the same snapshot. Its bundled Parquet 1.15.2 reader then failed while parsing the original file footer, even with vectorized reading disabled. Use [DuckDB](./duckdb.md) to query this Blackbox schema directly. [Hive reader compatibility](https://github.com/softprobe/dev/issues/609)
+## Register the original files
 
-If a compatible table is already registered in the Hive Metastore, use its database and table name. For an existing compatible HadoopTables table, the Iceberg storage handler can register a Hive table over the existing metadata. Use the table root location that contains the Iceberg `metadata` directory. Give Hive read access to the original metadata and data files. [Hive external table registration](https://iceberg.apache.org/docs/latest/hive/#path-based-hadoop-tables).
+Generate a scalar HadoopTables overlay from the existing unpartitioned Iceberg v2 snapshot and use the same original manifests and objects. The verified Docker example prepends the released Parquet reader. Give Hive read access to the existing object paths and to the projected metadata on the host. [Run the Hive example](https://github.com/softprobe/blackbox/tree/feat/rc/examples/iceberg#read-scalar-session-data-with-hive)
+
+In Hive, use a table location that contains the overlay's `metadata` directory. For a local HiveServer2 run, use the non-vectorized reader with local MapReduce.
 
 ```sql
+SET hive.vectorized.execution.enabled=false;
+SET hive.execution.engine=mr;
+SET mapreduce.framework.name=local;
+SET hive.exec.mode.local.auto=true;
+
 CREATE EXTERNAL TABLE telemetry.traces
 STORED BY 'org.apache.iceberg.mr.hive.HiveIcebergStorageHandler'
-LOCATION 's3a://example-warehouse/telemetry/traces'
+LOCATION 'file:///tmp/hive-traces'
 TBLPROPERTIES ('iceberg.catalog' = 'location_based_table',
                'external.table.purge' = 'false');
 ```
 
-Replace the example table and `session-123` with your table name and the session ID from Explorer.
+## Verify the session
+
+Replace the table name and session ID with the ones from your workspace.
 
 ```sql
 SELECT trace_id, span_id, service_name, http_request_path,
        http_response_status_code, http_request_body, http_response_body
 FROM telemetry.traces
-WHERE session_id = 'session-123'
-LIMIT 20;
+WHERE session_id = '12345678-1234-1234-1234-123456789abc'
+ORDER BY trace_id, span_id;
+
+SELECT file_path FROM telemetry.traces.files;
 ```
+
+At source snapshot 57, the verifier matched 71 Travel OTA spans and 14 HTTP body pairs with direct read-only DuckLake. The Hive Iceberg files table matched all six original snapshot paths.
