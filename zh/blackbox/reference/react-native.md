@@ -4,6 +4,8 @@ title: "@softprobe/react-native"
 
 # `@softprobe/react-native`
 
+> 本参考供已有集成查阅。当前 Blackbox 浏览器采集与回放请参阅[浏览器 SDK 指南](/zh/blackbox/reference/web-record)。
+
 基于 `@opentelemetry/api` 与 `@opentelemetry/sdk-trace-base` 的 React Native 及 Expo 扩展包。自动在 span 上写入 `sp.session.id` 与 `session.id`，在 `fetch` 请求上透传 W3C `traceparent` 与 `baggage`（`sp.session.id`），并导出带敏感槽位脱敏的 `softprobe.ui.action`（`sp-ui-action-1`，`captureSource: "otel_sdk"`）span。接入步骤见[如何测试 iOS 与 Android 应用](/zh/ui-testing/mobile#path-2-react-native)。
 
 ```bash
