@@ -43,6 +43,8 @@ span?.setAttribute("http.response.body", responseJson);
 
 安装 `@opentelemetry/api` 和 `@opentelemetry/auto-instrumentations-node`，在应用之前加载注册模块。使用上面的代码为已埋点的请求处理函数标记当前服务端 span。 [官方配置指南](https://opentelemetry.io/docs/zero-code/js/)
 
+根据服务加载模块的方式选择启动命令。服务使用 ESM 导入时，即使由 CommonJS 入口启动，也应使用 ESM 加载器。demo-ota v3.0.0 的 Vercel AI 服务使用 ESM。在 agent 包目录中执行下方 ESM 命令时，请将入口改为 `server.mjs`。
+
 ::: code-group
 
 ```bash [CommonJS]
@@ -56,5 +58,7 @@ node --experimental-loader=@opentelemetry/instrumentation/hook.mjs \
 ```
 
 :::
+
+预加载会采集受支持的 HTTP 和库调用 span。要附加应用自身的会话 ID 或已获准采集的 HTTP 请求体和响应体，请使用上方的处理函数代码。要采集模型输入、输出和工具调用，请按 [Vercel AI 集成指南](/zh/blackbox/vercel-ai-sdk) 配置。
 
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。
