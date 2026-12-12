@@ -4,16 +4,47 @@ title: 用 Spark 查询会话
 
 # 用 Spark 查询会话
 
-使用[限定范围的 Travel OTA 会话导出](/zh/blackbox/query/export-parquet)，在 Spark 中读取录制的 span。[MotherDuck DuckLake Spark Connector](https://github.com/motherduckdb/ducklake-spark#limitations)目前仅支持写入。
+通过 Spark JDBC Reader 和 DuckDB 查询现有的 DuckLake Catalog。DuckDB 以只读方式读取仓库的原始文件，Spark 接收限定范围的查询结果。已在 Spark 4.1.4、DuckDB JDBC 2.0.1.0、PostgreSQL Catalog 和 S3 存储上验证此路径。
 
-确保 Spark driver 和 executor 均能访问导出的 `travel-session.parquet`。在 Spark SQL 中替换文件路径后运行：
+准备一份本地 SQL 初始化文件，加载扩展、配置存储只读权限，并将 [Catalog 接入为 `blackbox`](/zh/blackbox/query/duckdb#connect-to-a-postgresql-catalog)。如果文件含凭据，请仅允许当前用户读取，并确保运行本机 Spark 示例的进程可访问该文件。
 
-```sql
-SELECT trace_id, span_id, service_name, http_request_path, http_response_status_code
-FROM parquet.`/absolute/path/to/travel-session.parquet`
-ORDER BY start_ns, trace_id, span_id;
+将以下代码保存为 `query-session.py`，将初始化文件路径、表所属 Schema、源快照 ID、会话 ID 和 UTC 时间范围替换为工作区中的实际值。
+
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("Blackbox session query").getOrCreate()
+
+sql = """
+SELECT trace_id, span_id, parent_span_id, service_name, http_request_path,
+       http_response_status_code, http_request_body, http_response_body,
+       epoch_ns(timestamp) AS timestamp_ns, filename AS source_file
+FROM blackbox.telemetry.traces AT (VERSION => 57)
+WHERE session_id = 'SESSION_ID'
+  AND timestamp >= TIMESTAMPTZ 'FROM_UTC'::TIMESTAMP_NS
+  AND timestamp < TIMESTAMPTZ 'TO_UTC'::TIMESTAMP_NS
+"""
+result = (
+    spark.read.format("jdbc")
+    .option("driver", "org.duckdb.DuckDBDriver")
+    .option("url", "jdbc:duckdb:;session_init_sql_file=/absolute/path/read-only.sql")
+    .option("query", sql)
+    .option("TimeZone", "UTC")
+    .load()
+    .orderBy("trace_id", "span_id")
+)
+result.show(truncate=False)
+spark.stop()
 ```
 
-在 Explorer 中核对航班搜索、订座、支付及出票 span 的 trace ID 和 REST 路径。需要查询更新的数据时重新导出。[Spark Parquet 文件](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)
+使用匹配的 JDBC Driver 运行示例：
 
-如果工作区通过兼容的 [Iceberg Catalog](/zh/blackbox/query/iceberg)发布表，可[配置 Spark 连接 Catalog](https://iceberg.apache.org/docs/latest/spark-configuration/)，再按会话 ID 查询注册的 trace 表。
+```sh
+spark-submit --master 'local[2]' --packages org.duckdb:duckdb_jdbc:2.0.1.0 query-session.py
+```
+
+在 DuckDB 中查询同一快照，核对 span ID 和消息体。对于已写入数据文件的行，`source_file` 列显示对应的原始仓库对象。
+
+## 确认 Connector 兼容性
+
+MotherDuck Spark Connector 支持写入 DuckLake。Spark 4.0.1 和 4.1.4 配合 Iceberg 1.12.0，在为 Blackbox trace 表生成查询计划时会拒绝 Iceberg 的 `timestamp_ns` 类型。可通过上述 Spark JDBC 路径读取该表。[MotherDuck Connector 支持范围](https://github.com/motherduckdb/ducklake-spark#limitations) · [Iceberg Spark 类型](https://iceberg.apache.org/docs/latest/spark-writes/)

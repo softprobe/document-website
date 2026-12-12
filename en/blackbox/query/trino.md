@@ -4,33 +4,20 @@ title: Query sessions with Trino
 
 # Query sessions with Trino
 
-Query live data through a compatible catalog, or read a [bounded Parquet export](/en/blackbox/query/export-parquet) of the Travel OTA session.
+Read the original DuckLake warehouse files using a [compatible Iceberg catalog](/en/blackbox/query/iceberg). The verified setup uses Trino 484 and DuckIceLake over an existing PostgreSQL DuckLake catalog and S3 warehouse. Configure the [Trino Iceberg connector](https://trino.io/docs/484/connector/iceberg.html) for the bridge and grant read-only access to the warehouse path.
 
-Install a Trino DuckLake connector that supports your Trino version, DuckLake catalog version, and table schema. Configure its catalog connection and storage access for the workspace. Use the catalog name from your Trino configuration in the query.
-
-Replace `ducklake.main.traces` with the registered table name for your workspace. Replace `session-123` with a session ID from Explorer.
+In the query, use the catalog and namespace from your Trino configuration. Set the session ID from Explorer.
 
 ```sql
-SELECT trace_id, span_id, service_name, http_response_status_code
-FROM ducklake.main.traces
-WHERE session_id = 'session-123'
-LIMIT 20;
+SELECT trace_id, span_id, service_name, http_response_status_code, timestamp,
+       http_request_body, http_response_body, "$path" AS source_file
+FROM iceberg.telemetry.traces
+WHERE session_id = 'SESSION_ID'
+ORDER BY trace_id, span_id;
 ```
 
-[Trino DuckLake connector setup](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
+Check each `source_file` against `ducklake_list_files` at the source snapshot, as shown in the [Iceberg guide](/en/blackbox/query/iceberg#verify-a-session-and-its-data-file). The reference bridge revision supports locating the session by ID. Apply the UTC window to the returned timestamps when comparing against DuckDB.
 
-If your workspace already [exposes its tables through Iceberg](/en/blackbox/query/iceberg), [configure Trino’s Iceberg catalog](https://trino.io/docs/current/connector/iceberg.html) and use its catalog and namespace in the same query.
+## Check native DuckLake compatibility
 
-## Read a Parquet export
-
-Place the exported file in a storage location available to your Trino cluster. Register that location as an external Parquet table in the Hive catalog with the columns emitted by the export. Use a directory dedicated to this export so the query scans only that file. [Trino Hive connector](https://trino.io/docs/current/connector/hive.html)
-
-Run the following against your registered table:
-
-```sql
-SELECT trace_id, span_id, service_name, http_request_path, http_response_status_code
-FROM hive.telemetry.travel_session
-ORDER BY start_ns, trace_id, span_id;
-```
-
-Compare the ordered span IDs and the search, booking and pay-and-issue paths with Explorer. The export remains fixed until you produce and register a newer copy.
+Choose a native connector only after qualifying the catalog version and table schema. The normal Trino DuckLake 0.5.4 distribution refused the Blackbox DuckLake 1.1 catalog. A build of its experimental 1.1 read-only lane listed the tables but could not read span rows because the metadata page snapshot was unavailable in the owned view. The Iceberg path above was verified against the same warehouse. [Trino DuckLake candidate support](https://github.com/brikk/trino-ducklake/blob/v0.5.4/dev-docs/CATALOG-CANDIDATE.md)

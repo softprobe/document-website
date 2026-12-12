@@ -390,7 +390,6 @@ function blackboxSidebar(locale: DocLocale) {
           ],
         },
         query(label('Connect through Iceberg', '通过 Iceberg 连接'), 'iceberg'),
-        query(label('Export to Parquet', '导出为 Parquet'), 'export-parquet'),
         query(label('Column promotion', '列提升'), 'column-promotion'),
       ],
     },

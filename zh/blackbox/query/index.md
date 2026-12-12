@@ -16,12 +16,10 @@ title: 查询会话
 
 ## 连接外部引擎
 
-Blackbox 将会话数据存为 Parquet 文件，由 DuckLake 管理表与快照。可以直接读取仓库中的表，也可以导出限定范围的快照。
+Blackbox 将会话数据存为 Parquet 文件，由 DuckLake 管理表与快照。通过只读连接原位查询仓库中的现有文件。
 
 - **直连 DuckLake。** 如果引擎有兼容的 DuckLake Connector，请为它配置工作区 Catalog 和仓库访问权限。[DuckDB 指南](/zh/blackbox/query/duckdb)介绍如何连接本机 SQLite Catalog 或自托管 PostgreSQL Catalog。
 - **通过 Iceberg 连接。** 如果引擎支持 Iceberg，可通过 Catalog 集成提供指向现有文件的 Iceberg 元数据。[配置 Iceberg Catalog](/zh/blackbox/query/iceberg)。
-
-- **导出快照。** 用 DuckDB 将[单个会话导出为 Parquet 文件](/zh/blackbox/query/export-parquet)，Spark、DataFusion 等工具可独立读取。需要更新的数据时重新导出。
 
 从下方选择你的引擎，查看连接步骤和会话查询示例。
 

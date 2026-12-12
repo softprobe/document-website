@@ -16,12 +16,11 @@ To follow the examples with the same data, complete the [Travel OTA v3.0.0 journ
 
 ## Connect an external engine
 
-Blackbox stores session data in Parquet, with DuckLake managing the tables and their snapshots. Choose between querying the live table and making a bounded copy.
+Blackbox stores session data in Parquet, with DuckLake managing the tables and their snapshots. Use read-only access to query the existing warehouse files in place.
 
 - **Connect directly to DuckLake.** If your engine has a compatible DuckLake connector, give it access to the workspace catalog and warehouse. [DuckDB](/en/blackbox/query/duckdb) shows how to attach a local SQLite or self-hosted PostgreSQL catalog.
 - **Connect through Iceberg.** If your engine reads Iceberg, use a catalog integration that exposes the Blackbox tables as Iceberg metadata pointing to the existing files. [Configure an Iceberg catalog](/en/blackbox/query/iceberg).
 
-- **Export a snapshot.** Use DuckDB to [export one session to a Parquet file](/en/blackbox/query/export-parquet). Spark, DataFusion, or another Parquet reader can query the file independently of the warehouse. Run a new export to include later data.
 
 Choose your engine below for connection details and a sample session query.
 

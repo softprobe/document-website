@@ -6,7 +6,7 @@ title: Expose Blackbox tables through Iceberg
 
 Connect an Iceberg engine to a catalog that exposes your Blackbox tables. A compatible catalog bridge translates the DuckLake snapshot into Iceberg metadata that points to the Parquet files already in your warehouse. The engine reads those files in place, while DuckLake continues to manage the source tables. [Iceberg REST catalog specification](https://iceberg.apache.org/rest-catalog-spec/)
 
-Use an in-place catalog connection when you want the engine to read warehouse files. The bridge and engine need compatible snapshot and table-feature support. For a portable file with a fixed set of rows, [export one session to Parquet](/en/blackbox/query/export-parquet).
+Check that the bridge and engine support the source snapshot and table features. Give the engine read-only access to the existing warehouse paths.
 
 ## Connect a catalog
 

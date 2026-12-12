@@ -4,31 +4,20 @@ title: 用 Trino 查询会话
 
 # 用 Trino 查询会话
 
-通过兼容的 Catalog 查询仓库数据，或者读取 [Travel OTA 会话的 Parquet 导出](/zh/blackbox/query/export-parquet)。
+通过[兼容的 Iceberg Catalog](/zh/blackbox/query/iceberg) 读取 DuckLake 仓库的原始文件。已验证的配置使用 Trino 484 和 DuckIceLake，连接现有的 PostgreSQL DuckLake Catalog 和 S3 仓库。为桥接服务配置 [Trino Iceberg Connector](https://trino.io/docs/484/connector/iceberg.html)，并授予查询引擎对仓库路径的只读权限。
 
-选择支持你的 Trino 版本、DuckLake Catalog 版本和表 Schema 的 DuckLake Connector。为工作区配置 Catalog 连接和存储访问权限，并在查询中使用 Trino 配置中的 Catalog 名称。
-
-将 `ducklake.main.traces` 换成工作区中已注册的表名，将 `session-123` 换成 Explorer 中的会话 ID。
+在查询中使用 Trino 配置的 Catalog 和命名空间，以及 Explorer 中的会话 ID。
 
 ```sql
-SELECT trace_id, span_id, service_name, http_response_status_code
-FROM ducklake.main.traces
-WHERE session_id = 'session-123'
-LIMIT 20;
+SELECT trace_id, span_id, service_name, http_response_status_code, timestamp,
+       http_request_body, http_response_body, "$path" AS source_file
+FROM iceberg.telemetry.traces
+WHERE session_id = 'SESSION_ID'
+ORDER BY trace_id, span_id;
 ```
 
-[Trino DuckLake Connector 配置](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
+按 [Iceberg 指南](/zh/blackbox/query/iceberg) 中的方法，用源快照的 `ducklake_list_files` 核对每个 `source_file`。参考配置中的桥接版本可按会话 ID 查询。在与 DuckDB 比对时，按 UTC 时间范围筛选返回的时间戳。
 
-如果工作区已经[通过 Iceberg 提供表](/zh/blackbox/query/iceberg)，可以[配置 Trino 的 Iceberg Catalog](https://trino.io/docs/current/connector/iceberg.html)，并在同一查询中使用对应的 Catalog 和命名空间。
+## 确认原生 DuckLake Connector 兼容性
 
-## 读取 Parquet 导出
-
-将导出文件放入 Trino 集群可访问的存储位置。在 Hive Catalog 中，以导出文件的列注册外部 Parquet 表。为此次导出使用单独的目录，使查询只扫描该文件。[Trino Hive Connector](https://trino.io/docs/current/connector/hive.html)
-
-```sql
-SELECT trace_id, span_id, service_name, http_request_path, http_response_status_code
-FROM hive.telemetry.travel_session
-ORDER BY start_ns, trace_id, span_id;
-```
-
-在 Explorer 中核对各阶段的 trace ID 和 REST 路径。如需更新的数据，请重新导出并注册新文件。
+使用原生 Connector 前，请先验证 Catalog 版本和表结构。Trino DuckLake 0.5.4 常规版本无法打开 Blackbox 的 DuckLake 1.1 Catalog。其 1.1 实验性只读构建可以列出表，但读取 span 时因所用视图无法访问元数据页快照而失败。上述 Iceberg 路径已在同一个仓库上验证。[Trino DuckLake 实验构建支持范围](https://github.com/brikk/trino-ducklake/blob/v0.5.4/dev-docs/CATALOG-CANDIDATE.md)
