@@ -8,18 +8,18 @@ title: 用列提升加速查询
 
 TheLake 的基准测试覆盖三种负载规模。使用提升后的工作流列进行分组，查询速度提升了**约 3 到 6 倍**。[列提升基准测试](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#2-workspace-column-promotion-promoted-vs-variant-sql--sml-read-scaling)
 
-## 提升订单 ID
+## 提升演示预订 ID
 
-1. 采集一条包含 `order.id` 的结账 span，例如值为 `order-123`。选择目标 span 上已存在的属性。[添加 span 属性](/zh/blackbox/instrumentation/session-attributes)
-2. 如果[自托管 Blackbox](/zh/blackbox/self-hosting) 使用 PostgreSQL Catalog，请打开 `traces` 表当前生效的提升清单。如果部署使用内置 trace 列，以 [Blackbox 默认清单](https://github.com/softprobe/blackbox/blob/main/config/softprobe-promotion.yaml)为起点。将下面的条目添加到 `columns` 下，保留该表已有的其他列，并将完整清单保存为 `promotion.yaml`。
+1. 在使用 PostgreSQL Catalog 的隔离自托管工作区中，完成一次 [Travel OTA 预订](/zh/blackbox/end-to-end-session-tracing)并打开对应的结账 span。记录会话 ID，以及预订、订单查询或付款出票的 JSON 响应中的 `bookingId`。
+2. 在当前生效的 `traces` 提升清单的 `columns` 下添加以下条目，并保留该表的其他条目。如果部署使用内置列，可从 [Blackbox 默认清单](https://github.com/softprobe/blackbox/blob/main/config/softprobe-promotion.yaml)开始。将完整清单保存为 `promotion.yaml`。
 
 ```yaml
   - name: order_id
     type: string
     nullable: true
     source:
-      from: attribute
-      key: order.id
+      from: http_response_body
+      json_path: $.bookingId
 ```
 
 ## 应用配置并查询
@@ -34,16 +34,28 @@ jq -n --rawfile manifestYaml promotion.yaml '{manifestYaml: $manifestYaml}' \
       --data-binary @-
 ```
 
-返回 `applied: true` 后，再发送一条带有 `order.id` 的 span。打开 [Explorer SQL](/zh/blackbox/query/explorer#run-sql-in-explorer)，通过专用列查询。
+返回 `applied: true` 后，完成第二次预订。用实际会话 ID 和预订 ID 替换 `NEW_SESSION_ID` 和 `NEW_BOOKING_ID`，然后在 [Explorer SQL](/zh/blackbox/query/explorer#run-sql-in-explorer)中运行以下查询。结果会包含携带该预订 ID 的响应。
 
 ```sql
-SELECT session_id, trace_id, span_id, timestamp
+SELECT session_id, trace_id, span_id, order_id
 FROM traces
-WHERE order_id = 'order-123'
-  AND timestamp >= CAST((now() AT TIME ZONE 'UTC') - INTERVAL 24 HOUR AS TIMESTAMP_NS)
-  AND timestamp < CAST(now() AT TIME ZONE 'UTC' AS TIMESTAMP_NS)
-ORDER BY timestamp DESC
-LIMIT 20;
+WHERE session_id = 'NEW_SESSION_ID' AND order_id = 'NEW_BOOKING_ID'
+ORDER BY trace_id, span_id;
 ```
 
-如果查询涵盖列提升之前采集的数据，可用 `COALESCE(order_id, CAST(attributes['order.id'] AS VARCHAR))` 回退到原始属性。[提升清单与应用 API](https://github.com/softprobe/thelake/blob/main/docs/how-to/promotion.md)
+查询提升前写入的行时，可从原始响应中读取预订 ID。将 `OLD_SESSION_ID` 和 `NEW_SESSION_ID` 替换为两次会话的 ID。旧行的 `order_id` 为 NULL，`booking_id` 仍会返回预订 ID。
+
+```sql
+WITH bookings AS (
+  SELECT session_id, trace_id, span_id, order_id,
+         COALESCE(order_id, json_extract_string(
+           TRY_CAST(http_response_body AS JSON), '$.bookingId'
+         )) AS booking_id
+  FROM traces
+  WHERE session_id IN ('OLD_SESSION_ID', 'NEW_SESSION_ID')
+)
+SELECT * FROM bookings WHERE booking_id IS NOT NULL
+ORDER BY session_id, trace_id, span_id;
+```
+
+[提升清单与应用 API](https://github.com/softprobe/thelake/blob/main/docs/how-to/promotion.md)

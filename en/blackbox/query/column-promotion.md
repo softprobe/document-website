@@ -8,18 +8,18 @@ Promote attributes you filter or group by often into typed columns. For example,
 
 In TheLake’s benchmark, grouping by a promoted workflow column ran **about 3× to 6× faster** across three workload sizes. [Column promotion benchmark](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#2-workspace-column-promotion-promoted-vs-variant-sql--sml-read-scaling)
 
-## Promote an order ID
+## Promote the demo booking ID
 
-1. Capture a checkout span with an `order.id` attribute, such as `order-123`. Pick a key that already appears on the spans you want to query. [Add span attributes](/en/blackbox/instrumentation/session-attributes)
-2. For a [self-hosted Blackbox server](/en/blackbox/self-hosting) with a PostgreSQL catalog, start with the active promotion manifest for your `traces` table. Blackbox’s [default manifest](https://github.com/softprobe/blackbox/blob/main/config/softprobe-promotion.yaml) is the starting point for a deployment using its built-in trace columns. Add the entry below under `columns` and keep the other entries for that table. Save the complete manifest as `promotion.yaml`.
+1. Complete a [Travel OTA booking](/en/blackbox/end-to-end-session-tracing) and open its checkout spans in an isolated, self-hosted workspace with a PostgreSQL catalog. Record the session ID and the `bookingId` from a captured JSON response for booking, order lookup, or pay and issue.
+2. Add this entry under `columns` in the active `traces` promotion manifest. Keep the other entries for that table. For a deployment using the built-in columns, start with the [Blackbox default manifest](https://github.com/softprobe/blackbox/blob/main/config/softprobe-promotion.yaml). Save the complete manifest as `promotion.yaml`.
 
 ```yaml
   - name: order_id
     type: string
     nullable: true
     source:
-      from: attribute
-      key: order.id
+      from: http_response_body
+      json_path: $.bookingId
 ```
 
 ## Apply and query the column
@@ -34,16 +34,28 @@ jq -n --rawfile manifestYaml promotion.yaml '{manifestYaml: $manifestYaml}' \
       --data-binary @-
 ```
 
-After the response reports `applied: true`, send a new span with `order.id`. In [Explorer SQL](/en/blackbox/query/explorer#run-sql-in-explorer), query the promoted column.
+After the response reports `applied: true`, complete a second booking. Replace `NEW_SESSION_ID` and `NEW_BOOKING_ID` with the observed values, then run this query in [Explorer SQL](/en/blackbox/query/explorer#run-sql-in-explorer). The results include the captured responses that carry that booking ID.
 
 ```sql
-SELECT session_id, trace_id, span_id, timestamp
+SELECT session_id, trace_id, span_id, order_id
 FROM traces
-WHERE order_id = 'order-123'
-  AND timestamp >= CAST((now() AT TIME ZONE 'UTC') - INTERVAL 24 HOUR AS TIMESTAMP_NS)
-  AND timestamp < CAST(now() AT TIME ZONE 'UTC' AS TIMESTAMP_NS)
-ORDER BY timestamp DESC
-LIMIT 20;
+WHERE session_id = 'NEW_SESSION_ID' AND order_id = 'NEW_BOOKING_ID'
+ORDER BY trace_id, span_id;
 ```
 
-For a query that includes rows captured before promotion, use the original attribute as a fallback with `COALESCE(order_id, CAST(attributes['order.id'] AS VARCHAR))`. [Promotion manifest and apply API](https://github.com/softprobe/thelake/blob/main/docs/how-to/promotion.md)
+Use the original response as a fallback for rows captured before promotion. Replace `OLD_SESSION_ID` and `NEW_SESSION_ID` with the two session IDs. Earlier rows have a null `order_id` but still return the booking ID in `booking_id`.
+
+```sql
+WITH bookings AS (
+  SELECT session_id, trace_id, span_id, order_id,
+         COALESCE(order_id, json_extract_string(
+           TRY_CAST(http_response_body AS JSON), '$.bookingId'
+         )) AS booking_id
+  FROM traces
+  WHERE session_id IN ('OLD_SESSION_ID', 'NEW_SESSION_ID')
+)
+SELECT * FROM bookings WHERE booking_id IS NOT NULL
+ORDER BY session_id, trace_id, span_id;
+```
+
+[Promotion manifest and apply API](https://github.com/softprobe/thelake/blob/main/docs/how-to/promotion.md)
