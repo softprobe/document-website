@@ -84,6 +84,49 @@ Explicit fields in `opencode-softprobe.json` override environment values; enviro
 
 Sessions ingest into the workspace authenticated by the Workspace Ingestion Key; optional `agent.name` (`SOFTPROBE_AGENT_NAME`) or `service.name` populates the discovered agent and service filters automatically.
 
+## Link OpenCode V2 tools to REST spans
+
+This example uses OpenCode CLI and plugin API 2.5.1 with local Softprobe `0.2.12` candidate packages. The registry installation above uses the published OpenCode V1 integration. From the [SDK candidate checkout](https://github.com/softprobe/softprobe-js/tree/e4b7f85ec9d6a9c64f568b52b7fbbf964ee7239a), build and pack both candidates.
+
+```bash
+npm ci
+npm run build -w @softprobe/tracing -w @softprobe/opencode-plugin
+npm pack -w @softprobe/tracing -w @softprobe/opencode-plugin
+```
+
+In the OpenCode tool project, install the local packages together.
+
+```bash
+npm install /path/to/softprobe-js/softprobe-tracing-0.2.12.tgz \
+  /path/to/softprobe-js/softprobe-opencode-plugin-0.2.12.tgz
+```
+
+Add the installed package directory to `plugins` and use the credentials above. [OpenCode V2 plugin loading](https://opencode.ai/docs/build/plugins/)
+
+```json
+{
+  "plugins": ["/path/to/tool-project/node_modules/@softprobe/opencode-plugin"]
+}
+```
+
+When a [registered V2 tool](https://opencode.ai/docs/build/plugins/server/#tools) calls your demo-ota v3.0.0 REST backend, pass its public execution context to the header helper.
+
+```ts
+import { injectOpenCodeToolHeaders } from "@softprobe/opencode-plugin";
+
+async function execute(input, context) {
+  const response = await fetch(new URL("/api/flights/search", travelApiUrl), {
+    method: "POST",
+    headers: injectOpenCodeToolHeaders(context, { "content-type": "application/json" }),
+    body: JSON.stringify(input),
+    signal: context.signal,
+  });
+  return { content: await response.text() };
+}
+```
+
+Drive search, booking, payment and issuance, and order lookup. In the stored session, check each Java REST span's parent against its tool call and inspect both bodies. Check model inputs and outputs, provider-visible reasoning, and the separate ticket-issued event. [Verified V2 trip](https://github.com/softprobe/dev/issues/517#issuecomment-7658327722) · [Java Collector recipe](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2)
+
 ## What is traced
 
 - User turns (`opencode.turn` / agent) with prompt text
