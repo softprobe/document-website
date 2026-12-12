@@ -44,4 +44,6 @@ opentelemetry-bootstrap -a install
 opentelemetry-instrument python app.py
 ```
 
+The launcher captures HTTP and library telemetry. In the demo-ota v3.0.0 Python agent services, the launcher emitted request and HTTPX metadata. The launcher-only demo runs lacked the server span links for approval and payment. Add approved HTTP bodies using the request code above, and use the [Travel OTA agent capture setup](/en/blackbox/end-to-end-session-tracing#build-the-capture-fixes-for-v3-0-0) for model messages and tool results.
+
 Run an app action and [check the session in Explorer](/en/blackbox/how-to/confirm-first-session).
