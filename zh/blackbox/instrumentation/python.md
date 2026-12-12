@@ -21,6 +21,8 @@ title: Python 埋点
 
 如果当前没有 span，请用 `with trace.get_tracer("travel-api").start_as_current_span("review-credit"):` 包裹请求处理函数。
 
+[Travel OTA Python LangGraph 示例](/zh/blackbox/langchain#run-python-openllmetry) 使用标准 HTTP/Protobuf 导出器，并通过 OpenLLMetry 记录模型和工具 Span。按该示例完成搜索、预订、支付授权和出票。
+
 ## 添加会话 ID 和可选消息体
 
 在请求中取得应用的会话或对话 ID 后，给 span 添加属性。如果是自己创建的 span，请在它结束前设置。可选消息体属性仅用于应用已采集且允许保留的内容。[会话和消息体格式](/zh/blackbox/instrumentation/session-attributes)
@@ -43,5 +45,7 @@ span.set_attribute("http.response.body", response_json)
 opentelemetry-bootstrap -a install
 opentelemetry-instrument python app.py
 ```
+
+启动器会采集 HTTP 和库调用遥测。在 demo-ota v3.0.0 的 Python Agent 服务中，启动器采集到了请求和 HTTPX 元数据。仅使用启动器的演示运行缺少审核和支付的服务端 span 关联。使用上面的处理函数代码附加已获准采集的 HTTP 消息体，使用 [Travel OTA Agent 采集配置](/zh/blackbox/end-to-end-session-tracing#build-the-capture-fixes-for-v3-0-0)采集模型消息和工具结果。
 
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。

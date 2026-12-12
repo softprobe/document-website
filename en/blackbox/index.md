@@ -46,7 +46,7 @@ S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. 
 ## Start here
 
 1. **[Quick start](/en/blackbox/getting-started).** Start the Blackbox executable on your machine or connect your app to Managed Cloud.
-2. **[Start with a coding agent](/en/ui-testing/agent-quickstart).** Pick a one-sentence prompt by task (UI testing, API tracing, or AI agent observability).
+2. **[Connect a coding agent](/en/blackbox/coding-agent-skills).** Find a session and follow its spans and payloads.
 3. **[Blackbox how-tos](/en/blackbox/workflows).** Follow a failed request from first capture to investigation and sharing.
 4. **[Self-host Blackbox](/en/blackbox/self-hosting).** Run Blackbox on Kubernetes, on a server, or with Docker Compose.
 5. **[End-to-end session tracing with payloads](/en/blackbox/end-to-end-session-tracing).** Run the pre-instrumented single-container Travel OTA demo (`vercel-ai-blackbox`, `langgraph-py-blackbox`, or `google-adk-py-blackbox`) in one `docker run` command.
@@ -61,7 +61,7 @@ Both send data to Blackbox over OTLP. You can mix the two across your stack.
 
 ## How-tos {#investigate-sessions}
 
-After your app sends telemetry, [investigate a session with your coding agent](/en/blackbox/how-to/investigate-with-mcp) or [generate UI tests from recorded sessions](/en/ui-testing/from-sessions). See [all Blackbox how-tos](/en/blackbox/workflows).
+After your app sends telemetry, [investigate a session with your coding agent](/en/blackbox/how-to/investigate-with-mcp). See [all Blackbox how-tos](/en/blackbox/workflows).
 
 ## Label sessions
 
@@ -77,6 +77,5 @@ Use [Explorer’s SQL page](/en/blackbox/query/explorer#run-sql-in-explorer) to 
 
 | Product | Use when |
 |---------|----------|
-| **[UI Testing](/en/ui-testing/)** | You want repeatable `@playwright/test` or zero-LLM `e2e` browser tests generated from recorded sessions or plain English. |
 | **[Lisa](/en/lisa/)** | You want an AI QA agent to evaluate sessions against owner-approved policies. |
 | **[Arex](/en/arex/)** | You run Java record and replay regression tests with the JVM agent. |

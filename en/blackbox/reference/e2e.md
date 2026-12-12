@@ -4,10 +4,12 @@ title: "@softprobe/e2e"
 
 # `@softprobe/e2e`
 
+> Reference for existing integrations using [version 0.2.12](https://www.npmjs.com/package/@softprobe/e2e/v/0.2.12). For current Blackbox browser capture and replay, follow the [browser SDK guide](/en/blackbox/reference/web-record).
+
 Full-stack UI testing SDK for `@playwright/test`, web `e2e`, and mobile `@softprobe/e2e/mobile` on Node.js 22.13 or newer. Correlates client requests through W3C `traceparent` and `baggage` headers and asserts outgoing backend `CLIENT` HTTP calls through `BlackboxSink`. For workflow steps, see [Softprobe UI Testing](/en/ui-testing/), [How to generate UI tests from recorded sessions](/en/ui-testing/from-sessions), and [How to test iOS and Android apps](/en/ui-testing/mobile).
 
 ```bash
-npm install -D @softprobe/e2e @playwright/test
+npm install -D @softprobe/e2e@0.2.12 @playwright/test
 ```
 
 For web `e2e` suites, also install `e2e@0.24.0`, `@e2e-dev/web@0.16.1`, and `zod`. For iOS and Android suites, install `e2e@0.24.0`, `@e2e-dev/mobile@0.12.8`, and `zod`.
@@ -25,15 +27,17 @@ Extends `@e2e-dev/web` `WebOptions`:
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `sink` | `SoftprobeSinkConfig` | Resolved from options and env | Explicit Blackbox sink `{ kind: "blackbox", endpoint, token?, workspaceId?, explorerUrl? }` |
+| `sink` | `SoftprobeSinkConfig` | Resolved from options and env | Explicit Blackbox sink `{ kind: "blackbox", endpoint, softprobeApiKey?, workspaceId?, explorerUrl? }` |
 | `endpoint` | `string` | `SOFTPROBE_SINK_ENDPOINT`, `SOFTPROBE_TRACE_ENDPOINT`, `SOFTPROBE_URL`, or `https://explorer.softprobe.ai/api/thelake` | Blackbox trace query base URL |
-| `token` | `string` | `SOFTPROBE_API_KEY`, `SOFTPROBE_TOKEN`, or `INGESTION_KEY` | Bearer token for Blackbox trace queries |
-| `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | Sent as `X-Workspace-Id` on Blackbox trace lookups |
+| `softprobeApiKey` | `string` | `SOFTPROBE_API_KEY` | Workspace API key with Blackbox trace query access |
+| `workspaceId` | `string` | Optional | Sent as `X-Workspace-Id` on Blackbox trace lookups |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` or derived from `endpoint` | Base URL for `explorerTraceUrl` links |
 | `apiOrigins` | `readonly (string \| RegExp)[]` | `[app.url]` | Origins matched by `browser.route` for `traceparent` correlation |
 | `pollTimeoutMs` | `number` | `30000` | Maximum milliseconds to poll for the backend `SERVER` span and matching `CLIENT` call, also accepted as `traceTimeoutMs` |
 | `pollIntervalMs` | `number` | `250` | Delay in milliseconds between Blackbox trace polls |
 | `settleMs` | `number` | `150` | Post-`SERVER` observation window in milliseconds for `trace.expectNoOutboundHttp` |
+
+For hosted trace lookups, set `SOFTPROBE_API_KEY` or pass `sink.softprobeApiKey` with a workspace API key that has query access. If lookup returns 401 or 403, check the query URL, key and workspace, then rerun the test. Use the workspace ingestion key in the application’s OTLP exporter. [Blackbox query API access](/en/blackbox/query/http-api#choose-your-query-url)
 
 ## `TraceScope` fixture and errors
 
@@ -51,7 +55,7 @@ Import from `@softprobe/e2e/playwright` to attach the `trace` fixture in `@playw
 - `test` and `expect` provide an extended `@playwright/test` test runner with `{ trace, softprobeTrace, softprobe }` fixtures and Playwright's `expect`.
 - `extendPlaywrightTest(base?, defaultOptions?)` extends a custom Playwright `TestType` with the `softprobe` option and `trace` fixture.
 - `createPlaywrightTraceScope(target, options?)` attaches `traceparent` route correlation directly to a Playwright `BrowserContext` or `Page` and returns `{ trace, dispose() }`.
-- `SoftprobePlaywrightOptions` and `SoftprobePlaywrightFixtures` type `use.softprobe` in `playwright.config.ts`, accepting `sink`, `endpoint`, `token`, `workspaceId`, `explorerUrl`, `apiOrigins`, `baseUrl`, `pollTimeoutMs`, `traceTimeoutMs`, `pollIntervalMs`, `settleMs`, and `env`.
+- `SoftprobePlaywrightOptions` and `SoftprobePlaywrightFixtures` type `use.softprobe` in `playwright.config.ts`, accepting `sink`, `endpoint`, `softprobeApiKey`, `workspaceId`, `explorerUrl`, `apiOrigins`, `baseUrl`, `pollTimeoutMs`, `traceTimeoutMs`, `pollIntervalMs`, `settleMs`, and `env`.
 
 ## `@softprobe/e2e/mobile` exports {#softprobe-e2e-mobile}
 
@@ -76,12 +80,14 @@ Extends `@e2e-dev/mobile` `MobileOptions` (`platform`, `device`, `session`, `sna
 | `serviceName` | `string` | `"softprobe-e2e-mobile"` | `service.name` resource attribute on host-exported `softprobe.ui.action` spans |
 | `sink` | `SoftprobeSinkConfig` | Resolved from options and env | Explicit Blackbox or Arex sink configuration |
 | `endpoint` | `string` | Env or `https://explorer.softprobe.ai/api/thelake` | Sink base URL for OTLP action export and `trace` queries |
-| `token` | `string` | `SOFTPROBE_API_KEY`, `SOFTPROBE_TOKEN`, `SP_TOKEN`, or `INGESTION_KEY` | Bearer token for sink queries and OTLP export |
-| `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | Workspace header for Blackbox queries |
+| `softprobeApiKey` | `string` | `SOFTPROBE_API_KEY` | Workspace API key with Blackbox trace query access |
+| `workspaceId` | `string` | Optional | Workspace header for Blackbox queries |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` | Base URL for `explorerTraceUrl` links |
 | `pollTimeoutMs` | `number` | `30000` | Maximum milliseconds to poll for backend `SERVER` and `CLIENT` spans (`traceTimeoutMs` alias supported) |
 | `pollIntervalMs` | `number` | `250` | Delay in milliseconds between sink polls |
 | `settleMs` | `number` | `150` | Post-`SERVER` observation window in milliseconds for `trace.expectNoOutboundHttp` |
+
+The mobile host-action OTLP exporter uses the configured Blackbox API key when present and falls back to `INGESTION_KEY`. OTLP export needs ingestion access. Use `sink: { kind: "arex", endpoint, appId, token }` for Arex trace lookup.
 
 ### `SoftprobeMobileCorrelationConfig`
 

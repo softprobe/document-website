@@ -12,7 +12,7 @@ npm install @softprobe/tracing
 
 ## `SoftprobeClient`
 
-`SoftprobeClient` 配置 OpenTelemetry `NodeTracerProvider`，通过带自动重试的 OTLP HTTP/protobuf 导出 span，并向 Softprobe API 发送评分。
+`SoftprobeClient` 配置 OpenTelemetry `NodeTracerProvider`，通过带自动重试的 OTLP HTTP/JSON 导出 Span，并向 Softprobe API 发送评分。Exporter 也接受 `http/protobuf` 作为兼容配置值。
 
 ### `SoftprobeClient.fromEnv(overrides?)`
 
@@ -48,5 +48,24 @@ const client = SoftprobeClient.fromEnv({ serviceName: "my-agent" });
 | `headers` | `Record<string, string>` | `{}` | 合并到 OTLP 与评分请求中的附加请求头 |
 | `useSimpleProcessor` | `boolean` | `false` | 使用 `SimpleSpanProcessor` 替代 `BatchSpanProcessor` |
 | `retryExport` | `boolean` | `true` | 使用 `RetryingSpanExporter` 包装 OTLP 导出器 |
+
+## OpenAI 与 Gemini
+
+用 `observeOpenAI()` 包装 Agent 中的 OpenAI 客户端，记录 `chat.completions.create()` 的模型输入、输出及用量。
+
+```ts
+import OpenAI from "openai";
+import { SoftprobeClient, observeOpenAI } from "@softprobe/tracing";
+
+const sp = SoftprobeClient.fromEnv({ serviceName: "travel-agent" });
+const openai = observeOpenAI(new OpenAI(), {
+  softprobeClient: sp,
+  sessionId: "travel-session-42",
+});
+```
+
+连接 Gemini 兼容接口时，将 `@softprobe/tracing` 的 `GEMINI_OPENAI_BASE_URL` 用作 OpenAI 客户端的 `baseURL`，并提供 Gemini API key。继续使用应用中已有的会话 ID。
+
+TypeScript LangGraph Travel OTA 使用 `observeOpenAI()` 采集模型调用，并通过 `startObservation()` 为审核步骤采集自定义 Span。OpenAI 兼容与 Gemini 兼容测试接口均与 C++ REST 服务完成预订、支付和出票流程。[已存储的会话和版本](https://github.com/softprobe/dev/issues/516#issuecomment-7660405639)
 
 [Node.js 环境变量](/zh/blackbox/reference/nodejs-environment)

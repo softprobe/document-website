@@ -37,11 +37,25 @@ span?.setAttribute("http.request.body", requestJson);
 span?.setAttribute("http.response.body", responseJson);
 ```
 
-如果前端已使用 [OpenTelemetry Web SDK](https://opentelemetry.io/docs/languages/js/getting-started/browser/)，可以在浏览器 span 上设置同一属性，再发往浏览器可访问且允许当前来源的地址。工作区凭证应保存在自己的代理服务端。
+### 使用 OpenTelemetry Web SDK 跟踪浏览器会话 {#browser-sdk}
+
+使用 Web SDK 通过 OTLP/HTTP 上报浏览器 HTTP CLIENT span。为每个 span 设置应用自己的不透明会话 ID，并且只附加经批准的请求和响应字段。将 W3C `traceparent` 传给 REST 服务，使 Explorer 可以在对应浏览器请求下显示服务端 span。
+
+将数据发送至允许前端来源的 Collector 或凭证代理。Blackbox 摄取密钥保存在该服务的 exporter 配置中。浏览器只需要 Collector URL。
+
+[经典版 demo-ota 示例](https://github.com/softprobe/blackbox/tree/feat/rc/e2e#verify-a-standard-opentelemetry-browser-session)使用 `@opentelemetry/sdk-trace` 3.1.2 和 OTLP protobuf exporter 0.302.0。在 Chromium 中完成搜索、预订、支付、出票和订单查询，然后在 Explorer 中查看获准采集的浏览器请求体与响应体以及关联的 Java 服务 span。OpenTelemetry 将[浏览器埋点标为实验性功能](https://opentelemetry.io/docs/languages/js/getting-started/browser/)。
+
+如需在 Explorer 中查看语义操作和 DOM 回放，请使用[浏览器录制](/zh/blackbox/reference/web-record)。
+
+### 在 Travel OTA 中验证标准 SDK
+
+[Travel OTA LangGraph 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/langgraph-js) 通过 JavaScript 预加载模块启动 OpenTelemetry SDK，然后加载 TypeScript 智能体。示例使用 Node.js 22.24.0、NodeSDK 0.57.2 和 OTLP/HTTP Protobuf 导出器 0.57.2。预加载模块为已授权的结算请求添加请求和响应体，并将 W3C 上下文传递给现有 Java REST API。OpenInference 在智能体内记录模型和工具调用。按示例完成搜索、预订、付款授权和出票，再检查已写入的会话以及浏览器回放。
 
 ## 自动埋点 {#automatic-instrumentation}
 
 安装 `@opentelemetry/api` 和 `@opentelemetry/auto-instrumentations-node`，在应用之前加载注册模块。使用上面的代码为已埋点的请求处理函数标记当前服务端 span。 [官方配置指南](https://opentelemetry.io/docs/zero-code/js/)
+
+根据服务加载模块的方式选择启动命令。服务使用 ESM 导入时，即使由 CommonJS 入口启动，也应使用 ESM 加载器。demo-ota v3.0.0 的 Vercel AI 服务使用 ESM。在 agent 包目录中执行下方 ESM 命令时，请将入口改为 `server.mjs`。
 
 ::: code-group
 
@@ -56,5 +70,13 @@ node --experimental-loader=@opentelemetry/instrumentation/hook.mjs \
 ```
 
 :::
+
+预加载会采集受支持的 HTTP 和库调用 span。要附加应用自身的会话 ID 或已获准采集的 HTTP 请求体和响应体，请使用上方的处理函数代码。要采集模型输入、输出和工具调用，请按 [Vercel AI 集成指南](/zh/blackbox/vercel-ai-sdk) 配置。
+
+### 在 demo-ota 中验证 CommonJS 加载器 {#verify-the-commonjs-loader-on-demo-ota}
+
+要对比 CommonJS 加载方式，用 esbuild 0.21.5 将 Agent 的 `server.mjs` 和本地预订模块编译成 `server.cjs` 入口，继续使用已发布的浏览器和 Java REST 服务。在测试 Agent 进程中使用 Node 22.24.0，按上方 CommonJS 命令加载 `@opentelemetry/auto-instrumentations-node@0.84.1`。将命令的入口设为生成的 `server.cjs`，并设置 `OTEL_NODE_ENABLED_INSTRUMENTATIONS=http,undici`。
+
+该流程保存了五个 HTTP 服务端 span，均直接关联到对应的浏览器请求。标准启动器捕获了 Node 的下游 HTTP span，而应用向 Java 传递了原始浏览器父上下文。请按 [Vercel AI 指南](/zh/blackbox/vercel-ai-sdk) 采集模型和工具观测，并在两个服务边界配置经批准的 HTTP 请求体和响应体采集，以验证完整会话。[已存储的 CommonJS 流程](https://github.com/softprobe/dev/issues/504#issuecomment-7659330782)
 
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。

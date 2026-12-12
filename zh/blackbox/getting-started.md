@@ -14,8 +14,8 @@ title: 快速开始
 
 ## 在本机运行 {#run-on-your-machine}
 
-1. 登录 GitHub，从 [Blackbox CI](https://github.com/softprobe/blackbox/actions/workflows/ci.yml) 的一次成功的 `main` 运行中下载 `blackbox-linux-amd64` 产物。[Blackbox Releases](https://github.com/softprobe/blackbox/releases) 提供带版本号的构建。
-2. 解压 `blackbox-linux-amd64.tar.gz`，在解压目录运行以下命令。保留 `bin/` 和 `lib/` 的目录结构。首次启动会通过 HTTPS 下载 DuckDB 扩展。
+1. 从 [Blackbox v0.1.0-rc.1](https://github.com/softprobe/blackbox/releases/tag/v0.1.0-rc.1) 下载适用于你的操作系统和架构的压缩包与校验和。Linux 压缩包需要 glibc 2.39 或更高版本，并已在 Ubuntu 24.04 验证。macOS 压缩包已在 macOS 15 验证。
+2. 在 Linux 上用 `sha256sum -c` 或在 macOS 上用 `shasum -a 256 -c` 核对下载的校验和。解压压缩包，在解压目录运行以下命令。保留 `bin/` 和 `lib/` 的目录结构。包含 `lib/duckdb-core/` 的压缩包可离线启动、接收本机 OTLP 数据并查询已存储的数据。较早的 CI 压缩包首次启动时会下载扩展。
 
    ```bash
    ./bin/blackbox up
@@ -106,7 +106,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 # 在提示时粘贴默认工作区采集密钥。
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
-export OTEL_SERVICE_NAME="checkout"
+export OTEL_SERVICE_NAME="travel-ota"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"

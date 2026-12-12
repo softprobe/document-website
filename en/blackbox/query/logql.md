@@ -4,19 +4,19 @@ title: Search logs with LogQL
 
 # Search logs with LogQL
 
-Find a message tied to a failing request using Blackbox's Loki-compatible query API. Send OpenTelemetry logs with a `service.name` resource attribute that matches the service you want to inspect.
+Find application logs for the [Travel OTA demo](/en/blackbox/end-to-end-session-tracing) through Blackbox's Loki-compatible query API. Collect the demo's application logs separately and set their OpenTelemetry `service.name` resource attribute to `travel-ota`.
 
-In [Grafana Explore](/en/blackbox/query/grafana), choose your Loki data source and use this query with your service name and search text.
+In [Grafana Explore](/en/blackbox/query/grafana), choose your Loki data source and use the demo's service name. Add a line filter for a message that actually appears in your logs.
 
 ```text
-{service_name="checkout"} |= "timeout"
+{service_name="travel-ota"}
 ```
 
 On a local Blackbox server, query the last hour from the terminal.
 
 ```bash
 curl -fsS -G http://127.0.0.1:8090/loki/api/v1/query_range \
-  --data-urlencode 'query={service_name="checkout"} |= "timeout"' \
+  --data-urlencode 'query={service_name="travel-ota"}' \
   --data-urlencode 'since=1h' \
   --data-urlencode 'limit=20'
 ```

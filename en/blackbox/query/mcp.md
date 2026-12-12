@@ -10,13 +10,13 @@ Ask your coding agent to find a recorded session, follow it across services, and
 
 ## Find a session from a time window
 
-Try this prompt with a time window that covers the activity you want to inspect.
+Run the [Travel OTA demo](/en/blackbox/end-to-end-session-tracing). Replace `SESSION_ID` with the ID from Explorer and provide the UTC time window of the run.
 
 ```text
-Use Blackbox to find sessions with errors from the last hour. Open the
-most recent match, identify the failing service and operation, and read
-the captured response on the failing span. Give me the session ID,
-trace ID, and span ID so I can check the evidence in Explorer.
+Use Blackbox to open my Travel OTA session SESSION_ID. Find its flight
+search, booking and pay-and-issue spans in the UTC window of the run.
+Show their trace IDs, span IDs and captured results so I can check the
+same evidence in Explorer.
 ```
 
 Add an agent name or user ID if you know it. Use [Softprobe Explorer](/en/blackbox/query/explorer) to open the resulting session and inspect the cited call in Session Graph.
@@ -35,9 +35,9 @@ Add an agent name or user ID if you know it. Use [Softprobe Explorer](/en/blackb
 Ask your agent to find the session and its time bounds with MCP, then use those values in a SQL query. With isolated workspace storage, an agent with terminal access can submit the query to the [HTTP SQL endpoint](/en/blackbox/query/http-api#run-duckdb-sql) on your local or self-hosted Blackbox server.
 
 ```text
-Use Blackbox MCP to find the latest session with errors in the last hour.
-Then run a DuckDB SQL query through my Blackbox HTTP API to count
-its spans by service and HTTP status. Show the counts and the session ID.
+Use Blackbox MCP to open my Travel OTA session SESSION_ID and find its
+UTC time bounds. Count its spans by service and HTTP status through my
+Blackbox HTTP SQL endpoint. Show the counts and session ID.
 ```
 
 [Investigate a session you already have](/en/blackbox/how-to/investigate-with-mcp) or [query from a script with the HTTP API](/en/blackbox/query/http-api).

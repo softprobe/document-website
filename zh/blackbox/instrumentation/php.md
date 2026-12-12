@@ -12,7 +12,7 @@ title: PHP 的 OpenTelemetry 埋点
 
 通过 HTTP 上报 OTLP 需要 PSR-18 客户端。如果应用还没有，可以安装 `php-http/guzzle7-adapter`。
 
-如果请求处理函数没有当前 span，可用 `Globals::tracerProvider()->getTracer("travel-api")->spanBuilder("review-credit")->startSpan()` 创建 span，在处理请求期间激活它，结束时解除作用域并关闭 span。
+如果请求处理函数没有当前 span，可用 `Globals::tracerProvider()->getTracer("travel-api")->spanBuilder("validate-booking")->startSpan()` 创建 span，在处理请求期间激活它，结束时解除作用域并关闭 span。
 
 ## 添加会话 ID 和可选消息体
 
@@ -36,5 +36,15 @@ $span->setAttribute('http.response.body', $responseJson);
 ```bash
 OTEL_PHP_AUTOLOAD_ENABLED=true php app.php
 ```
+
+## 体验 PHP Travel OTA 会话
+
+使用已发布的 `v3.0.0-rc.4-classic-php` 配置，其中包含 PHP 8.4.28、Slim 4.16.1 和 Guzzle 7.18.0。外置采集包使用 OpenTelemetry PHP SDK 1.19.0、OTLP exporter 1.7.0、PHP 扩展 1.5.0，以及 Slim 和 Guzzle 埋点 1.5.1。[已发布的 PHP 配置](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.4-classic-php) · [可运行的采集示例](https://github.com/softprobe/blackbox/tree/ff2fe8a657cd32d914700245bdfb39892604d7f5/examples/ingestion/php)
+
+```text
+docker.io/softprobe/demo-ota:v3.0.0-rc.4-classic-php@sha256:2aeb3f12f0f8b23ab8f1a7572b69a924a44ffbb67d69e711284a000680b6cef9
+```
+
+会话验证脚本沿着浏览器、Slim 服务端 span 和路由操作，检查支付授权和独立的出票通知。搜索、预订、支付出票和订单查询均检查经批准的 HTTP 消息体、证件和支付信息遮盖，以及浏览器回放。同源网关在服务端添加工作区上报密钥。
 
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。

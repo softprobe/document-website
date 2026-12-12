@@ -10,7 +10,7 @@ title: Java 的 OpenTelemetry 埋点
 
 为目标服务配置 [Blackbox OTLP 地址](/zh/blackbox/instrumentation/#set-the-otlp-destination)。既可以直接上报，也可以先发送给 Collector，由它转发到 Blackbox。
 
-添加 HTTP 埋点库，或使用 `tracer.spanBuilder("review-credit").startSpan()` 创建 span。在 try-with-resources 块中使用 `span.makeCurrent()`，处理结束时调用 `span.end()`。
+添加 HTTP 埋点库，或使用 `tracer.spanBuilder("POST /api/flights/book").startSpan()` 创建 span。在 try-with-resources 块中使用 `span.makeCurrent()`，处理结束时调用 `span.end()`。
 
 ## 添加会话 ID 和可选消息体
 
@@ -23,9 +23,15 @@ import io.opentelemetry.api.trace.Span;
 Span span = Span.current();
 span.setAttribute("session.id", sessionId);
 // Optional. These are approved, serialized JSON strings.
-span.setAttribute("http.request.body", requestJson);
-span.setAttribute("http.response.body", responseJson);
+span.setAttribute("http.request.body.content", requestJson);
+span.setAttribute("http.response.body.content", responseJson);
 ```
+
+## 验证 Travel OTA Java SDK 会话
+
+经典 Travel OTA 的 Java 21 版本使用 OpenTelemetry Java SDK 1.69.0 和 OTLP HTTP/protobuf 导出器。示例在外部 Spring 初始化器中配置 SDK，并使用原有网页和 Java REST 服务。按照 [Blackbox OTLP 配置](/zh/blackbox/instrumentation/#set-the-otlp-destination)设置上报。同源验证网关在服务端添加浏览器的写入凭据。[构建并验证 Java SDK 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/java-sdk)
+
+在示例中完成搜索、预订、支付和订单查询。验证脚本读取已保存的 span，检查浏览器和 Java 的原始父子关系、获准采集的请求与响应体、脱敏、浏览器回放，以及独立的支付授权和出票调用。
 
 ## 自动埋点 {#automatic-instrumentation}
 

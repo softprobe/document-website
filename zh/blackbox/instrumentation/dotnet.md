@@ -44,3 +44,15 @@ dotnet App.dll
 ```
 
 执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。
+
+## 验证 ASP.NET Core 旅行会话
+
+使用已发布的 demo-ota v3.0.0 经典版 ASP.NET Core 变体。它沿用相同的浏览器、航空 API 和支付沙盒。用相同版本的 demo-ota 源码构建独立的 [Blackbox 采集示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/dotnet)。[该镜像对应的 demo-ota 源码](https://github.com/softprobe/demo-ota/tree/9977503a1657afa7c36ed20db48829eb73fd49ec)
+
+```sh
+DEMO_IMAGE=docker.io/softprobe/demo-ota:v3.0.0-rc.4-classic-dotnet@sha256:236ad523c50a1906db2e70d0b20d04d45c4083bc38789fed829c521e359f1ffd
+```
+
+示例使用 ASP.NET Core 10.0.16、OpenTelemetry .NET SDK 1.21.0 和官方自动埋点 1.20.0。标准自动启动器为四个 REST 操作采集 HTTP span。若要同时在 SDK 和自动埋点路径中采集脱敏 JSON，请使用示例中的获准消息体标记。在 Explorer 中回读已提交的会话，确认搜索、预订、支付、出票和订单查询关联在一起。
+
+[已验证的会话和 span 证据](https://github.com/softprobe/dev/issues/595)

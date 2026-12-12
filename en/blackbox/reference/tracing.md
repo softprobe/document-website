@@ -12,7 +12,7 @@ npm install @softprobe/tracing
 
 ## `SoftprobeClient`
 
-`SoftprobeClient` configures an OpenTelemetry `NodeTracerProvider`, exports OTLP HTTP/protobuf spans with automatic retries, and sends scores to the Softprobe API.
+`SoftprobeClient` configures an OpenTelemetry `NodeTracerProvider`, exports OTLP HTTP/JSON spans with automatic retries, and sends scores to the Softprobe API.
 
 ### `SoftprobeClient.fromEnv(overrides?)`
 
@@ -55,7 +55,7 @@ Creates a client from an explicit `SoftprobeClientOptions` object.
 |-------|------|-------------|
 | `tracesEndpoint` | `string` | Full OTLP HTTP traces URL, used as written |
 | `endpoint` | `string` | Generic OTLP base URL. The SDK appends `/v1/traces`. |
-| `protocol` | `"http/protobuf"` | Softprobe exporters support `http/protobuf` |
+| `protocol` | `"http/json"` | The exporter accepts `http/protobuf` as a compatibility value and sends HTTP/JSON. |
 | `headers` | `Record<string, string>` | Additional OTLP request headers (not sent to the score API) |
 
 ### Observation and generation methods
@@ -92,12 +92,16 @@ Wraps an OpenAI JS client instance (`client.chat.completions.create`) to emit `g
 import OpenAI from "openai";
 import { SoftprobeClient, observeOpenAI } from "@softprobe/tracing";
 
-const sp = SoftprobeClient.fromEnv({ serviceName: "openai-app" });
+const sp = SoftprobeClient.fromEnv({ serviceName: "travel-agent" });
 const openai = observeOpenAI(new OpenAI(), {
   softprobeClient: sp,
-  sessionId: "sess-1",
+  sessionId: "travel-session-42",
 });
 ```
+
+For the Gemini-compatible endpoint, pass `GEMINI_OPENAI_BASE_URL` from `@softprobe/tracing` as the OpenAI client's `baseURL` and use the Gemini API key. Wrap the client the same way and pass the application's existing travel session ID.
+
+On the TypeScript LangGraph Travel OTA profile, `observeOpenAI()` captured the existing model calls and `startObservation()` recorded the agent's custom approval step. OpenAI-compatible and Gemini-compatible test endpoints passed the full journey with the C++ REST service, including payment and ticket issuance. [Committed sessions and exact versions](https://github.com/softprobe/dev/issues/516#issuecomment-7660405639)
 
 `ObserveOpenAIConfig`: `softprobeClient` (required), `generationName`, `sessionId`, `userId`, `tags`, `release`. Individual `create()` calls can also pass `name`, `sessionId`, `userId`, `metadata`, `tags`, and `release`.
 

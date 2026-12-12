@@ -37,6 +37,21 @@ const recorder = RecordSdk.init({
 ></script>
 ```
 
+## 通过同源 OTLP 网关发送 {#send-through-a-same-origin-otlp-gateway}
+
+如果站点已有同源 OTLP 网关，请将录制器的 traces 地址设为该路由。网关将请求转发到 Blackbox，并在服务端添加工作区采集密钥。
+
+```ts
+import { RecordSdk } from "@softprobe/web-record";
+
+RecordSdk.init({
+  serviceName: "travel-ota-web",
+  otlp: { tracesEndpoint: "/telemetry/v1/traces", protocol: "http/protobuf" },
+});
+```
+
+录制器以 protobuf 导出数据，并将 trace 上下文附加到同一应用的请求中。直接向 Managed Cloud 或其他源导出时，请配置工作区采集密钥。
+
 ## 检查录制结果
 
 打开应用并进行操作。用录制器的 `sessionId` [在 Explorer 中打开会话](/zh/blackbox/query/explorer)。在回放中查看浏览器内的操作，在 Session Graph 中查看这些操作触发的 HTTP 调用。
@@ -47,9 +62,9 @@ const recorder = RecordSdk.init({
 
 | 选项 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `ingestionKey` | `string` | 必填 | 仅限写入的 Ingestion Key（`spk_...`），请勿在前端代码中放入用户密码或账户令牌 |
+| `ingestionKey` | `string` | 直接导出时必填 | 工作区采集密钥（`spk_...`）。明确配置同源 `otlp.tracesEndpoint` 时可以省略。 |
 | `serviceName` | `string` | `"softprobe-web"` | 浏览器 span 的 OpenTelemetry `service.name` |
-| `otlp` | `OtlpExportOptions` | 生产环境 traces URL | 配置 `otlp.tracesEndpoint` 或 `otlp.endpoint` 以及 `protocol: "http/protobuf"` |
+| `otlp` | `OtlpExportOptions` | 生产环境 traces URL | 配置 `otlp.tracesEndpoint`（绝对 URL 或同源路径）或 `otlp.endpoint`（基础 URL） 以及 `protocol: "http/protobuf"` |
 | `resourceAttributes` | `ResourceAttributes` | `{}` | 附加资源属性（例如 `deployment.environment.name`） |
 | `environment` | `string` | `undefined` | `deployment.environment.name` 简写配置 |
 | `sessionId` | `string` | 自动识别 | 显式会话 ID；省略时自动从 `sessionStorage`、`/sessions/:id` 路径或 `/sessions` 响应提取 |

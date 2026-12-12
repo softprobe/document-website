@@ -4,10 +4,12 @@ title: "@softprobe/react-native"
 
 # `@softprobe/react-native`
 
+> Reference for existing integrations using [version 0.2.12](https://www.npmjs.com/package/@softprobe/react-native/v/0.2.12). For current Blackbox browser capture and replay, follow the [browser SDK guide](/en/blackbox/reference/web-record).
+
 OpenTelemetry JS extensions on `@opentelemetry/api` and `@opentelemetry/sdk-trace-base` for React Native and Expo applications. Stamps `sp.session.id` and `session.id` onto spans, propagates W3C `traceparent` and `baggage` (`sp.session.id`) headers on `fetch`, and records `softprobe.ui.action` (`sp-ui-action-1`, `captureSource: "otel_sdk"`) spans with secret-slot redaction. For setup steps, see [How to test iOS and Android apps](/en/ui-testing/mobile#path-2-react-native).
 
 ```bash
-npm install @softprobe/react-native @opentelemetry/api @opentelemetry/sdk-trace-base
+npm install @softprobe/react-native@0.2.12 @opentelemetry/api @opentelemetry/sdk-trace-base
 ```
 
 ## `installSoftprobeReactNative(options)` and `initSoftprobeReactNative(options)`

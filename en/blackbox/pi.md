@@ -14,7 +14,7 @@ Use `@softprobe/pi` to send Pi coding-agent sessions or embedded Pi agent-core r
 
 ## Install and configure the coding-agent extension
 
-After the package is published, install it with:
+Install the published `@softprobe/pi` extension. The install was verified with version 0.2.12.
 
 ```sh
 pi install npm:@softprobe/pi
@@ -103,6 +103,30 @@ try {
 
 A run records the user input, model context and response, token usage, and tool arguments and results. Generation duration ends when the model response completes; tool execution is measured separately. Cost values depend on the model rates configured in Pi. The captured model context is the context passed to Pi's stream function; provider HTTP payloads can differ. The application owns the client, so shut it down only after every agent using it has finished. Attach and detach while the agent is idle. If you replace `agent.streamFn`, detach first and attach again after the replacement.
 
+### Link Pi tools to REST spans
+
+This release-candidate feature uses `withPiToolContext` from the candidate SDK build. The published installation shown above remains the setup for capturing Pi sessions. The helper was verified with Pi agent core 0.80.10 in both the explicit adapter and the OpenTelemetry preload. [Build the verified SDK candidate](https://github.com/softprobe/softprobe-js/blob/c5534da406667d48c7fa84846ba8d4b6d9911b0f/README.md#develop)
+
+In your Pi `Agent` tool's `execute(toolCallId, input)` callback, use the call ID supplied by Pi to run the downstream request. In this demo-ota v3.0.0 example, `travelApiUrl` is the base URL of the traditional REST backend, and `input` is the flight search request.
+
+```ts
+import { withPiToolContext } from "@softprobe/pi/core";
+
+async function searchFlights(toolCallId: string, input: object) {
+  return withPiToolContext(agent, toolCallId, injectHeaders =>
+    fetch(new URL("/api/flights/search", travelApiUrl), {
+      method: "POST",
+      headers: injectHeaders({ "content-type": "application/json" }),
+      body: JSON.stringify(input),
+    }),
+  );
+}
+```
+
+Use `injectHeaders` for an uninstrumented HTTP client. When the OpenTelemetry preload instruments `fetch`, pass the content-type header directly and keep the request inside the callback. The HTTP instrumentation then propagates the tool context without a second set of headers.
+
+After the trip, look up the Pi session in Explorer. Each search, booking, payment, and order lookup should show a REST span linked to its tool in the same session. Check the tool and HTTP bodies and the separate ticket issuance notification for the paid booking. The demo uses the Java Collector setup to retain the session ID and HTTP payloads. [Java Collector setup](https://github.com/softprobe/blackbox/tree/fb389e7a2e2a76abb5a8f192933c33b695dc639a/examples/ingestion/java-http2) · [Demo-ota walkthrough](/en/blackbox/end-to-end-session-tracing)
+
 ## Embedded Pi
 
 Install `@softprobe/pi` and `@earendil-works/pi-coding-agent` in your application. Add the extension to the resource loader and bind it before prompting:
@@ -130,8 +154,32 @@ try {
 
 Configure the OTLP environment variables before starting the application. The shutdown event flushes the extension before `dispose()`. An embedded host that already manages extension shutdown must not emit it twice. See [Pi SDK extensions](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md#extensions).
 
+### Link coding-agent tools to REST spans
+
+Build the [Pi extension candidate](https://github.com/softprobe/softprobe-js/tree/97e174abb96d41568a1ddb73be336ef4cccb07cc/packages/pi). For a CLI session, install the local package with `pi install /path/to/softprobe-js/packages/pi`. For embedded Pi, load that same build through the resource loader above. Both paths were verified on Pi coding-agent 1.8.0 with OTLP HTTP/JSON.
+
+Use the session manager and call ID Pi passes to the tool's `execute` handler.
+
+```ts
+import { withPiExtensionToolContext } from "@softprobe/pi";
+
+async function execute(toolCallId, input, signal, _onUpdate, ctx) {
+  const response = await withPiExtensionToolContext(ctx.sessionManager, toolCallId, injectHeaders =>
+    fetch(new URL("/api/flights/search", travelApiUrl), {
+      method: "POST",
+      headers: injectHeaders({ "content-type": "application/json" }),
+      body: JSON.stringify(input),
+      signal,
+    }),
+  );
+  return { content: [{ type: "text", text: await response.text() }], details: {} };
+}
+```
+
+Verify the four demo-ota operation spans and ticket issuance in the stored Pi session. [Installed and embedded trip evidence](https://github.com/softprobe/dev/issues/517#issuecomment-7658071102)
+
 ## Capture and removal
 
 The extension records Pi's conversation and assistant messages and tool arguments and results. Its provider request event depends on Pi's provider and transport and can contain an incremental request. It does not guarantee raw HTTP request or response bytes. The tracing SDK redacts configured sensitive structured keys, but it cannot reliably remove secrets embedded in text. Export failures do not stop Pi. A process that exits abruptly may lose buffered spans.
 
-Run `pi remove npm:@softprobe/pi` to remove the extension and restart Pi. To stop export in an embedded host, remove the extension from its resource loader.
+Run `pi remove npm:@softprobe/pi` to remove the extension and restart Pi. In an embedded host, load the extension once. If your resource loader registers the factory, remove the npm extension from the embedded host’s package list to avoid duplicate spans.

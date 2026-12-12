@@ -353,7 +353,6 @@ function blackboxSidebar(locale: DocLocale) {
             page(label('Browser recording', '浏览器录制'), 'reference/web-record'),
             page(label('Node.js tracing SDK', 'Node.js 追踪 SDK'), 'reference/tracing'),
             page(label('Python tracing SDK', 'Python 追踪 SDK'), 'reference/softprobe-py'),
-            page('React Native', 'reference/react-native'),
           ],
         },
         page(label('Session IDs and payloads', '会话 ID 和消息体'), 'instrumentation/session-attributes'),
@@ -408,10 +407,6 @@ function blackboxSidebar(locale: DocLocale) {
         page(label('Connect a coding agent to Blackbox', '将编码 Agent 连接到 Blackbox'), 'coding-agent-skills'),
         page(label('Investigate a session with your coding agent', '用编码 Agent 排查会话'), 'how-to/investigate-with-mcp'),
         page(label('Share a span with a teammate', '将 span 分享给同事'), 'how-to/share-a-span'),
-        {
-          text: label('Generate UI tests from recorded sessions', '从录制的会话生成 UI 测试'),
-          link: `/${locale}/ui-testing/from-sessions`,
-        },
         page(label('Check a self-hosted workspace', '验证自托管工作区'), 'how-to/verify-self-hosting'),
       ],
     },
@@ -423,7 +418,6 @@ function blackboxSidebar(locale: DocLocale) {
         page(label('Configuration', '配置'), 'configuration'),
         page(label('JavaScript and TypeScript SDKs', 'JavaScript 与 TypeScript SDK'), 'reference/softprobe-js'),
         page(label('Node.js environment variables', 'Node.js 环境变量'), 'reference/nodejs-environment'),
-        page('@softprobe/e2e', 'reference/e2e'),
       ],
     },
   ]
@@ -458,8 +452,6 @@ const uiTestingSidebarEn = [
   {
     text: 'SDK reference',
     items: [
-      { text: '@softprobe/e2e', link: '/en/blackbox/reference/e2e' },
-      { text: '@softprobe/react-native', link: '/en/blackbox/reference/react-native' },
       { text: '@softprobe/web-record', link: '/en/blackbox/reference/web-record' },
     ],
   },
@@ -506,8 +498,6 @@ const uiTestingSidebarZh = [
   {
     text: 'SDK 参考',
     items: [
-      { text: '@softprobe/e2e', link: '/zh/blackbox/reference/e2e' },
-      { text: '@softprobe/react-native', link: '/zh/blackbox/reference/react-native' },
       { text: '@softprobe/web-record', link: '/zh/blackbox/reference/web-record' },
     ],
   },

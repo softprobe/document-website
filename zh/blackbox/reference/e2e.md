@@ -4,10 +4,12 @@ title: "@softprobe/e2e"
 
 # `@softprobe/e2e`
 
+> 本参考供使用 [0.2.12 版本](https://www.npmjs.com/package/@softprobe/e2e/v/0.2.12) 的已有集成查阅。当前 Blackbox 浏览器采集与回放请参阅[浏览器 SDK 指南](/zh/blackbox/reference/web-record)。
+
 面向 Node.js 22.13 及以上环境的 `@playwright/test`、Web `e2e` 与移动端 `@softprobe/e2e/mobile` 全栈 UI 测试 SDK。通过 W3C `traceparent` 与 `baggage` 请求头关联客户端请求，并借助 `BlackboxSink` 断言后端发出的下游 `CLIENT` HTTP 调用。完整用法见 [Softprobe UI 测试](/zh/ui-testing/)、[如何从录制的会话生成 UI 测试](/zh/ui-testing/from-sessions)与[如何测试 iOS 与 Android 应用](/zh/ui-testing/mobile)。
 
 ```bash
-npm install -D @softprobe/e2e @playwright/test
+npm install -D @softprobe/e2e@0.2.12 @playwright/test
 ```
 
 运行 Web `e2e` 套件时需同时安装 `e2e@0.24.0`、`@e2e-dev/web@0.16.1` 与 `zod`。运行 iOS 与 Android 套件时需安装 `e2e@0.24.0`、`@e2e-dev/mobile@0.12.8` 与 `zod`。
@@ -25,15 +27,17 @@ npm install -D @softprobe/e2e @playwright/test
 
 | 选项 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `sink` | `SoftprobeSinkConfig` | 从选项与环境变量解析 | 显式 Blackbox 配置 `{ kind: "blackbox", endpoint, token?, workspaceId?, explorerUrl? }` |
+| `sink` | `SoftprobeSinkConfig` | 从选项与环境变量解析 | 显式 Blackbox 配置 `{ kind: "blackbox", endpoint, softprobeApiKey?, workspaceId?, explorerUrl? }` |
 | `endpoint` | `string` | `SOFTPROBE_SINK_ENDPOINT`、`SOFTPROBE_TRACE_ENDPOINT`、`SOFTPROBE_URL` 或 `https://explorer.softprobe.ai/api/thelake` | Blackbox 链路查询基础地址 |
-| `token` | `string` | `SOFTPROBE_API_KEY`、`SOFTPROBE_TOKEN` 或 `INGESTION_KEY` | Blackbox 链路查询 Bearer 令牌 |
-| `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | 查询 Blackbox 时发送的 `X-Workspace-Id` 请求头 |
+| `softprobeApiKey` | `string` | `SOFTPROBE_API_KEY` | 有 Blackbox trace 查询权限的工作区 API 密钥 |
+| `workspaceId` | `string` | 可选 | 查询 Blackbox 时发送的 `X-Workspace-Id` 请求头 |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` 或从 `endpoint` 推导 | 生成报错信息中 `explorerTraceUrl` 的基础地址 |
 | `apiOrigins` | `readonly (string \| RegExp)[]` | `[app.url]` | 由 `browser.route` 拦截并关联 `traceparent` 的目标源列表 |
 | `pollTimeoutMs` | `number` | `30000` | 轮询后端 `SERVER` span 与下游 `CLIENT` 调用的最大毫秒数（兼容别名 `traceTimeoutMs`） |
 | `pollIntervalMs` | `number` | `250` | 两次 Blackbox 链路轮询之间的间隔毫秒数 |
 | `settleMs` | `number` | `150` | `trace.expectNoOutboundHttp` 在收到后端 `SERVER` span 后的额外观察窗口毫秒数 |
+
+在托管环境查询 trace 时，通过 `SOFTPROBE_API_KEY` 或 `sink.softprobeApiKey` 提供有查询权限的工作区 API 密钥。如果查询返回 401 或 403，检查查询地址、密钥和工作区，然后重新运行测试。应用的 OTLP 导出器使用工作区采集密钥。[Blackbox 查询权限](/zh/blackbox/query/http-api)
 
 ## `TraceScope` 夹具与错误类型
 
@@ -70,12 +74,14 @@ npm install -D @softprobe/e2e @playwright/test
 | `serviceName` | `string` | `"softprobe-e2e-mobile"` | 宿主机导出的 `softprobe.ui.action` span 上的 `service.name` 资源属性 |
 | `sink` | `SoftprobeSinkConfig` | 从选项与环境变量解析 | 显式 Blackbox 或 Arex 后端存储配置 |
 | `endpoint` | `string` | 环境变量或 `https://explorer.softprobe.ai/api/thelake` | OTLP 动作导出与 `trace` 查询共用的基础地址 |
-| `token` | `string` | `SOFTPROBE_API_KEY`、`SOFTPROBE_TOKEN`、`SP_TOKEN` 或 `INGESTION_KEY` | 查询与导出的 Bearer 令牌 |
-| `workspaceId` | `string` | `SOFTPROBE_WORKSPACE_ID` | 查询 Blackbox 时附带的 Workspace ID 请求头 |
+| `softprobeApiKey` | `string` | `SOFTPROBE_API_KEY` | 有 Blackbox trace 查询权限的工作区 API 密钥 |
+| `workspaceId` | `string` | 可选 | 查询 Blackbox 时附带的 Workspace ID 请求头 |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` | 生成 `explorerTraceUrl` 排障链接的基础地址 |
 | `pollTimeoutMs` | `number` | `30000` | 轮询后端 `SERVER` 与 `CLIENT` span 的最大毫秒数（支持别名 `traceTimeoutMs`） |
 | `pollIntervalMs` | `number` | `250` | 两次轮询之间的间隔毫秒数 |
 | `settleMs` | `number` | `150` | `trace.expectNoOutboundHttp` 在收到后端 `SERVER` span 后的观察窗口毫秒数 |
+
+移动端宿主机的 OTLP 动作导出器优先使用配置的 Blackbox API 密钥，其次使用 `INGESTION_KEY`。OTLP 导出需要采集权限。查询 Arex trace 时使用 `sink: { kind: "arex", endpoint, appId, token }`。
 
 ### `SoftprobeMobileCorrelationConfig`
 

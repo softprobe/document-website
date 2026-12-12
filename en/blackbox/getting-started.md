@@ -14,8 +14,8 @@ Follow a request from the browser or agent into the backend, all the way to the 
 
 ## Run on your machine {#run-on-your-machine}
 
-1. Download the `blackbox-linux-amd64` artifact from a successful `main` run in [Blackbox CI](https://github.com/softprobe/blackbox/actions/workflows/ci.yml). Sign in to GitHub to download it. See [Blackbox Releases](https://github.com/softprobe/blackbox/releases) for versioned builds.
-2. Unpack `blackbox-linux-amd64.tar.gz` and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. The first start downloads DuckDB extensions over HTTPS.
+1. Download the archive and checksum for your operating system and architecture from [Blackbox v0.1.0-rc.1](https://github.com/softprobe/blackbox/releases/tag/v0.1.0-rc.1). The Linux archives require glibc 2.39 or later and were verified on Ubuntu 24.04. The macOS archives were verified on macOS 15.
+2. Verify the downloaded checksum with `sha256sum -c` on Linux or `shasum -a 256 -c` on macOS. Unpack the archive and run the following command from the unpacked directory. Keep `bin/` and `lib/` together. Archives that include `lib/duckdb-core/` can start, receive local OTLP and query stored data offline. Earlier CI archives download extensions on first start.
 
    ```bash
    ./bin/blackbox up
@@ -106,7 +106,7 @@ In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer S
 # Paste the Default Workspace Ingestion Key when prompted.
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
-export OTEL_SERVICE_NAME="checkout"
+export OTEL_SERVICE_NAME="travel-ota"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"

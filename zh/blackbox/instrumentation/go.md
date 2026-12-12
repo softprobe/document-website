@@ -30,13 +30,23 @@ span.SetAttributes(
 )
 ```
 
+## 运行 Travel OTA SDK 示例
+
+[Go REST 示例](https://github.com/softprobe/blackbox/tree/feat/rc/examples/ingestion/rest-sdk#go)使用 Go `1.26.12`、OpenTelemetry `1.48.0` 和 `otelhttp` `0.73.0`。示例在业务处理程序将请求映射为 Go 结构体之前，从 HTTP 边界读取允许采集的 JSON。这样可以保留原始字段名，并对需要脱敏的字段在导出前进行遮蔽。
+
+共享验证器检查搜索、预订、付款、出票和订单查询的浏览器与 REST span 的父子关系。验证器会将已存储的 HTTP 消息体与实际合成预订进行核对，并验证浏览器回放。
+
 ## 自动埋点 {#automatic-instrumentation}
 
-可选择 [OBI](/zh/blackbox/instrumentation/obi) 附加到正在运行的 Linux 二进制文件。如果能控制构建，安装实验性的编译期工具 `otelc`，在 Go 模块中构建，并使用上面的上报配置运行产物。如果自动埋点在请求上下文中创建了入站 span，就可以使用上面的代码添加属性。 [官方配置指南](https://opentelemetry.io/docs/zero-code/go/choosing-auto-instrumentation/)
+可使用 [OBI](/zh/blackbox/instrumentation/obi) 附加到正在运行的 Linux 二进制文件。如果能控制构建，可使用 OpenTelemetry 的编译期工具 `otelc`。该工具从 v1.0.0 起已稳定。[OpenTelemetry 编译期埋点指南](https://opentelemetry.io/docs/zero-code/go/compile-time/)
+
+本示例使用 Travel OTA v3.0.0 的经典浏览器界面和[替换用 Go REST 后端](https://github.com/softprobe/demo-ota/tree/85a04ba46ce0343c64af4e1813ad49deb78cb0a6/services/travel-ota-go)，已在 Go 1.26.12 和 `otelc` v1.1.0 上验证。将 Go 的二进制文件目录加入 PATH，安装工具，然后在 `services/travel-ota-go` 模块的可写副本中构建。`otelc` 可能会更新副本中的 Go 版本和依赖。
 
 ```bash
-otelc go build -o travel-api .
-./travel-api
+go install go.opentelemetry.io/otelc/tool/cmd/otelc@v1.1.0
+CGO_ENABLED=0 otelc go build -o travel-ota .
 ```
 
-执行一次应用操作，在 Explorer 中[确认会话](/zh/blackbox/how-to/confirm-first-session)。
+用构建产物运行 Go REST 服务，保留经典浏览器界面以及支付和通知沙箱。按 [Blackbox OTLP 设置](/zh/blackbox/instrumentation/#set-the-otlp-destination)配置 Go 服务能访问的上报地址。设置 `OTEL_SERVICE_NAME=travel-ota` 和 `OTEL_PROPAGATORS=tracecontext,baggage`。本示例只上报链路，因此设置 `OTEL_METRICS_EXPORTER=none` 和 `OTEL_LOGS_EXPORTER=none`。
+
+启用[浏览器录制](/zh/blackbox/reference/web-record)后，搜索航班、预订、支付、出票并查询订单。在 [Explorer](/zh/blackbox/how-to/confirm-first-session) 中确认 Go 服务端 span 与浏览器请求关联，并使用相同的会话 ID。打开支付 trace，检查 Go 发起的支付授权和出票调用。经典浏览器采集配置范围内的请求及响应消息体，并遮盖支付敏感字段。Go 的 `net/http` 自动埋点采集路由和状态码。如需在 Go span 中保留获准采集的消息体，请使用上文的可选属性。

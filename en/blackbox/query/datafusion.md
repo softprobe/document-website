@@ -4,17 +4,16 @@ title: Query sessions with DataFusion
 
 # Query sessions with DataFusion
 
-Use a DuckLake connector to query the existing catalog and files from DataFusion.
+Use the Iceberg table provider to query Blackbox sessions with DataFusion. The metadata bridge points to the original DuckLake files, so DataFusion reads them in place with zero warehouse data copies.
 
-In a Rust DataFusion app, create a metadata provider for the workspace’s DuckLake catalog. Register object storage in the runtime for a remote warehouse. Register the provider as a `DuckLakeCatalog` in your `SessionContext` and run the query against that catalog.
+## Read scalar session data through Iceberg
 
-Replace `ducklake.main.traces` with the registered table name for your workspace. Replace `session-123` with a session ID from Explorer.
+Python DataFusion 54.0.0 read the original Blackbox Parquet files through the existing unpartitioned Iceberg metadata. The example uses PyIceberg 0.12.0 and pyiceberg-core 0.11.0. The provider is built for DataFusion major version 54. A DataFusion 55.0.0 process rejected its table-provider ABI.
 
-```sql
-SELECT trace_id, span_id, service_name, http_response_status_code
-FROM ducklake.main.traces
-WHERE session_id = 'session-123'
-LIMIT 20;
-```
+Use a flushed DuckLake snapshot with an existing [Iceberg metadata bridge](/en/blackbox/query/iceberg) and read-only storage access. The example projects the span IDs, service, HTTP route, status and bodies from a temporary metadata document on your machine. It uses the original Iceberg manifests and reads the original warehouse files. The verification matched all 71 ordered spans and 14 HTTP body pairs in DuckDB at source snapshot 57, with the same two original Parquet files in the Iceberg scan plan. [Runnable DataFusion verification](https://github.com/softprobe/blackbox/tree/feat/rc/examples/iceberg#read-scalar-session-data-with-datafusion)
 
-[DataFusion DuckLake connector setup](https://github.com/datafusion-contrib/datafusion-ducklake#reading-a-catalog)
+Use the [read-only DuckDB query](/en/blackbox/query/duckdb) for the full schema, nanosecond timestamp filters and unflushed DuckLake data.
+
+## Check native DuckLake compatibility
+
+Blackbox stores span attributes in `VARIANT` columns. DataFusion 56.0.0 with `datafusion-ducklake` 0.10.0 listed the Blackbox table through the original PostgreSQL catalog. It returned `Unsupported DuckLake type: variant` during planning for both a span ID projection and a row count. [DataFusion DuckLake type support](https://docs.rs/crate/datafusion-ducklake/0.10.0/source/COMPATIBILITY.md)

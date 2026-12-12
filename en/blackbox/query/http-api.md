@@ -10,9 +10,9 @@ Pull recorded sessions into scripts, support tools, and internal applications. S
 
 The examples use `http://127.0.0.1:8090` after you run [Blackbox locally](/en/blackbox/getting-started#run-on-your-machine). For a self-hosted server, use its base URL. For session, trace, and span queries in Managed Cloud, use `https://explorer.softprobe.ai/api/thelake`. On an authenticated deployment, add `-H "Authorization: Bearer $BLACKBOX_API_KEY"` to each request and set `BLACKBOX_API_KEY` to a workspace API key with query access.
 
-## Find sessions with errors
+## Find your Travel OTA session
 
-Set `from` and `to` to a UTC time range that contains your captured traffic.
+Run the [Travel OTA v3.0.0 demo](/en/blackbox/end-to-end-session-tracing). Set `from` and `to` to the UTC window that contains your search, booking and pay-and-issue steps.
 
 ```bash
 BLACKBOX_URL=http://127.0.0.1:8090
@@ -22,7 +22,6 @@ curl -fsS "$BLACKBOX_URL/v1/sessions/search" \
   --data '{
     "from": "2026-12-12T14:00:00Z",
     "to": "2026-12-12T15:00:00Z",
-    "has_errors": true,
     "limit": 20
   }'
 ```
