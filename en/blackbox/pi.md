@@ -103,6 +103,30 @@ try {
 
 A run records the user input, model context and response, token usage, and tool arguments and results. Generation duration ends when the model response completes; tool execution is measured separately. Cost values depend on the model rates configured in Pi. The captured model context is the context passed to Pi's stream function; provider HTTP payloads can differ. The application owns the client, so shut it down only after every agent using it has finished. Attach and detach while the agent is idle. If you replace `agent.streamFn`, detach first and attach again after the replacement.
 
+### Link Pi tools to REST spans
+
+This release-candidate feature uses `withPiToolContext` from the candidate SDK build. The published installation shown above remains the setup for capturing Pi sessions. The helper was verified with Pi agent core 0.80.10 in both the explicit adapter and the OpenTelemetry preload. [Build the verified SDK candidate](https://github.com/softprobe/softprobe-js/blob/c5534da406667d48c7fa84846ba8d4b6d9911b0f/README.md#develop)
+
+In your Pi `Agent` tool's `execute(toolCallId, input)` callback, use the call ID supplied by Pi to run the downstream request. In this demo-ota v3.0.0 example, `travelApiUrl` is the base URL of the traditional REST backend, and `input` is the flight search request.
+
+```ts
+import { withPiToolContext } from "@softprobe/pi/core";
+
+async function searchFlights(toolCallId: string, input: object) {
+  return withPiToolContext(agent, toolCallId, injectHeaders =>
+    fetch(new URL("/api/flights/search", travelApiUrl), {
+      method: "POST",
+      headers: injectHeaders({ "content-type": "application/json" }),
+      body: JSON.stringify(input),
+    }),
+  );
+}
+```
+
+Use `injectHeaders` for an uninstrumented HTTP client. When the OpenTelemetry preload instruments `fetch`, pass the content-type header directly and keep the request inside the callback. The HTTP instrumentation then propagates the tool context without a second set of headers.
+
+After the trip, look up the Pi session in Explorer. Each search, booking, payment, and order lookup should show a REST span linked to its tool in the same session. Check the tool and HTTP bodies and the separate ticket issuance notification for the paid booking. The demo uses the Java Collector setup to retain the session ID and HTTP payloads. [Java Collector setup](https://github.com/softprobe/blackbox/tree/d4651f2b78fd459f66698c26fd768c7273d8fb44/examples/ingestion/java-http2) · [Demo-ota walkthrough](/en/blackbox/end-to-end-session-tracing)
+
 ## Embedded Pi
 
 Install `@softprobe/pi` and `@earendil-works/pi-coding-agent` in your application. Add the extension to the resource loader and bind it before prompting:
