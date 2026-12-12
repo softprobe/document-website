@@ -40,6 +40,10 @@ docker run --rm --privileged -p 127.0.0.1:8080:8080 \
   docker.io/softprobe/demo-ota:v3.0.0-vercel-ai-blackbox
 ```
 
+### 为 v3.0.0 构建包含采集修复的镜像 {#build-the-capture-fixes-for-v3-0-0}
+
+已发布的 v3.0.0 Blackbox 镜像尚未包含完整会话采集的修复。经典网页缺少浏览器订单查询的消息体，且使用仅遮盖机密字段的输入策略。Vercel AI 缺少 Agent 审核和支付 span，LangGraph 可能重复采集这两个请求。Google ADK 2.16.1 与镜像内的 OpenTelemetry 版本不兼容，导致 Agent 无法启动。可使用候选版采集配置构建包含修复的镜像，应用仍使用同一 v3.0.0 版本。 [构建命令](/en/blackbox/end-to-end-session-tracing#build-the-capture-fixes-for-v3-0-0)
+
 ## 在 Session Graph 中查看订票过程 {#_3-run-a-journey-and-inspect-the-session-graph}
 
 1. 打开[经典网页](http://127.0.0.1:8080/)或[订票 Agent](http://127.0.0.1:8080/agent)，搜索未来某天从 LHR 到 CDG 的单程经济舱航班。

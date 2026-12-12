@@ -162,6 +162,21 @@ Use `v3.0.0-langgraph-py-blackbox` or `v3.0.0-google-adk-py-blackbox` to run the
 
 For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/api/thelake/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the image uses the bundled OpenTelemetry Java agent. HTTP body availability depends on the backend instrumentation and protocol.
 
+### Build the capture fixes for v3.0.0 {#build-the-capture-fixes-for-v3-0-0}
+
+The published v3.0.0 Blackbox images predate fixes for full-session capture. The classic image misses browser order-lookup bodies and uses the secrets-only input policy. Vercel AI misses agent approval and payment spans, and LangGraph can capture both requests twice. Google ADK 2.16.1 fails to start with the OpenTelemetry versions bundled in its published Blackbox image. Use the candidate overlay below to run these fixes against the same v3.0.0 application.
+
+```sh
+git clone https://github.com/softprobe/demo-ota.git
+cd demo-ota
+git checkout --detach 96eecc9d06c41c6a4f66c2a62a223780b2d0f8c8
+flavor=google-adk-py
+docker build --build-arg "BASE_IMAGE=docker.io/softprobe/demo-ota:v3.0.0-${flavor}" \
+  -f "docker/Dockerfile.${flavor}-blackbox" -t "demo-ota-capture:${flavor}" .
+```
+
+Set `flavor` to one of the four names in the image table, such as `classic` or `vercel-ai`. Replace the image in the corresponding Docker launch command above with `demo-ota-capture:${flavor}`, then run the journey below. [Agent capture fixes](https://github.com/softprobe/demo-ota/pull/26) · [Classic capture fixes](https://github.com/softprobe/demo-ota/pull/27)
+
 ### Run a journey and inspect the Session Graph
 
 1. Open [the classic site](http://127.0.0.1:8080/) or [the AI agent](http://127.0.0.1:8080/agent). Search for a one-way economy flight from LHR to CDG on a future date.
