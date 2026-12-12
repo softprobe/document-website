@@ -4,17 +4,24 @@ title: 用 Hive 查询会话
 
 # 用 Hive 查询会话
 
-用 Hive 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/query/iceberg)接入 Blackbox 表。
+Hive 可以直接读取兼容的 Iceberg 表。Hive `4.2.1` 的存储处理器在转换 Blackbox 演示表结构时会拒绝 `timestamp_ns` 字段。即使查询只选择 trace ID、状态码或消息体，也会发生此错误。[Hive Iceberg 表结构转换](https://github.com/apache/hive/blob/rel/release-4.2.1/iceberg/iceberg-catalog/src/main/java/org/apache/iceberg/hive/HiveSchemaUtil.java#L358)。
 
-使用 Hive 的 Iceberg Storage Handler 接入已注册工作区表的 Metastore。如果使用独立的 Iceberg Catalog，先通过 Hive 的 Iceberg Catalog 配置连接它，再查询表。
+如果兼容表已注册到 Hive Metastore，请使用其数据库名和表名。对于已有的兼容 HadoopTables 表，可以通过 Iceberg 存储处理器将 Hive 表注册到现有元数据的位置。请指定包含 Iceberg `metadata` 目录的表根路径，并授予 Hive 对原始元数据和数据文件的读取权限。[Hive 外部表注册](https://iceberg.apache.org/docs/latest/hive/#path-based-hadoop-tables)。
+
+```sql
+CREATE EXTERNAL TABLE telemetry.traces
+STORED BY 'org.apache.iceberg.mr.hive.HiveIcebergStorageHandler'
+LOCATION 's3a://example-warehouse/telemetry/traces'
+TBLPROPERTIES ('iceberg.catalog' = 'location_based_table',
+               'external.table.purge' = 'false');
+```
 
 将示例中的表名和 `session-123` 替换为实际表名和 Explorer 中的会话 ID。
 
 ```sql
-SELECT trace_id, span_id, service_name, http_response_status_code
+SELECT trace_id, span_id, service_name, http_request_path,
+       http_response_status_code, http_request_body, http_response_body
 FROM telemetry.traces
 WHERE session_id = 'session-123'
 LIMIT 20;
 ```
-
-[Hive Iceberg 配置](https://iceberg.apache.org/docs/latest/hive/)
