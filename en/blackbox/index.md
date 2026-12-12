@@ -9,7 +9,7 @@ title: Softprobe Blackbox
 When a session goes wrong, start with what the user saw and follow the evidence to the exact call behind the problem.
 
 - **Inspect the full session in [Softprobe Explorer](https://explorer.softprobe.ai).** Replay the browser session, read model inputs and outputs, and trace tool calls into backend traces with full HTTP request and response bodies. Trajectory shows what happened in order. Session Graph shows how the calls connect.
-- **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Analyze data in open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
+- **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Explore traces and logs in Grafana with TraceQL and LogQL, or analyze open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
 - **Keep the evidence that used to cost too much to store.** Teams sample traces and drop payloads to control storage costs, sometimes losing the exact details they need to debug. Blackbox uses [thelake](https://github.com/softprobe/thelake)’s compressed Parquet storage to make it affordable to retain full HTTP bodies, model messages, and tool results at scale.
 
 ## Watch a session in Explorer {#watch-a-session-in-explorer}
@@ -21,12 +21,14 @@ Follow a flight search from the traveler's browser to the airline's response. Th
   <track kind="captions" src="/videos/blackbox/session-walkthrough.en.vtt" srclang="en" label="English" default>
 </video>
 
-## Use your existing tools {#use-your-existing-tools}
+## Query your sessions {#query-your-sessions}
 
-- **Keep your OpenTelemetry setup.** [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) · [Forward with a Collector](/en/blackbox/how-to/send-otlp-with-collector)
-- **Keep using Grafana.** Explore Blackbox traces and logs with Grafana's Tempo and Loki data sources through the compatible query APIs. [Loki and Tempo compatibility](https://github.com/softprobe/thelake/tree/main/docs/compat)
-- **Analyze open Parquet.** Popular Parquet readers include Spark, Trino, Presto, Flink, Hive, Impala, ClickHouse, StarRocks, Dremio, Databricks, Amazon Athena, BigQuery, Snowflake, DataFusion, and Polars.
-- **Connect to table snapshots.** Query snapshots directly in DuckDB through the DuckLake catalog. We can help connect your preferred engine to the catalog or publish hourly or nightly table snapshots to an Apache Iceberg catalog. [Query DuckLake with DuckDB](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [Apache Iceberg engines](https://iceberg.apache.org/docs/latest/)
+- **Traces and logs.** [Grafana](/en/blackbox/query/grafana), [TraceQL](/en/blackbox/query/traceql), [LogQL](/en/blackbox/query/logql)
+- **DuckLake catalog.** [DuckDB](/en/blackbox/query/duckdb) queries the current table snapshot directly.
+- **Parquet and Iceberg.** [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake)
+- **More Parquet readers.** [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio), [DataFusion](/en/blackbox/query/datafusion), [Polars](/en/blackbox/query/polars)
+
+Query live tables through the DuckLake catalog or read a [workspace-scoped Parquet snapshot](/en/blackbox/query/duckdb#prepare-a-parquet-snapshot) through your engine's file or external-table reader. We can help connect your preferred engine to the catalog or publish hourly or nightly table snapshots to an Apache Iceberg catalog.
 
 ## Start here
 
@@ -40,6 +42,8 @@ Follow a flight search from the traveler's browser to the airline's response. Th
 ## Instrument your app {#instrument-your-app}
 
 [Choose an instrumentation method](/en/blackbox/instrumentation/) for your AI framework, browser, language SDK, automatic instrumentation, or OBI. Each path shows how to get your first session into Explorer.
+
+Already instrumented? [Send OTLP directly](/en/blackbox/how-to/send-otlp-directly) or [forward with a Collector](/en/blackbox/how-to/send-otlp-with-collector).
 
 ## Investigate Sessions
 

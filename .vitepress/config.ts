@@ -303,6 +303,7 @@ const agentQaSidebarEn = [
     text: 'Get started',
     items: [
       { text: 'What is Blackbox', link: '/en/blackbox/' },
+      { text: 'Query your sessions', link: '/en/blackbox/#query-your-sessions' },
       { text: 'Quick start', link: '/en/blackbox/getting-started' },
       { text: 'CLI', link: '/en/blackbox/cli' },
       { text: 'Configuration', link: '/en/blackbox/configuration' },
@@ -428,6 +429,7 @@ const agentQaSidebarZh = [
     text: '开始使用',
     items: [
       { text: '什么是 Blackbox', link: '/zh/blackbox/' },
+      { text: '查询会话', link: '/zh/blackbox/#query-your-sessions' },
       { text: '快速开始', link: '/zh/blackbox/getting-started' },
       { text: 'CLI', link: '/zh/blackbox/cli' },
       { text: '配置', link: '/zh/blackbox/configuration' },

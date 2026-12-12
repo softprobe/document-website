@@ -9,7 +9,7 @@ title: Softprobe Blackbox
 会话出问题时，从用户看到的内容入手，沿着证据找到问题对应的具体调用。
 
 - **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
-- **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析以开放 Parquet 格式存储的数据。
+- **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。在 Grafana 中用 TraceQL 和 LogQL 查询 trace 和日志，或用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析开放 Parquet 数据。
 - **保留曾因成本而舍弃的证据。** 为了控制存储成本，团队会对 trace 采样或丢弃消息体，有时也会丢掉排查所需的关键细节。Blackbox 借助 [thelake](https://github.com/softprobe/thelake) 的压缩 Parquet 存储，降低大规模保留完整 HTTP 消息体、模型消息和工具结果的成本。
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
@@ -21,12 +21,14 @@ title: Softprobe Blackbox
   <track kind="captions" src="/videos/blackbox/session-walkthrough.zh.vtt" srclang="zh" label="中文" default>
 </video>
 
-## 沿用现有工具 {#use-your-existing-tools}
+## 查询会话 {#query-your-sessions}
 
-- **保留现有的 OpenTelemetry 配置。** [直接上报 OTLP](/zh/blackbox/how-to/send-otlp-directly) · [通过 Collector 转发](/zh/blackbox/how-to/send-otlp-with-collector)
-- **继续使用 Grafana。** 通过兼容的查询 API，使用 Grafana 的 Tempo 和 Loki 数据源查看 Blackbox 中的 trace 与日志。[Loki 与 Tempo 兼容性](https://github.com/softprobe/thelake/tree/main/docs/compat)
-- **分析开放 Parquet 数据。** Spark、Trino、Presto、Flink、Hive、Impala、ClickHouse、StarRocks、Dremio、Databricks、Amazon Athena、BigQuery、Snowflake、DataFusion 和 Polars 等常用工具都能读取 Parquet。
-- **接入表快照。** DuckDB 可通过 DuckLake Catalog 直接查询表快照。我们可以协助将你使用的引擎接入 Catalog，或每小时或每晚将表快照发布到 Apache Iceberg Catalog。[使用 DuckDB 查询 DuckLake](https://github.com/softprobe/thelake/blob/main/docs/how-to/adhoc-duckdb.md) · [Apache Iceberg 引擎](https://iceberg.apache.org/docs/latest/)
+- **Trace 与日志。** [Grafana](/zh/blackbox/query/grafana)、[TraceQL](/zh/blackbox/query/traceql)、[LogQL](/zh/blackbox/query/logql)
+- **DuckLake Catalog。** 使用 [DuckDB](/zh/blackbox/query/duckdb) 直接查询当前表快照。
+- **Parquet 与 Iceberg。** [Spark](/zh/blackbox/query/spark)、[Trino](/zh/blackbox/query/trino)、[ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)
+- **更多 Parquet 读取工具。** [Presto](/zh/blackbox/query/presto)、[Flink](/zh/blackbox/query/flink)、[Hive](/zh/blackbox/query/hive)、[Impala](/zh/blackbox/query/impala)、[StarRocks](/zh/blackbox/query/starrocks)、[Dremio](/zh/blackbox/query/dremio)、[DataFusion](/zh/blackbox/query/datafusion)、[Polars](/zh/blackbox/query/polars)
+
+通过 DuckLake Catalog 查询实时表，或用引擎的文件读取器或外部表查询[单个工作区的 Parquet 快照](/zh/blackbox/query/duckdb#prepare-a-parquet-snapshot)。我们可以协助将你使用的引擎接入 Catalog，或每小时或每晚将表快照发布到 Apache Iceberg Catalog。
 
 ## Blackbox 能做什么
 
@@ -61,3 +63,5 @@ Blackbox 是 Web 应用与 AI Agent 的**在线会话捕获与审查**路径。E
 ## 为应用接入埋点 {#instrument-your-app}
 
 [选择埋点方式](/zh/blackbox/instrumentation/)，查看 AI 框架、浏览器、各语言 SDK、自动埋点和 OBI 的接入方法。
+
+应用已完成埋点？可以[直接上报 OTLP](/zh/blackbox/how-to/send-otlp-directly)，也可以[通过 Collector 转发](/zh/blackbox/how-to/send-otlp-with-collector)。
