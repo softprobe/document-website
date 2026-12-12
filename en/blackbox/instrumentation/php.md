@@ -39,7 +39,7 @@ OTEL_PHP_AUTOLOAD_ENABLED=true php app.php
 
 ## Try the PHP Travel OTA session
 
-Start with the published `v3.0.0-rc.4-classic-php` profile. It runs PHP 8.4.28 with Slim 4.16.1 and Guzzle 7.18.0. The external bundle adds OpenTelemetry PHP SDK 1.19.0, OTLP exporter 1.7.0, the PHP extension 1.5.0, and Slim and Guzzle instrumentation 1.5.1. [Published PHP profile](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.4-classic-php) · [Runnable capture recipe](https://github.com/softprobe/blackbox/tree/ec588f67ff70f9320a8f9958920804ce183708c0/examples/ingestion/php)
+Start with the published `v3.0.0-rc.4-classic-php` profile. It runs PHP 8.4.28 with Slim 4.16.1 and Guzzle 7.18.0. The external bundle adds OpenTelemetry PHP SDK 1.19.0, OTLP exporter 1.7.0, the PHP extension 1.5.0, and Slim and Guzzle instrumentation 1.5.1. [Published PHP profile](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.4-classic-php) · [Runnable capture recipe](https://github.com/softprobe/blackbox/tree/ff2fe8a657cd32d914700245bdfb39892604d7f5/examples/ingestion/php)
 
 ```text
 docker.io/softprobe/demo-ota:v3.0.0-rc.4-classic-php@sha256:2aeb3f12f0f8b23ab8f1a7572b69a924a44ffbb67d69e711284a000680b6cef9

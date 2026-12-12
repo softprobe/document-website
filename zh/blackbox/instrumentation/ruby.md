@@ -12,7 +12,7 @@ title: Ruby 的 OpenTelemetry 埋点
 
 ## 体验 Ruby Travel OTA 会话
 
-使用已发布的 `v3.0.0-rc.3-classic-ruby` 配置，其中包含 Ruby 3.4.13 和 Rack 3.2.9。构建外置采集包，然后运行已写入会话的验证脚本。采集包固定使用 OpenTelemetry Ruby SDK 1.14.0、OTLP exporter 0.37.1、Rack 埋点 0.32.0 和 Net::HTTP 埋点 0.30.0。[已发布的 Ruby 配置](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.3-classic-ruby) · [可运行的采集示例](https://github.com/softprobe/blackbox/tree/4183846474cb3c988b27b8b0a7cabc4cebbbfed8/examples/ingestion/ruby)
+使用已发布的 `v3.0.0-rc.3-classic-ruby` 配置，其中包含 Ruby 3.4.13 和 Rack 3.2.9。构建外置采集包，然后运行已写入会话的验证脚本。采集包固定使用 OpenTelemetry Ruby SDK 1.14.0、OTLP exporter 0.37.1、Rack 埋点 0.32.0 和 Net::HTTP 埋点 0.30.0。[已发布的 Ruby 配置](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.3-classic-ruby) · [可运行的采集示例](https://github.com/softprobe/blackbox/tree/ff2fe8a657cd32d914700245bdfb39892604d7f5/examples/ingestion/ruby)
 
 验证结果将浏览器、Rack 服务、独立的支付授权和出票通知调用关联到同一个会话。搜索、预订、支付出票和订单查询均保留经批准的 HTTP 消息体和浏览器回放。Rack 采集会遮盖证件号码、银行卡号和 CVV。浏览器通过同源网关上报，由网关在服务端添加工作区上报密钥。
 
