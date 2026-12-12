@@ -121,14 +121,14 @@ The tiers share an ingestion key and correlate spans through `session.id`, `gen_
 
 ## Choose a published container flavor
 
-Use these tags with `docker.io/softprobe/demo-ota`. The plain images support instrumentation configured outside the application.
+Use the published `v3.0.0-rc.1` tags with `docker.io/softprobe/demo-ota`. The pre-instrumented tags include the capture fixes below. With the plain tags, configure instrumentation outside the application. [Published container tags](https://hub.docker.com/r/softprobe/demo-ota/tags?name=v3.0.0-rc.1)
 
 | Flavor | Pre-instrumented tag | Plain app tag |
 | --- | --- | --- |
-| Classic web | `v3.0.0-classic-blackbox` | `v3.0.0-classic` |
-| Vercel AI | `v3.0.0-vercel-ai-blackbox` | `v3.0.0-vercel-ai` |
-| LangGraph | `v3.0.0-langgraph-py-blackbox` | `v3.0.0-langgraph-py` |
-| Google ADK | `v3.0.0-google-adk-py-blackbox` | `v3.0.0-google-adk-py` |
+| Classic web | `v3.0.0-rc.1-classic-blackbox` | `v3.0.0-rc.1-classic` |
+| Vercel AI | `v3.0.0-rc.1-vercel-ai-blackbox` | `v3.0.0-rc.1-vercel-ai` |
+| LangGraph | `v3.0.0-rc.1-langgraph-py-blackbox` | `v3.0.0-rc.1-langgraph-py` |
+| Google ADK | `v3.0.0-rc.1-google-adk-py-blackbox` | `v3.0.0-rc.1-google-adk-py` |
 
 ## Run the demo in one Docker command
 
@@ -141,7 +141,7 @@ export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
 
 docker run --rm --privileged -p 127.0.0.1:8080:8080 \
   -e INGESTION_KEY \
-  docker.io/softprobe/demo-ota:v3.0.0-classic-blackbox
+  docker.io/softprobe/demo-ota:v3.0.0-rc.1-classic-blackbox
 ```
 
 ### Start an AI flavor
@@ -155,21 +155,21 @@ export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_GEMINI_API_KEY"
 docker run --rm --privileged -p 127.0.0.1:8080:8080 \
   -e INGESTION_KEY \
   -e GOOGLE_GENERATIVE_AI_API_KEY \
-  docker.io/softprobe/demo-ota:v3.0.0-vercel-ai-blackbox
+  docker.io/softprobe/demo-ota:v3.0.0-rc.1-vercel-ai-blackbox
 ```
 
-Use `v3.0.0-langgraph-py-blackbox` or `v3.0.0-google-adk-py-blackbox` to run the same trip with a Python agent.
+Use `v3.0.0-rc.1-langgraph-py-blackbox` or `v3.0.0-rc.1-google-adk-py-blackbox` to run the same trip with a Python agent.
 
-For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/api/thelake/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the image uses the bundled OpenTelemetry Java agent. HTTP body availability depends on the backend instrumentation and protocol.
+For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/api/thelake/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the bundled OpenTelemetry Java agent captures Java HTTP spans and status codes. Use the Linux OBI launch above for the allowed request and response bodies in this walkthrough.
 
 ### Build the capture fixes for v3.0.0 {#build-the-capture-fixes-for-v3-0-0}
 
-The published v3.0.0 Blackbox images predate fixes for full-session capture. The classic image misses browser order-lookup bodies and uses the secrets-only input policy. Vercel AI misses agent approval and payment spans, and LangGraph can capture both requests twice. Google ADK 2.16.1 fails to start with the OpenTelemetry versions bundled in its published Blackbox image. Use the candidate overlay below to run these fixes against the same v3.0.0 application.
+The published v3.0.0 Blackbox images predate fixes for full-session capture. The classic image misses browser order-lookup bodies and uses the secrets-only input policy. Vercel AI misses agent approval and payment spans, and LangGraph can capture both requests twice. Google ADK 2.16.1 fails to start with the OpenTelemetry versions bundled in its published Blackbox image. The published `v3.0.0-rc.1` tags include these fixes. To apply the same capture setup to the original plain `v3.0.0` image, build the overlay from this source revision.
 
 ```sh
 git clone https://github.com/softprobe/demo-ota.git
 cd demo-ota
-git checkout --detach 96eecc9d06c41c6a4f66c2a62a223780b2d0f8c8
+git checkout --detach 17cd8fecf4a05b10fb4fba24709707e2b21589b8
 flavor=google-adk-py
 docker build --build-arg "BASE_IMAGE=docker.io/softprobe/demo-ota:v3.0.0-${flavor}" \
   -f "docker/Dockerfile.${flavor}-blackbox" -t "demo-ota-capture:${flavor}" .
@@ -198,11 +198,11 @@ Copy the session ID and the UTC time window to [query this same run](/en/blackbo
 
 ## How each tier is instrumented
 
-The [`docker/blackbox/`](https://github.com/softprobe/demo-ota/tree/v3.0.0/docker/blackbox) directory in `softprobe/demo-ota` wires all three tiers onto the plain flavor images without modifying any file under `apps/`, `agents/`, or `services/`:
+The [`docker/blackbox/`](https://github.com/softprobe/demo-ota/tree/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/blackbox) directory in `softprobe/demo-ota` wires all three tiers onto the plain flavor images without modifying any file under `apps/`, `agents/`, or `services/`:
 
 ### Browser (`@softprobe/web-record`)
 
-[`docker/blackbox/10-blackbox.sh`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/10-blackbox.sh) generates `/__softprobe/ota-init.js` and `/__softprobe/chat-init.js` at container startup and injects `<script src="/__softprobe/web-record.js"></script><script src="/__softprobe/chat-init.js"></script>` into HTML responses through Nginx `sub_filter`:
+[`docker/blackbox/10-blackbox.sh`](https://github.com/softprobe/demo-ota/blob/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/blackbox/10-blackbox.sh) generates `/__softprobe/ota-init.js` and `/__softprobe/chat-init.js` at container startup and injects `<script src="/__softprobe/web-record.js"></script><script src="/__softprobe/chat-init.js"></script>` into HTML responses through Nginx `sub_filter`:
 
 - Sets `serviceName` to `travel-web` in chat and `travel-ota-web` on the classic site. Both initializers use `inputCapture: "secrets-only"` and export traces and recordings. The classic initializer enables semantic UI actions.
 - Configures [`httpBodyCapture.routes`](/en/blackbox/reference/web-record#httpbodycaptureoptions-and-httpbodycaptureroute) with wildcard `*` segments to trace business `POST` calls while skipping background `GET` polling.
@@ -213,7 +213,7 @@ See [`@softprobe/web-record`](/en/blackbox/reference/web-record) and [`WebRecord
 
 ### AI agent server (`@softprobe/vercel-ai-sdk` and `softprobe-py`)
 
-In `vercel-ai-blackbox`, [`docker/blackbox/init-vercel-ai.mjs`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/init-vercel-ai.mjs) runs via `NODE_OPTIONS="--import /opt/softprobe/node/init-vercel-ai.mjs"` before `agents/vercel-ai/server.mjs` starts:
+In `vercel-ai-blackbox`, [`docker/blackbox/init-vercel-ai.mjs`](https://github.com/softprobe/demo-ota/blob/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/blackbox/init-vercel-ai.mjs) runs via `NODE_OPTIONS="--import /opt/softprobe/node/init-vercel-ai.mjs"` before `agents/vercel-ai/server.mjs` starts:
 
 ```js
 import { context } from "@opentelemetry/api";
@@ -228,11 +228,11 @@ initVercelAiTelemetry({
 });
 ```
 
-In `langgraph-py-blackbox` and `google-adk-py-blackbox`, [`docker/blackbox/sitecustomize.py`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/sitecustomize.py) loads via `PYTHONPATH=/opt/softprobe/python`, configures the agent runtime tracer and its instrumented integrations, and propagates W3C `traceparent` and `baggage` (`session.id` and `sp.session.id`) headers to `travel-ota`.
+In `langgraph-py-blackbox` and `google-adk-py-blackbox`, [`docker/blackbox/sitecustomize.py`](https://github.com/softprobe/demo-ota/blob/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/blackbox/sitecustomize.py) loads via `PYTHONPATH=/opt/softprobe/python`, configures the agent runtime tracer and its instrumented integrations, and propagates W3C `traceparent` and `baggage` (`session.id` and `sp.session.id`) headers to `travel-ota`.
 
 ### Java backend (OpenTelemetry OBI)
 
-[`docker/Dockerfile.classic-blackbox`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/Dockerfile.classic-blackbox) and the AI `-blackbox` Dockerfiles install official OpenTelemetry OBI `v1.0.0` inside the container. [`docker/blackbox/20-obi-post-start.sh`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/20-obi-post-start.sh) renders [`docker/blackbox/obi.yaml.template`](https://github.com/softprobe/demo-ota/blob/v3.0.0/docker/blackbox/obi.yaml.template), selects the `app.jar` Java process (`OTEL_SERVICE_NAME=travel-ota`), propagates W3C `headers`, enables PostgreSQL query capture, redacts `cardNumber` and `cvv` on payment routes, and extracts JSON bodies for `/api/flights/*`, `/v1/payments/*`, `/v1/notifications/*`, and `/ndc/v21.3/*`.
+[`docker/Dockerfile.classic-blackbox`](https://github.com/softprobe/demo-ota/blob/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/Dockerfile.classic-blackbox) and the AI `-blackbox` Dockerfiles install official OpenTelemetry OBI `v1.0.0` inside the container. [`docker/blackbox/20-obi-post-start.sh`](https://github.com/softprobe/demo-ota/blob/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/blackbox/20-obi-post-start.sh) renders [`docker/blackbox/obi.yaml.template`](https://github.com/softprobe/demo-ota/blob/17cd8fecf4a05b10fb4fba24709707e2b21589b8/docker/blackbox/obi.yaml.template), selects the `app.jar` Java process (`OTEL_SERVICE_NAME=travel-ota`), propagates W3C `headers`, enables PostgreSQL query capture, redacts `cardNumber` and `cvv` on payment routes, and extracts JSON bodies for `/api/flights/*`, `/v1/payments/*`, `/v1/notifications/*`, and `/ndc/v21.3/*`.
 
 To use OBI with another service, follow the [Blackbox OBI instrumentation guide](/en/blackbox/instrumentation/obi).
 
