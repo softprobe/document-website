@@ -1,0 +1,45 @@
+---
+title: 查询会话
+---
+
+# 查询会话
+
+根据你想对录制会话做什么，选择相应的查询工具。
+
+| 查询任务 | 从这里开始 |
+| --- | --- |
+| 打开会话、回放浏览器、追踪调用或在浏览器中运行 SQL | [Softprobe Explorer](/zh/blackbox/query/explorer) |
+| 让编码 Agent 找到会话并解释发生了什么 | [MCP](/zh/blackbox/query/mcp) |
+| 从脚本或内部工具搜索会话与 trace | [HTTP API](/zh/blackbox/query/http-api) |
+| 用现有的可观测性工具查看 trace 和日志 | [Grafana](/zh/blackbox/query/grafana)、[TraceQL](/zh/blackbox/query/traceql)、[LogQL](/zh/blackbox/query/logql) |
+| 用自己的引擎分析指定时间范围内的会话 | [查询引擎](#query-engines) |
+
+## 连接外部引擎
+
+Blackbox 将会话数据存为 Parquet 文件，由 DuckLake 管理表与快照。外部引擎可以通过两种方式接入，两种方式都**直接读取仓库中的同一批文件**。
+
+- **直连 DuckLake。** 如果引擎有兼容的 DuckLake Connector，请为它配置工作区 Catalog 和仓库访问权限。[DuckDB 指南](/zh/blackbox/query/duckdb)介绍如何连接本机 SQLite Catalog 或自托管 PostgreSQL Catalog。
+- **通过 Iceberg 连接。** 如果引擎支持 Iceberg，可通过 Catalog 集成提供指向现有文件的 Iceberg 元数据。[配置 Iceberg Catalog](/zh/blackbox/query/iceberg)。
+
+从下方选择你的引擎，查看连接步骤和会话查询示例。[Trino 指南](/zh/blackbox/query/trino)介绍了两种 Catalog 接入方式。
+
+## 查询引擎 {#query-engines}
+
+- [Amazon Athena](/zh/blackbox/query/athena)
+- [BigQuery](/zh/blackbox/query/bigquery)
+- [ClickHouse](/zh/blackbox/query/clickhouse)
+- [Databricks](/zh/blackbox/query/databricks)
+- [DataFusion](/zh/blackbox/query/datafusion)
+- [Dremio](/zh/blackbox/query/dremio)
+- [DuckDB](/zh/blackbox/query/duckdb)
+- [Flink](/zh/blackbox/query/flink)
+- [Hive](/zh/blackbox/query/hive)
+- [Impala](/zh/blackbox/query/impala)
+- [Polars](/zh/blackbox/query/polars)
+- [Presto](/zh/blackbox/query/presto)
+- [Snowflake](/zh/blackbox/query/snowflake)
+- [Spark](/zh/blackbox/query/spark)
+- [StarRocks](/zh/blackbox/query/starrocks)
+- [Trino](/zh/blackbox/query/trino)
+
+如果经常按 `user.id` 或 `order.id` 等属性筛选，可以查看[列提升指南](/zh/blackbox/query/column-promotion)。

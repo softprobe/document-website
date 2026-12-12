@@ -39,11 +39,9 @@ S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. 
 - **Built-in Explorer.** [Find sessions and run SQL in Softprobe Explorer](/en/blackbox/query/explorer).
 - **Agents and automation.** Ask your coding agent to find and inspect sessions with [MCP](/en/blackbox/query/mcp). Connect scripts and internal tools with the [HTTP API](/en/blackbox/query/http-api).
 - **Traces and logs.** [Grafana](/en/blackbox/query/grafana), [TraceQL](/en/blackbox/query/traceql), [LogQL](/en/blackbox/query/logql)
-- **Read DuckLake tables.** [DuckDB](/en/blackbox/query/duckdb), [Spark](/en/blackbox/query/spark), [Trino](/en/blackbox/query/trino), [DataFusion](/en/blackbox/query/datafusion)
-- **Connect to Iceberg tables.** [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake), [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio)
-- **Analyze in Python.** [Polars](/en/blackbox/query/polars)
+- **Query engines.** Read the same Blackbox tables in place through DuckLake or Iceberg. [Find the connection guide for your engine](/en/blackbox/query/#query-engines).
 
-A DuckLake client reads the catalog and queries the existing Parquet files in place. Start with [DuckDB](/en/blackbox/query/duckdb) or use a connector that supports your catalog version and storage. For Iceberg engines, [expose your tables through an Iceberg catalog](/en/blackbox/query/iceberg). We can help connect a bridge that reads the existing files. [DuckLake clients](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
+[Choose how to query your sessions](/en/blackbox/query/).
 
 ## Start here
 

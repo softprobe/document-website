@@ -39,11 +39,9 @@ title: Softprobe Blackbox
 - **内置 Explorer。** [在 Softprobe Explorer 中查找会话和运行 SQL](/zh/blackbox/query/explorer)。
 - **Agent 与自动化。** 通过 [MCP](/zh/blackbox/query/mcp) 让编码 Agent 查找和检查会话，或通过 [HTTP API](/zh/blackbox/query/http-api) 接入脚本和内部工具。
 - **Trace 与日志。** [Grafana](/zh/blackbox/query/grafana)、[TraceQL](/zh/blackbox/query/traceql)、[LogQL](/zh/blackbox/query/logql)
-- **读取 DuckLake 表。** [DuckDB](/zh/blackbox/query/duckdb)、[Spark](/zh/blackbox/query/spark)、[Trino](/zh/blackbox/query/trino)、[DataFusion](/zh/blackbox/query/datafusion)
-- **接入 Iceberg 表。** [ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)、[Presto](/zh/blackbox/query/presto)、[Flink](/zh/blackbox/query/flink)、[Hive](/zh/blackbox/query/hive)、[Impala](/zh/blackbox/query/impala)、[StarRocks](/zh/blackbox/query/starrocks)、[Dremio](/zh/blackbox/query/dremio)
-- **用 Python 分析。** [Polars](/zh/blackbox/query/polars)
+- **查询引擎。** 通过 DuckLake 或 Iceberg 原地读取同一套 Blackbox 表。[查看你的引擎接入指南](/zh/blackbox/query/#query-engines)。
 
-DuckLake 客户端读取 Catalog 并直接查询现有的 Parquet 文件。可以先用 [DuckDB](/zh/blackbox/query/duckdb)，也可以选择支持你的 Catalog 版本和存储的 Connector。对于 Iceberg 引擎，可以[通过 Iceberg Catalog 提供这些表](/zh/blackbox/query/iceberg)。我们可以协助接入直接读取现有文件的桥接。[DuckLake 客户端](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
+[选择适合你的会话查询方式](/zh/blackbox/query/)。
 
 ## Blackbox 能做什么
 

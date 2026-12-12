@@ -10,7 +10,7 @@ title: 通过 Iceberg 接入 Blackbox 表
 
 1. 确认工作区的 DuckLake Catalog、元数据 Schema 和仓库路径。先接入一个工作区，并为引擎授予仅读取该工作区的表与文件的权限。
 2. 选择支持 DuckLake 版本、表功能和引擎所需 Catalog 协议的集成。[DuckIceLake](https://github.com/KellerKev/duckicelake) 是一种可独立部署的 REST 桥接，适用于以 PostgreSQL 为 Catalog 的 DuckLake。配置桥接以提供工作区的表，让元数据与 DuckLake 的提交和保留策略保持同步。也可以接入已提供这些表的 Iceberg Catalog。
-3. 在[查询会话](/zh/blackbox/#query-your-sessions)中打开对应引擎的指南，配置 Catalog 连接和要读取的命名空间及表。使用 Iceberg REST 集成时，填写桥接的 URL 和凭证。
+3. 打开[对应引擎的接入指南](/zh/blackbox/query/#query-engines)，配置 Catalog 连接和要读取的命名空间及表。使用 Iceberg REST 集成时，填写桥接的 URL 和凭证。
 
 ## 验证会话和数据文件
 
