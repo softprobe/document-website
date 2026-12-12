@@ -113,6 +113,24 @@ handler.flush()
 
 Blackbox 原生接收 OpenTelemetry GenAI（`gen_ai.*`）、Arize OpenInference（`openinference-instrumentation-langchain` 与 `@arizeai/openinference-instrumentation-langchain`）以及 Traceloop OpenLLMetry（`opentelemetry-instrumentation-langchain`）生成的 span。如果服务已启用上述任一 OpenTelemetry 埋点，无需额外注册第二个 callback handler，只需将标准 OTLP HTTP 追踪导出至 `https://explorer.softprobe.ai/api/thelake/v1/traces`，携带 `Authorization=Bearer spk_...` 并设置独立的 `OTEL_SERVICE_NAME`。请在 span 上传递 `gen_ai.conversation.id` 或 `session.id`，以便将多轮对话归入同一 Session。
 
+### 在 TypeScript LangGraph 中使用 OpenInference {#run-typescript-langgraph-with-openinference}
+
+构建 [Travel OTA TypeScript LangGraph 版本](https://github.com/softprobe/demo-ota/tree/949f80736030e6e3f65ea6699dff0dea1f789a37#typescript-langgraph)，运行浏览器、LangGraph AI Agent 和现有 Java REST 服务。验证使用 Node.js 22.24.0、LangGraph 1.8.0、LangChain Core 1.5.4 和 OpenInference 4.2.6。
+
+在 Agent 环境中安装 `@arizeai/openinference-instrumentation-langchain@4.2.6`。启动时注册带有 OTLP HTTP/protobuf trace exporter 的 Node tracer provider，并配置 [Blackbox 地址和写入密钥](/zh/blackbox/configuration#send-telemetry)。对 Agent 导入的同一个 LangChain callback manager 模块启用埋点。
+
+```ts
+import * as CallbackManagerModule from "@langchain/core/callbacks/manager";
+import { LangChainInstrumentation } from "@arizeai/openinference-instrumentation-langchain";
+
+new LangChainInstrumentation({ tracerProvider: provider })
+  .manuallyInstrument(CallbackManagerModule);
+```
+
+调用 Graph 时通过 `configurable.thread_id` 和 `metadata.session_id` 传入会话 ID。Travel OTA 的预加载脚本在发送查询请求时激活原生搜索工具 Span，在 Agent 中采集获准记录的审核和支付数据，并由 OBI 记录 Java 业务 Span。Anthropic 示例设置 `LANGCHAIN_CALLBACKS_BACKGROUND=false` 和 `ANTHROPIC_OPEN_TELEMETRY=false`，确保工具 Span 在请求发出前可用，并让 OpenInference 为每次模型调用生成一个 Span。[可运行的采集示例](https://github.com/softprobe/blackbox/tree/7100ddb6fe8cca474356cbb44738e18015c474a2/examples/ingestion/langgraph-js)
+
+在已存储的 Session 中检查模型消息和 token 用量、工具输入和输出、搜索工具到 HTTP 客户端再到 Java 服务的父子关系、浏览器中的审核与支付，以及独立的出票事件。如果 Anthropic 返回可见的思考内容，预加载脚本会将推理 Span 关联到原生模型 Span。[已存储的会话和验证记录](https://github.com/softprobe/dev/issues/572#issuecomment-7659884444)
+
 ### 将 Python OpenInference 工具与 HTTP 调用关联 {#link-a-python-openinference-tool-to-its-http-calls}
 
 demo-ota v3.0.0 Python LangGraph 流程使用 `openinference-instrumentation-langchain==0.1.87` 和 OpenTelemetry HTTP exporter `1.46.1` 验证了 `http/protobuf`。使用同一个 tracer provider，通过 `LangChainInstrumentor` 和 `HTTPXClientInstrumentor` 分别为 LangChain 和 HTTPX 添加埋点。如果已安装 Softprobe 自动埋点，将 `SOFTPROBE_LANGCHAIN` 设为 `0`。在 LangChain 调用的 `metadata["session_id"]` 中传入对话 ID。[Arize Python 埋点](https://pypi.org/project/openinference-instrumentation-langchain/0.1.87/)

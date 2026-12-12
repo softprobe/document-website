@@ -113,6 +113,24 @@ handler.flush()
 
 Blackbox natively ingests OpenTelemetry GenAI (`gen_ai.*`), Arize OpenInference (`openinference-instrumentation-langchain` and `@arizeai/openinference-instrumentation-langchain`), and Traceloop OpenLLMetry (`opentelemetry-instrumentation-langchain`) spans. If your service already uses one of these OpenTelemetry instrumentations, export OTLP HTTP traces with the standard `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, `OTEL_EXPORTER_OTLP_TRACES_HEADERS`, and `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` settings instead of adding a second callback handler. Include `gen_ai.conversation.id` or `session.id` on spans so turns group into Sessions.
 
+### Run TypeScript LangGraph with OpenInference {#run-typescript-langgraph-with-openinference}
+
+Build the [Travel OTA TypeScript LangGraph profile](https://github.com/softprobe/demo-ota/tree/949f80736030e6e3f65ea6699dff0dea1f789a37#typescript-langgraph). Run the browser, the LangGraph AI agent and the existing Java REST service. The verified agent uses Node.js 22.24.0, LangGraph 1.8.0, LangChain Core 1.5.4 and OpenInference 4.2.6.
+
+Install `@arizeai/openinference-instrumentation-langchain@4.2.6` alongside the agent. In its startup configuration, register a Node tracer provider with an OTLP HTTP/protobuf trace exporter and use the [Blackbox endpoint and ingestion key](/en/blackbox/configuration#send-telemetry). Instrument the same LangChain callback manager module the agent imports.
+
+```ts
+import * as CallbackManagerModule from "@langchain/core/callbacks/manager";
+import { LangChainInstrumentation } from "@arizeai/openinference-instrumentation-langchain";
+
+new LangChainInstrumentation({ tracerProvider: provider })
+  .manuallyInstrument(CallbackManagerModule);
+```
+
+Pass the conversation ID in `configurable.thread_id` and `metadata.session_id` when invoking the graph. The Travel OTA preload makes the native search tool span current for its outgoing request. It captures approved review and payment payloads in the agent, while OBI records the Java business spans. The Anthropic run uses `LANGCHAIN_CALLBACKS_BACKGROUND=false` and `ANTHROPIC_OPEN_TELEMETRY=false` so the tool span is available before the request and OpenInference supplies one model span per call. [Runnable capture example](https://github.com/softprobe/blackbox/tree/7100ddb6fe8cca474356cbb44738e18015c474a2/examples/ingestion/langgraph-js)
+
+In the stored session, check the model messages and token counts, tool arguments and results, the search tool-to-HTTP-to-Java parent chain, browser review and payment, and the separate ticket issuance event. The preload links reasoning spans to the native generation when an Anthropic response supplies visible thinking blocks. [Committed session and evidence](https://github.com/softprobe/dev/issues/572#issuecomment-7659884444)
+
 ### Link a Python OpenInference tool to its HTTP calls
 
 The demo-ota v3.0.0 Python LangGraph trip was verified with `openinference-instrumentation-langchain==0.1.87` and the OpenTelemetry HTTP exporter `1.46.1` using `http/protobuf`. Instrument LangChain with `LangChainInstrumentor` and HTTPX with `HTTPXClientInstrumentor` using the same tracer provider. Set `SOFTPROBE_LANGCHAIN=0` if the Softprobe auto-instrumentation is installed. Carry your conversation ID in the LangChain call's `metadata["session_id"]`. [Arize Python instrumentation](https://pypi.org/project/openinference-instrumentation-langchain/0.1.87/)
