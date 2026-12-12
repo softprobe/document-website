@@ -4,6 +4,8 @@ title: 用编码 Agent 排查会话
 
 # 用编码 Agent 排查会话
 
+如果只知道问题发生的时间，可以先[通过 MCP 查找会话](/zh/blackbox/query/mcp)。
+
 1. 将编码 Agent 连接到 Blackbox MCP。本机用户可[选择对应的客户端](/zh/blackbox/getting-started#connect-local-mcp)。托管云端用户可[在 Agent 中连接并登录](/zh/blackbox/coding-agent-skills)。
 2. 把 Explorer 中的会话链接或会话 ID 发给 Agent，并询问需要核实的结果。
 
