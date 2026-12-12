@@ -19,4 +19,4 @@ LIMIT 20;
 
 [Spark DuckLake Connector 配置](https://github.com/motherduckdb/ducklake-spark#postgres-ducklake-catalog)
 
-如果工作区的表已经通过 Iceberg 提供，可以[配置 Spark 的 Iceberg Catalog](https://iceberg.apache.org/docs/latest/spark-configuration/)，并在同一查询中使用对应的 Catalog 和命名空间。
+如果工作区已经[通过 Iceberg 提供表](/zh/blackbox/query/iceberg)，可以[配置 Spark 的 Iceberg Catalog](https://iceberg.apache.org/docs/latest/spark-configuration/)，并在同一查询中使用对应的 Catalog 和命名空间。

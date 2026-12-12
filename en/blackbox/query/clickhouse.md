@@ -4,7 +4,7 @@ title: Query sessions with ClickHouse
 
 # Query sessions with ClickHouse
 
-Use ClickHouse to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use ClickHouse to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Connect the Iceberg REST catalog that exposes your workspace with a ClickHouse `DataLakeCatalog` database. Give ClickHouse access to the catalog and the storage it references. The example uses `blackbox_lake` as the database and `telemetry` as the Iceberg namespace.
 

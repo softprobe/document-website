@@ -4,7 +4,7 @@ title: Query sessions with StarRocks
 
 # Query sessions with StarRocks
 
-Use StarRocks to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use StarRocks to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Create a StarRocks Iceberg external catalog that points to the workspace’s catalog. For Iceberg REST, set `iceberg.catalog.type` to `rest` and use the catalog endpoint provided by your deployment.
 

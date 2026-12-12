@@ -19,4 +19,4 @@ LIMIT 20;
 
 [Trino DuckLake Connector 配置](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
 
-如果工作区的表已经通过 Iceberg 提供，可以[配置 Trino 的 Iceberg Catalog](https://trino.io/docs/current/connector/iceberg.html)，并在同一查询中使用对应的 Catalog 和命名空间。
+如果工作区已经[通过 Iceberg 提供表](/zh/blackbox/query/iceberg)，可以[配置 Trino 的 Iceberg Catalog](https://trino.io/docs/current/connector/iceberg.html)，并在同一查询中使用对应的 Catalog 和命名空间。

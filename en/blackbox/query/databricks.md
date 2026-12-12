@@ -4,7 +4,7 @@ title: Query sessions with Databricks
 
 # Query sessions with Databricks
 
-Use Databricks to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use Databricks to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Use Lakehouse Federation to expose the workspace’s Iceberg table in Unity Catalog. Create a foreign catalog for a supported source such as AWS Glue, and grant your SQL warehouse access to the table’s storage. Run the query in Databricks SQL.
 

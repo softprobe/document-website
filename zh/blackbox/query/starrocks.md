@@ -4,7 +4,7 @@ title: 用 StarRocks 查询会话
 
 # 用 StarRocks 查询会话
 
-用 StarRocks 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/#query-your-sessions)接入 Blackbox 表。
+用 StarRocks 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/query/iceberg)接入 Blackbox 表。
 
 创建指向工作区 Catalog 的 StarRocks Iceberg 外部 Catalog。使用 Iceberg REST 时，将 `iceberg.catalog.type` 设为 `rest`，并使用部署提供的 Catalog 端点。
 

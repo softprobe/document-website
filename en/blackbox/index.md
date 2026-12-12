@@ -13,6 +13,7 @@ It’s the flight recorder for your business. It keeps a record of what customer
 - **Inspect the full session in [Softprobe Explorer](https://explorer.softprobe.ai).** Replay the browser session, read model inputs and outputs, and trace tool calls into backend traces with full HTTP request and response bodies. Trajectory shows what happened in order. Session Graph shows how the calls connect.
 - **Work with your existing tools.** Send OpenTelemetry traces and logs over OTLP, directly or through a Collector. Query sessions in the built-in Explorer, explore traces and logs in Grafana with TraceQL and LogQL, or analyze open Parquet with DuckDB, Spark, Trino, ClickHouse, Databricks, Athena, BigQuery, and Snowflake.
 - **Keep the evidence that used to cost too much to store.** Teams sample traces and drop payloads to control storage costs. Blackbox uses compressed Parquet to make it practical to retain full HTTP bodies, model messages, and tool results at scale. When you self-host, you choose where the evidence lives.
+- **Speed up recurring queries.** Promote frequently queried attributes such as `user.id` or `order.id` to typed columns. TheLake’s benchmark measured **about 3× to 6× faster** workflow aggregations using a promoted column. [Column promotion](/en/blackbox/query/column-promotion) · [Benchmark](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#2-workspace-column-promotion-promoted-vs-variant-sql--sml-read-scaling)
 
 ## Watch a session in Explorer {#watch-a-session-in-explorer}
 
@@ -41,7 +42,7 @@ S3 Standard storage costs 2.3¢ per GB-month for the first 50 TB in US East (N. 
 - **Connect to Iceberg tables.** [ClickHouse](/en/blackbox/query/clickhouse), [Databricks](/en/blackbox/query/databricks), [Amazon Athena](/en/blackbox/query/athena), [BigQuery](/en/blackbox/query/bigquery), [Snowflake](/en/blackbox/query/snowflake), [Presto](/en/blackbox/query/presto), [Flink](/en/blackbox/query/flink), [Hive](/en/blackbox/query/hive), [Impala](/en/blackbox/query/impala), [StarRocks](/en/blackbox/query/starrocks), [Dremio](/en/blackbox/query/dremio)
 - **Analyze in Python.** [Polars](/en/blackbox/query/polars)
 
-A DuckLake client reads the catalog and queries the existing Parquet files in place. Start with [DuckDB](/en/blackbox/query/duckdb) or use a connector that supports your catalog version and storage. For Iceberg engines, we can help connect a catalog integration that exposes your tables. A metadata bridge can reuse the existing files when it supports your table features. [DuckLake clients](https://ducklake.select/docs/stable/#list-of-ducklake-clients) · [Iceberg REST bridge example](https://github.com/KellerKev/duckicelake)
+A DuckLake client reads the catalog and queries the existing Parquet files in place. Start with [DuckDB](/en/blackbox/query/duckdb) or use a connector that supports your catalog version and storage. For Iceberg engines, [expose your tables through an Iceberg catalog](/en/blackbox/query/iceberg). We can help connect a bridge that reads the existing files. [DuckLake clients](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
 
 ## Start here
 

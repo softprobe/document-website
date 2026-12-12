@@ -4,7 +4,7 @@ title: Query sessions with Dremio
 
 # Query sessions with Dremio
 
-Use Dremio to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use Dremio to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Add the workspace’s Iceberg REST catalog as a Dremio source. Give the source access to the catalog and the storage it references. In the SQL editor, query the workspace table through the source.
 

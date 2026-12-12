@@ -4,7 +4,7 @@ title: Query sessions with Presto
 
 # Query sessions with Presto
 
-Use Presto to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use Presto to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Configure the Presto Iceberg connector with the catalog that serves the workspace’s tables. Use the REST catalog type and set `iceberg.rest.uri` if the catalog exposes a REST endpoint. The query assumes your Presto catalog is named `iceberg`.
 

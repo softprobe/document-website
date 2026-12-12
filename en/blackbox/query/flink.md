@@ -4,7 +4,7 @@ title: Query sessions with Flink
 
 # Query sessions with Flink
 
-Use Flink to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use Flink to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 In the Flink SQL client, load the Iceberg runtime for your Flink version. Configure an Iceberg catalog pointing to the workspace’s tables, then query the registered table in batch mode.
 

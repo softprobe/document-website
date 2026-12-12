@@ -19,4 +19,4 @@ LIMIT 20;
 
 [Spark DuckLake connector setup](https://github.com/motherduckdb/ducklake-spark#postgres-ducklake-catalog)
 
-If your workspace already exposes its tables through Iceberg, [configure Spark’s Iceberg catalog](https://iceberg.apache.org/docs/latest/spark-configuration/) and use its catalog and namespace in the same query.
+If your workspace already [exposes its tables through Iceberg](/en/blackbox/query/iceberg), [configure Spark’s Iceberg catalog](https://iceberg.apache.org/docs/latest/spark-configuration/) and use its catalog and namespace in the same query.

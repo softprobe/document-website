@@ -4,7 +4,7 @@ title: Query sessions with Hive
 
 # Query sessions with Hive
 
-Use Hive to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use Hive to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Use Hive’s Iceberg storage handler with the metastore where your workspace’s Iceberg tables are registered. If you use a separate Iceberg catalog, connect it through Hive’s Iceberg catalog configuration before querying the table.
 

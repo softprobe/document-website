@@ -19,4 +19,4 @@ LIMIT 20;
 
 [Trino DuckLake connector setup](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
 
-If your workspace already exposes its tables through Iceberg, [configure Trino’s Iceberg catalog](https://trino.io/docs/current/connector/iceberg.html) and use its catalog and namespace in the same query.
+If your workspace already [exposes its tables through Iceberg](/en/blackbox/query/iceberg), [configure Trino’s Iceberg catalog](https://trino.io/docs/current/connector/iceberg.html) and use its catalog and namespace in the same query.

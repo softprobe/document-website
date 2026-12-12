@@ -4,7 +4,7 @@ title: Query sessions with Impala
 
 # Query sessions with Impala
 
-Use Impala to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/#query-your-sessions) that exposes your Blackbox tables.
+Use Impala to query the workspace’s Iceberg table in place. Start with an [Iceberg catalog integration](/en/blackbox/query/iceberg) that exposes your Blackbox tables.
 
 Connect Impala to the Hive Metastore that holds the workspace’s Iceberg table. When the table is already registered there, query it directly by database and table name.
 

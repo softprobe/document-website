@@ -307,6 +307,7 @@ const blackboxQueryMethods = [
   ['Spark', 'spark'],
   ['Trino', 'trino'],
   ['DataFusion', 'datafusion'],
+  ['Iceberg', 'iceberg'],
   ['ClickHouse', 'clickhouse'],
   ['Databricks', 'databricks'],
   ['Amazon Athena', 'athena'],
@@ -329,7 +330,10 @@ function blackboxQuerySidebar(locale: DocLocale) {
     items: blackboxQueryMethods.map(([text, slug]) => ({
       text,
       link: `/${locale}/blackbox/query/${slug}`,
-    })),
+    })).concat({
+      text: locale === 'zh' ? '列提升' : 'Column promotion',
+      link: `/${locale}/blackbox/query/column-promotion`,
+    }),
   }
 }
 

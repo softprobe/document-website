@@ -4,7 +4,7 @@ title: 用 Dremio 查询会话
 
 # 用 Dremio 查询会话
 
-用 Dremio 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/#query-your-sessions)接入 Blackbox 表。
+用 Dremio 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/query/iceberg)接入 Blackbox 表。
 
 在 Dremio 中将工作区的 Iceberg REST Catalog 添加为数据源。为该数据源授予 Catalog 和关联存储的读取权限，然后在 SQL 编辑器中通过该数据源查询工作区表。
 

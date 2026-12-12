@@ -4,7 +4,7 @@ title: 用 Impala 查询会话
 
 # 用 Impala 查询会话
 
-用 Impala 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/#query-your-sessions)接入 Blackbox 表。
+用 Impala 直接查询工作区的 Iceberg 表。先通过 [Iceberg Catalog 集成](/zh/blackbox/query/iceberg)接入 Blackbox 表。
 
 将 Impala 连接到已注册工作区 Iceberg 表的 Hive Metastore。表已注册时，直接用数据库名和表名查询。
 

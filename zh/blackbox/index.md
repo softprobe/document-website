@@ -13,6 +13,7 @@ title: Softprobe Blackbox
 - **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
 - **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。在内置的 Explorer 中查询会话，在 Grafana 中用 TraceQL 和 LogQL 查询 trace 和日志，或用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析开放 Parquet 数据。
 - **保留曾因成本而舍弃的证据。** 团队为了控制存储成本，会对 trace 采样或丢弃消息体。Blackbox 使用压缩 Parquet 存储，可以经济地大规模保留完整 HTTP 消息体、模型消息和工具结果。自托管时，你可以选择将数据存在哪里。
+- **加速常用查询。** 将 `user.id` 或 `order.id` 等常用查询属性提升为有类型的列。TheLake 基准测试中，使用提升后的列进行工作流分组，查询速度提升了**约 3 到 6 倍**。[列提升](/zh/blackbox/query/column-promotion) · [基准测试](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#2-workspace-column-promotion-promoted-vs-variant-sql--sml-read-scaling)
 
 ## 在 Explorer 中查看示例会话 {#watch-a-session-in-explorer}
 
@@ -41,7 +42,7 @@ title: Softprobe Blackbox
 - **接入 Iceberg 表。** [ClickHouse](/zh/blackbox/query/clickhouse)、[Databricks](/zh/blackbox/query/databricks)、[Amazon Athena](/zh/blackbox/query/athena)、[BigQuery](/zh/blackbox/query/bigquery)、[Snowflake](/zh/blackbox/query/snowflake)、[Presto](/zh/blackbox/query/presto)、[Flink](/zh/blackbox/query/flink)、[Hive](/zh/blackbox/query/hive)、[Impala](/zh/blackbox/query/impala)、[StarRocks](/zh/blackbox/query/starrocks)、[Dremio](/zh/blackbox/query/dremio)
 - **用 Python 分析。** [Polars](/zh/blackbox/query/polars)
 
-DuckLake 客户端读取 Catalog 并直接查询现有的 Parquet 文件。可以先用 [DuckDB](/zh/blackbox/query/duckdb)，也可以选择支持你的 Catalog 版本和存储的 Connector。对于 Iceberg 引擎，我们可以协助接入能够提供这些表的 Catalog 集成。如果元数据桥接支持表所用的功能，就可以复用现有文件。[DuckLake 客户端](https://ducklake.select/docs/stable/#list-of-ducklake-clients) · [Iceberg REST 桥接示例](https://github.com/KellerKev/duckicelake)
+DuckLake 客户端读取 Catalog 并直接查询现有的 Parquet 文件。可以先用 [DuckDB](/zh/blackbox/query/duckdb)，也可以选择支持你的 Catalog 版本和存储的 Connector。对于 Iceberg 引擎，可以[通过 Iceberg Catalog 提供这些表](/zh/blackbox/query/iceberg)。我们可以协助接入直接读取现有文件的桥接。[DuckLake 客户端](https://ducklake.select/docs/stable/#list-of-ducklake-clients)
 
 ## Blackbox 能做什么
 
