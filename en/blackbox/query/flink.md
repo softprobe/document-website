@@ -6,7 +6,7 @@ title: Query sessions with Flink
 
 Use Flink batch SQL to read Blackbox’s existing Parquet files through an Iceberg REST catalog. [Set up an Iceberg catalog integration](/en/blackbox/query/iceberg).
 
-The example was verified with Flink `2.3.1`, Iceberg Flink Runtime `1.12.0` for Flink `2.3`, the Iceberg AWS bundle `1.12.0`, and Hadoop client `3.4.3`. Flink reads the span timestamp as `TIMESTAMP(9)`. Use an Iceberg catalog that encodes column bounds in nanoseconds for this type. The unmodified DuckIceLake `4de2eab` emits microsecond bounds and can silently omit matching spans. [Flink Iceberg setup](https://iceberg.apache.org/docs/latest/flink-configuration/).
+The example was verified with Flink `2.3.1`, Iceberg Flink Runtime `1.12.0` for Flink `2.3`, the Iceberg AWS bundle `1.12.0`, and Hadoop client `3.4.3`. Flink reads the span timestamp as `TIMESTAMP(9)`. Use an Iceberg catalog that encodes column bounds in nanoseconds for this type. The [patched DuckIceLake v2 example](https://github.com/softprobe/blackbox/tree/dd9a0d560fcacfda4c445020fe47492053fb2786/examples/iceberg) publishes nanosecond bounds alongside the original warehouse paths. [Flink Iceberg setup](https://iceberg.apache.org/docs/latest/flink-configuration/).
 
 Load the connector and storage dependencies in Flink. Open the SQL client and replace the catalog, OAuth and read-only S3 settings with your own.
 

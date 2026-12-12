@@ -48,3 +48,5 @@ spark-submit --master 'local[2]' --packages org.duckdb:duckdb_jdbc:2.0.1.0 query
 ## 确认 Connector 兼容性
 
 MotherDuck Spark Connector 支持写入 DuckLake。Spark 4.0.1 和 4.1.4 配合 Iceberg 1.12.0，在为 Blackbox trace 表生成查询计划时会拒绝 Iceberg 的 `timestamp_ns` 类型。可通过上述 Spark JDBC 路径读取该表。[MotherDuck Connector 支持范围](https://github.com/motherduckdb/ducklake-spark#limitations) · [Iceberg Spark 类型](https://iceberg.apache.org/docs/latest/spark-writes/)
+
+Spark 4.3.0 提供纳秒时间戳类型预览版。Iceberg 1.12.0 已发布的 Spark Runtime 适用于 Spark 3.5、4.0 和 4.1。在 Spark 4.3 Iceberg Runtime 通过原始 Blackbox 表结构的验证前，请使用已验证的 JDBC 路径。[Spark 4.3 发布说明](https://spark.apache.org/releases/spark-release-4-3-0.html) · [Iceberg 1.12.0 支持范围](https://iceberg.apache.org/blog/apache-iceberg-1.12.0-release/)
