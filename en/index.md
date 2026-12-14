@@ -9,16 +9,16 @@ hero:
   actions:
     - theme: brand
       text: Blackbox
-      link: /en/blackbox/getting-started
+      link: /en/blackbox
     - theme: alt
       text: UI Testing
-      link: /en/ui-testing/agent-quickstart
+      link: /en/ui-testing
     - theme: alt
       text: Lisa
       link: /en/lisa/
     - theme: alt
       text: Arex
-      link: /en/arex/getting-started
+      link: /en/arex
 features:
   - title: Arex
     details: Attach the Java agent to your service, record real traffic, and replay it as regression tests with dependencies auto-mocked and CI/CD gates.
