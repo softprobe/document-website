@@ -9,16 +9,16 @@ hero:
   actions:
     - theme: brand
       text: Blackbox
-      link: /zh/blackbox/getting-started
+      link: /zh/blackbox/
     - theme: alt
       text: UI 测试
-      link: /zh/ui-testing/agent-quickstart
+      link: /zh/ui-testing/
     - theme: alt
       text: Lisa
       link: /zh/lisa/
     - theme: alt
       text: Arex
-      link: /zh/arex/getting-started
+      link: /zh/arex/
 features:
   - title: Arex
     details: 为 Java 服务挂载 Agent，录制真实生产流量并自动 Mock 依赖，以回归测试和 CI/CD 门禁方式回放与对比差异。
