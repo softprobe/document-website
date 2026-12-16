@@ -12,7 +12,7 @@ title: 自托管 Blackbox
 | --- | --- |
 | Kubernetes | [使用 Helm 安装](/zh/blackbox/install-helm)。使用 SQLite 运行单个 Pod，或使用 PostgreSQL 独立扩缩各个工作负载。 |
 | 自己管理的服务器 | [使用 PostgreSQL 运行单个服务](#run-one-server-with-postgresql)。使用 Blackbox 可执行文件和持久化 Parquet 目录。 |
-| 本地容器环境 | [使用 Docker Compose 运行 Explorer](#run-explorer-with-docker-compose)。同时启动 Explorer、PostgreSQL 和遥测服务。 |
+| 本地容器环境 | [在 Docker 中运行 Explorer](#run-explorer-with-docker-compose)。启动使用 SQLite Catalog 的 Blackbox 和内置 Explorer。 |
 
 如果想用可执行文件在本机试用，请参见[在本机运行 Blackbox](/zh/blackbox/getting-started#run-on-your-machine)。
 
@@ -47,21 +47,24 @@ CONFIG_FILE=/absolute/path/to/blackbox.yaml \
 
 SQLite 支持隔离的工作区存储。PostgreSQL 支持隔离或共享的工作区存储。隔离模式为各工作区分配独立的 Parquet 存储位置。
 
-## 使用 Docker Compose 运行 Explorer {#run-explorer-with-docker-compose}
+## 在 Docker 中运行 Explorer {#run-explorer-with-docker-compose}
 
-Explorer 仓库提供用于运行本地工作区的 Compose 文件。请在装有 Docker Compose 的机器上运行以下命令。
+在装有 Docker 且满足 [Blackbox 构建要求](https://github.com/softprobe/blackbox#readme)的 Linux 机器上构建 Blackbox 镜像。
 
 ### 1. 启动本地服务 {#_1-start-the-local-stack}
 
-克隆 Explorer 仓库并启动服务。
+克隆 Blackbox，构建镜像，并使用持久化数据卷启动服务。
 
 ```bash
-git clone https://github.com/softprobe/explorer.git
-cd explorer
-docker compose up -d
+git clone https://github.com/softprobe/blackbox.git
+cd blackbox
+make image IMAGE=blackbox:local
+docker run -d --name blackbox -p 127.0.0.1:8090:8090 \
+  -v blackbox-data:/home/softprobe blackbox:local \
+  /app/bin/blackbox up --host 0.0.0.0 --otlp-http-port 0 --otlp-grpc-port 0
 ```
 
-打开 `http://127.0.0.1:8787`。在 `AUTH_MODE=local` 模式下，Explorer 直接打开工作区，无需登录。
+打开 `http://127.0.0.1:8090`。在 `AUTH_MODE=local` 模式下，Explorer 直接打开工作区，无需登录。
 
 ### 2. 发送遥测到本地 Explorer {#_2-send-telemetry-to-your-local-explorer}
 
@@ -70,7 +73,7 @@ docker compose up -d
 ```bash
 export OTEL_SERVICE_NAME="my-agent"
 export SOFTPROBE_AGENT_NAME="my-agent"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8090/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 
@@ -78,23 +81,23 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 
 ### 3. 连接本地 MCP {#_3-connect-local-mcp}
 
-将编码 Agent 连接到 `http://127.0.0.1:8787/mcp`。如果使用 OpenCode，请在项目目录中运行命令，将 MCP 服务器写入项目配置。
+将编码 Agent 连接到 `http://127.0.0.1:8090/mcp`。如果使用 OpenCode，请在项目目录中运行命令，将 MCP 服务器写入项目配置。
 
 ::: code-group
 
 ```bash [Claude Code]
-claude mcp remove blackbox-local 2>/dev/null; claude mcp add --transport http blackbox-local http://127.0.0.1:8787/mcp
+claude mcp remove blackbox-local 2>/dev/null; claude mcp add --transport http blackbox-local http://127.0.0.1:8090/mcp
 ```
 
 ```bash [Codex]
-codex mcp add blackbox-local --url http://127.0.0.1:8787/mcp
+codex mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 ```
 
 ```json [Cursor]
 {
   "mcpServers": {
     "blackbox-local": {
-      "url": "http://127.0.0.1:8787/mcp"
+      "url": "http://127.0.0.1:8090/mcp"
     }
   }
 }
@@ -104,14 +107,14 @@ codex mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 {
   "mcpServers": {
     "blackbox-local": {
-      "url": "http://127.0.0.1:8787/mcp"
+      "url": "http://127.0.0.1:8090/mcp"
     }
   }
 }
 ```
 
 ```bash [OpenCode]
-opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
+opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 ```
 
 ```json [VS Code / Copilot]
@@ -119,7 +122,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
   "servers": {
     "blackbox-local": {
       "type": "http",
-      "url": "http://127.0.0.1:8787/mcp"
+      "url": "http://127.0.0.1:8090/mcp"
     }
   }
 }
@@ -129,7 +132,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 {
   "mcpServers": {
     "blackbox-local": {
-      "httpUrl": "http://127.0.0.1:8787/mcp"
+      "httpUrl": "http://127.0.0.1:8090/mcp"
     }
   }
 }
@@ -139,7 +142,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 {
   "mcpServers": {
     "blackbox-local": {
-      "serverUrl": "http://127.0.0.1:8787/mcp"
+      "serverUrl": "http://127.0.0.1:8090/mcp"
     }
   }
 }
