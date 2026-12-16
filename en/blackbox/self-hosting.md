@@ -12,7 +12,7 @@ Run Blackbox on your infrastructure to keep recorded sessions in storage you man
 | --- | --- |
 | Kubernetes | [Install with Helm](/en/blackbox/install-helm). Run one pod with SQLite or use PostgreSQL to scale workloads independently. |
 | A server you manage | [Run one server with PostgreSQL](#run-one-server-with-postgresql). Use the Blackbox executable and a persistent Parquet directory. |
-| A local container stack | [Run Explorer with Docker Compose](#run-explorer-with-docker-compose). Start Explorer, PostgreSQL, and the telemetry services together. |
+| A local container | [Run Explorer in Docker](#run-explorer-with-docker-compose). Start Blackbox with its built-in Explorer and a SQLite catalog. |
 
 To try Blackbox on your machine with the executable, follow [Run Blackbox locally](/en/blackbox/getting-started#run-on-your-machine).
 
@@ -47,21 +47,24 @@ With `AUTH_MODE=local`, apps send telemetry directly and users open Explorer and
 
 The server accepts SQLite with isolated workspace storage, or PostgreSQL with isolated or shared workspace storage. Isolated storage gives each workspace its own Parquet location.
 
-## Run Explorer with Docker Compose
+## Run Explorer in Docker {#run-explorer-with-docker-compose}
 
-The Explorer repository includes a Compose file for a local workspace. Run these commands on a machine with Docker Compose.
+Build the Blackbox image on a Linux machine with Docker and the [Blackbox build requirements](https://github.com/softprobe/blackbox#readme).
 
 ### 1. Start the local stack
 
-Clone the Explorer repository and start the services.
+Clone Blackbox, build the image, and start it with a persistent data volume.
 
 ```bash
-git clone https://github.com/softprobe/explorer.git
-cd explorer
-docker compose up -d
+git clone https://github.com/softprobe/blackbox.git
+cd blackbox
+make image IMAGE=blackbox:local
+docker run -d --name blackbox -p 127.0.0.1:8090:8090 \
+  -v blackbox-data:/home/softprobe blackbox:local \
+  /app/bin/blackbox up --host 0.0.0.0 --otlp-http-port 0 --otlp-grpc-port 0
 ```
 
-Open `http://127.0.0.1:8787`. With `AUTH_MODE=local`, Explorer opens your workspace without a sign-in prompt.
+Open `http://127.0.0.1:8090`. With `AUTH_MODE=local`, Explorer opens your workspace without a sign-in prompt.
 
 ### 2. Send telemetry to your local Explorer
 
@@ -70,7 +73,7 @@ Point your OpenTelemetry trace exporter at the local ingest endpoint.
 ```bash
 export OTEL_SERVICE_NAME="my-agent"
 export SOFTPROBE_AGENT_NAME="my-agent"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8090/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 
@@ -78,23 +81,23 @@ Run your app or agent. Open Explorer to inspect the captured sessions, spans, an
 
 ### 3. Connect local MCP
 
-Connect your coding agent to `http://127.0.0.1:8787/mcp`. For OpenCode, run the command from your project directory so it saves the server to your project configuration.
+Connect your coding agent to `http://127.0.0.1:8090/mcp`. For OpenCode, run the command from your project directory so it saves the server to your project configuration.
 
 ::: code-group
 
 ```bash [Claude Code]
-claude mcp remove blackbox-local 2>/dev/null; claude mcp add --transport http blackbox-local http://127.0.0.1:8787/mcp
+claude mcp remove blackbox-local 2>/dev/null; claude mcp add --transport http blackbox-local http://127.0.0.1:8090/mcp
 ```
 
 ```bash [Codex]
-codex mcp add blackbox-local --url http://127.0.0.1:8787/mcp
+codex mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 ```
 
 ```json [Cursor]
 {
   "mcpServers": {
     "blackbox-local": {
-      "url": "http://127.0.0.1:8787/mcp"
+      "url": "http://127.0.0.1:8090/mcp"
     }
   }
 }
@@ -104,14 +107,14 @@ codex mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 {
   "mcpServers": {
     "blackbox-local": {
-      "url": "http://127.0.0.1:8787/mcp"
+      "url": "http://127.0.0.1:8090/mcp"
     }
   }
 }
 ```
 
 ```bash [OpenCode]
-opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
+opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 ```
 
 ```json [VS Code / Copilot]
@@ -119,7 +122,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
   "servers": {
     "blackbox-local": {
       "type": "http",
-      "url": "http://127.0.0.1:8787/mcp"
+      "url": "http://127.0.0.1:8090/mcp"
     }
   }
 }
@@ -129,7 +132,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 {
   "mcpServers": {
     "blackbox-local": {
-      "httpUrl": "http://127.0.0.1:8787/mcp"
+      "httpUrl": "http://127.0.0.1:8090/mcp"
     }
   }
 }
@@ -139,7 +142,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8787/mcp
 {
   "mcpServers": {
     "blackbox-local": {
-      "serverUrl": "http://127.0.0.1:8787/mcp"
+      "serverUrl": "http://127.0.0.1:8090/mcp"
     }
   }
 }

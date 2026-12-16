@@ -14,6 +14,10 @@ Explorer is built into Blackbox. Open `http://127.0.0.1:8090` after running `bla
 
 [Follow a recorded session from browser action to backend response](/en/blackbox/how-to/investigate-a-failure).
 
+In **Settings**, choose **English** or **中文** under **Language**. Explorer remembers your choice in the browser.
+
+On a recorded session, open **Labels** to save a review or expected behavior. Use **Manage labels** to define a field, then open its card, enter a value, and select **Save label**. You can add a note or attach the selected span as evidence.
+
 ## Run SQL in Explorer {#run-sql-in-explorer}
 
 Open **SQL** in the sidebar to query your workspace. Paste this query, replace `session-123` with the session you opened, and select **Run**. Adjust the time bounds if the session is older than 24 hours.
