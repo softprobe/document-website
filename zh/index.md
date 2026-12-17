@@ -25,7 +25,7 @@ features:
     link: /zh/arex/
     linkText: 了解 Arex
   - title: Blackbox
-    details: 关联捕获浏览器、后端（OBI eBPF）与 LLM 会话及 HTTP 报文，在 Explorer 中排查或通过编码 Agent MCP 插件诊断。
+    details: 关联捕获浏览器、后端（OBI eBPF）与 LLM 会话及 HTTP 报文，在 Explorer 中排查，或由编码 Agent 通过 MCP 诊断。
     link: /zh/blackbox/
     linkText: 了解 Blackbox
   - title: UI 测试

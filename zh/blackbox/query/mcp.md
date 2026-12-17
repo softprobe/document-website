@@ -6,7 +6,7 @@ title: 通过 MCP 查询会话
 
 让编码 Agent 查找已录制的会话，追踪跨服务调用，并找出能说明问题的具体 span。通过 Blackbox MCP，Agent 可以在与你讨论代码的同一个对话里读取会话摘要、trace、日志和已采集的消息体。
 
-[将 Agent 连接到本机 Blackbox](/zh/blackbox/getting-started#connect-local-mcp)，或[连接并登录托管云端](/zh/blackbox/coding-agent-skills)。如果你能访问多个云端工作区，请告诉 Agent 要查询哪个。
+[将 Agent 连接到本机 Blackbox](/zh/blackbox/getting-started#connect-local-mcp)，或[连接并登录托管云端](/zh/blackbox/coding-agent-skills)。该服务使用 MCP `2026-07-28`，并通过 `io.modelcontextprotocol/skills` 提供排查技能。如果你能访问多个云端工作区，请告诉 Agent 要查询哪个。
 
 ## 按时间范围查找会话
 

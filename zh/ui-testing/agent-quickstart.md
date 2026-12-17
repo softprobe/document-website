@@ -6,26 +6,9 @@ title: 用编码 Agent 快速开始
 
 在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中，只需一句话即可自动完成 Softprobe 测试搭建、配置编写、用例生成与本地运行验证。
 
-## 安装插件或技能
+## 添加 MCP 服务
 
-安装 `softprobe-blackbox` 插件（包含技能与托管 Blackbox MCP），或仅安装技能：
-
-::: code-group
-
-```text [Claude Code]
-/plugin marketplace add softprobe/softprobe-plugin
-/plugin install softprobe-blackbox@softprobe
-```
-
-```bash [OpenCode]
-opencode plugin add @softprobe/opencode-blackbox
-```
-
-```bash [Cursor、Codex 或 Antigravity（仅安装技能）]
-npx skills add softprobe/softprobe-plugin -g -y
-```
-
-:::
+将 `https://explorer.softprobe.ai/mcp` 添加为 `blackbox`。该服务使用 MCP `2026-07-28`，并通过 `io.modelcontextprotocol/skills` 提供技能。各客户端命令见 [用编码 Agent 排查](/zh/blackbox/coding-agent-skills)。
 
 仅做无埋点 UI 测试（不校验后端 API 调用）时，无需注册 Explorer 账号、无需登录 MCP，也无需 `INGESTION_KEY`。
 

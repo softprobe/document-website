@@ -6,26 +6,9 @@ title: Start with a coding agent
 
 Use your AI coding agent (Claude Code, Cursor, Codex, OpenCode, or Antigravity) to set up, write, and run Softprobe tests or Blackbox tracing from one sentence.
 
-## Install the plugin or skills
+## Add the MCP server
 
-Install the `softprobe-blackbox` plugin (includes skills and hosted Blackbox MCP), or install only the skills:
-
-::: code-group
-
-```text [Claude Code]
-/plugin marketplace add softprobe/softprobe-plugin
-/plugin install softprobe-blackbox@softprobe
-```
-
-```bash [OpenCode]
-opencode plugin add @softprobe/opencode-blackbox
-```
-
-```bash [Cursor, Codex, or Antigravity (skills only)]
-npx skills add softprobe/softprobe-plugin -g -y
-```
-
-:::
+Add `https://explorer.softprobe.ai/mcp` as `blackbox`. The server speaks MCP `2026-07-28` and serves skills with `io.modelcontextprotocol/skills`. Client commands are on [Investigate with a coding agent](/en/blackbox/coding-agent-skills).
 
 For UI-only tests without backend assertions, you do not need an Explorer account, MCP login, or an `INGESTION_KEY`.
 

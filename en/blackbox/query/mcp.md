@@ -6,7 +6,7 @@ title: Query sessions with MCP
 
 Ask your coding agent to find a recorded session, follow it across services, and show the exact span that explains what happened. Blackbox MCP lets the agent read session summaries, traces, logs, and captured payloads in the same conversation where you work on the code.
 
-[Connect your agent to local Blackbox](/en/blackbox/getting-started#connect-local-mcp) or [connect and sign in to Managed Cloud](/en/blackbox/coding-agent-skills). For Managed Cloud, tell the agent which workspace to query when you have access to more than one.
+[Connect your agent to local Blackbox](/en/blackbox/getting-started#connect-local-mcp) or [connect and sign in to Managed Cloud](/en/blackbox/coding-agent-skills). The server speaks MCP `2026-07-28` and serves investigation skills with `io.modelcontextprotocol/skills`. For Managed Cloud, tell the agent which workspace to query when you have access to more than one.
 
 ## Find a session from a time window
 
