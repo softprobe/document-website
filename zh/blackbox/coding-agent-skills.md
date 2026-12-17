@@ -4,7 +4,7 @@ title: 用编码 Agent 排查
 
 # 在编码 Agent 中使用 Blackbox
 
-通过 Softprobe 插件市场（[`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)）安装 Blackbox 插件（`softprobe-blackbox@softprobe`），即可将你的 AI 编码 Agent 连接到 Softprobe Explorer，并在浏览器中使用现有 Explorer 账号完成登录。Blackbox 为编码 Agent 提供 25 个 MCP 工具与排查技能，可用于查询 Session、检查 Span 与 Trace、查看关联日志、读取紧凑的语义动作时间线、自动发现服务与 Agent、管理 Workspace Ingestion Key、管理 Lisa 分诊实例并生成项目接入配置。
+通过 Softprobe 插件市场（[`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)）安装 Blackbox 插件（`softprobe-blackbox@softprobe`），即可将你的 AI 编码 Agent 连接到 Softprobe Explorer，并在浏览器中使用现有 Explorer 账号完成登录。Blackbox 为编码 Agent 提供 26 个 MCP 工具与排查技能，可用于查询 Session、检查 Span 与 Trace、读取浏览器画面录制、查看关联日志、读取紧凑的语义动作时间线、自动发现服务与 Agent、管理 Workspace Ingestion Key、管理 Lisa 分诊实例并生成项目接入配置。
 
 这与**捕获**（`@softprobe/web-record` 浏览器 SDK、OBI 或 AI 框架 SDK）不同。捕获负责记录 Session。Blackbox 插件与 MCP 工具让编码 Agent **管理工作区接入密钥、配置项目并排查 Session**。
 
@@ -98,12 +98,12 @@ opencode mcp auth blackbox
 
 ## 3. 可用的 Blackbox MCP 工具
 
-Blackbox 提供 25 个 MCP 工具，涵盖账号与工作区、遥测排查、E2E 测试生成、工作区接入密钥管理与 Lisa 实例管理：
+Blackbox 提供 26 个 MCP 工具，涵盖账号与工作区、遥测排查、E2E 测试生成、工作区接入密钥管理与 Lisa 实例管理：
 
 | 分类 | 工具 | 用途 |
 |------|------|------|
 | **账号与工作区** | `whoami`、`list_workspaces`、`select_workspace` | 查看当前登录用户、列出可用工作区、切换当前工作区 |
-| **Session 与 E2E 测试** | `search_sessions`、`get_session`、`get_session_spans`、`get_session_semantic_actions` | 按服务、Agent、状态或时间范围检索 Session，读取 Session 元数据与 Span，并读取带定位器与触发 `trace_id` 的紧凑语义动作时间线以生成 E2E 测试 |
+| **Session 与 E2E 测试** | `search_sessions`、`get_session`、`get_session_spans`、`get_session_ui_recording`、`get_session_semantic_actions` | 按服务、Agent、状态或时间范围检索 Session，读取 Session 元数据与 Span，读取浏览器画面录制，并读取带定位器与触发 `trace_id` 的紧凑语义动作时间线以生成 E2E 测试 |
 | **Span 与 Trace 排查** | `search_spans`、`get_span`、`search_traces`、`get_trace`、`list_trace_tags`、`list_trace_tag_values` | 筛选 GenAI、工具调用与 HTTP Span，查看完整分布式 Trace，并发现 Trace 标签键与标签值 |
 | **日志排查** | `logs_by_session`、`logs_by_trace` | 读取与指定 Session 或 Trace 关联的结构化日志 |
 | **服务、Agent 与密钥管理** | `list_services`、`list_agents`、`list_ingestion_keys`、`create_ingestion_key`、`get_ingestion_key`、`rotate_ingestion_key`、`bootstrap_project` | 从遥测中自动发现服务（`service.name`）与 AI Agent（`agent.name`）、管理 Workspace Ingestion Key，并生成项目接入配置提示词 |

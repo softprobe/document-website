@@ -66,6 +66,7 @@ The response contains `columns`, `rows`, and `row_count`. You can also [run SQL 
 | --- | --- |
 | Search traces within a time range | `POST /v1/traces/search` |
 | Search spans across services or within a session | `POST /v1/spans/search` |
+| Read the browser screen recording for a session | `GET /v1/sessions/{session_id}/recording` |
 | Read the attributes and captured payload for a specific span | `GET /v1/spans/{span_id}` |
 | Search traces with TraceQL or logs with LogQL | [Tempo-compatible API](/en/blackbox/query/traceql), [Loki-compatible API](/en/blackbox/query/logql) |
 

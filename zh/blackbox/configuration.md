@@ -140,6 +140,7 @@ Chart 创建使用 HTTP `8090` 端口的集群内部 `ClusterIP` Service。下�
 | 连接 MCP | `POST /mcp` | 查询 |
 | 搜索已记录的遥测 | `POST /v1/sessions/search`、`POST /v1/traces/search` 或 `POST /v1/spans/search` | 查询 |
 | 获取一条记录 | `GET /v1/sessions/{session_id}`、`GET /v1/traces/{trace_id}` 或 `GET /v1/spans/{span_id}` | 查询 |
+| 读取浏览器画面录制 | `GET /v1/sessions/{session_id}/recording` | 查询 |
 | 在隔离工作区中运行 SQL | `POST /v1/query/sql` | 查询 |
 | 发送 OTLP/HTTP | `POST /v1/traces`、`POST /v1/logs` 或 `POST /v1/metrics` | 接收 |
 | 提交评分 | `POST /v1/scores` | 接收 |

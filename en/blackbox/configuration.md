@@ -140,6 +140,7 @@ Each Service exposes `GET /health` and `GET /ready`. The split maintenance and s
 | Connect MCP | `POST /mcp` | Query |
 | Search recorded telemetry | `POST /v1/sessions/search`, `POST /v1/traces/search`, or `POST /v1/spans/search` | Query |
 | Fetch a record | `GET /v1/sessions/{session_id}`, `GET /v1/traces/{trace_id}`, or `GET /v1/spans/{span_id}` | Query |
+| Read a browser screen recording | `GET /v1/sessions/{session_id}/recording` | Query |
 | Run SQL in an isolated workspace | `POST /v1/query/sql` | Query |
 | Send OTLP/HTTP | `POST /v1/traces`, `POST /v1/logs`, or `POST /v1/metrics` | Ingest |
 | Submit a score | `POST /v1/scores` | Ingest |
