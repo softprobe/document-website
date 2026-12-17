@@ -10,7 +10,7 @@ title: 编写第一个 AI 辅助 Web 测试
 
 ## 推荐方式：使用 AI 编码 Agent 一句话完成
 
-在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中安装 `softprobe/softprobe-plugin` 后，编码 Agent 会自动完成依赖安装、`e2e.config.ts` 生成、测试编写与本地运行验证：
+在 Claude Code、Cursor、Codex、OpenCode 或 Antigravity 中添加 Blackbox MCP 服务后，编码 Agent 会自动完成依赖安装、`e2e.config.ts` 生成、测试编写与本地运行验证：
 
 1. 直接输入：`"Test this web app with Softprobe"`（无需 Explorer 账号或 `INGESTION_KEY`）。
 2. 如需同时校验后端 API 调用，可输入：`"Set up Blackbox UI tests with backend API validation for this repo"`。

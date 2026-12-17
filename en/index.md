@@ -25,7 +25,7 @@ features:
     link: /en/arex/
     linkText: Explore Arex
   - title: Blackbox
-    details: Capture correlated browser, backend (OBI eBPF), and LLM sessions with HTTP bodies, and debug them in Explorer or via coding-agent MCP plugins.
+    details: Capture correlated browser, backend (OBI eBPF), and LLM sessions with HTTP bodies, and debug them in Explorer or from a coding agent over MCP.
     link: /en/blackbox/
     linkText: Explore Blackbox
   - title: UI Testing
