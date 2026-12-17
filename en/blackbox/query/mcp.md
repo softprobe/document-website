@@ -27,8 +27,11 @@ Add an agent name or user ID if you know it. Use [Softprobe Explorer](/en/blackb
 | --- | --- |
 | Sessions in a time window, filtered by error, user, agent, or model | `search_sessions` |
 | A known session and its calls across services | `get_session`, `get_session_spans` |
+| The browser screen recording for a session | `get_session_ui_recording` |
 | Spans for a service, a full trace, or the captured payload for one span | `search_spans`, `get_trace`, `get_span` |
 | Logs correlated with a session or trace | `logs_by_session`, `logs_by_trace` |
+
+Span tools omit screen recordings. Use `get_session_ui_recording` for the browser recording and `get_session_semantic_actions` for the click and page timeline.
 
 ## Follow up with DuckDB SQL
 

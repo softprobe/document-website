@@ -66,6 +66,7 @@ JSON
 | --- | --- |
 | 按时间范围搜索 trace | `POST /v1/traces/search` |
 | 跨服务或按会话搜索 span | `POST /v1/spans/search` |
+| 读取会话的浏览器画面录制 | `GET /v1/sessions/{session_id}/recording` |
 | 读取指定 span 的属性和消息体 | `GET /v1/spans/{span_id}` |
 | 用 TraceQL 查 trace，或用 LogQL 查日志 | [Tempo 兼容 API](/zh/blackbox/query/traceql)、[Loki 兼容 API](/zh/blackbox/query/logql) |
 

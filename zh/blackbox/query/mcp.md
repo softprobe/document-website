@@ -26,8 +26,11 @@ title: 通过 MCP 查询会话
 | --- | --- |
 | 指定时段内符合错误状态、用户、Agent 或模型条件的会话 | `search_sessions` |
 | 已知的会话及其跨服务调用 | `get_session`、`get_session_spans` |
+| 会话的浏览器画面录制 | `get_session_ui_recording` |
 | 某个服务的 span、完整 trace 或单个 span 的消息体 | `search_spans`、`get_trace`、`get_span` |
 | 与会话或 trace 关联的日志 | `logs_by_session`、`logs_by_trace` |
+
+Span 工具不返回画面录制。浏览器画面录制用 `get_session_ui_recording`，点击和页面时间线用 `get_session_semantic_actions`。
 
 ## 用 DuckDB SQL 进一步分析
 

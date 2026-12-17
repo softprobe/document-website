@@ -4,7 +4,7 @@ title: Investigate with a coding agent
 
 # Use Blackbox with a coding agent
 
-Install the Blackbox plugin (`softprobe-blackbox@softprobe`) from the Softprobe plugin marketplace ([`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)) to connect your AI coding agent to Softprobe Explorer. Sign in through the browser with your existing Explorer account. Blackbox gives your agent 25 MCP tools and investigation skills to query Sessions, inspect spans and traces, read correlated logs, inspect compact semantic action timelines, discover telemetry services and agents, manage Workspace Ingestion Keys, inspect Lisa triage instances, and bootstrap projects.
+Install the Blackbox plugin (`softprobe-blackbox@softprobe`) from the Softprobe plugin marketplace ([`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)) to connect your AI coding agent to Softprobe Explorer. Sign in through the browser with your existing Explorer account. Blackbox gives your agent 26 MCP tools and investigation skills to query Sessions, inspect spans and traces, read the browser screen recording, read correlated logs, inspect compact semantic action timelines, discover telemetry services and agents, manage Workspace Ingestion Keys, inspect Lisa triage instances, and bootstrap projects.
 
 This is separate from **capture** (the `@softprobe/web-record` browser SDK, OBI, or AI framework SDKs). Capture records Sessions. The Blackbox plugin lets your coding agent **manage Workspace Ingestion Keys, bootstrap projects, and investigate Sessions**.
 
@@ -98,12 +98,12 @@ Then ask your coding agent to call `whoami` or `list_workspaces` to confirm acce
 
 ## 3. Available Blackbox MCP tools
 
-Blackbox exposes 25 MCP tools across account context, telemetry investigation, test generation, Workspace Ingestion Keys, and Lisa instances:
+Blackbox exposes 26 MCP tools across account context, telemetry investigation, test generation, Workspace Ingestion Keys, and Lisa instances:
 
 | Category | Tools | Purpose |
 |----------|-------|---------|
 | **Account & workspace** | `whoami`, `list_workspaces`, `select_workspace` | Check signed-in user, list accessible workspaces, and switch the active workspace |
-| **Sessions & E2E tests** | `search_sessions`, `get_session`, `get_session_spans`, `get_session_semantic_actions` | Search Sessions by service, agent, status, or time range, inspect Session metadata and spans, and read a compact semantic action timeline with locators and caused `trace_id`s for AI-driven E2E test generation |
+| **Sessions & E2E tests** | `search_sessions`, `get_session`, `get_session_spans`, `get_session_ui_recording`, `get_session_semantic_actions` | Search Sessions by service, agent, status, or time range, inspect Session metadata and spans, read the browser screen recording, and read a compact semantic action timeline with locators and caused `trace_id`s for AI-driven E2E test generation |
 | **Spans & traces** | `search_spans`, `get_span`, `search_traces`, `get_trace`, `list_trace_tags`, `list_trace_tag_values` | Filter GenAI, tool, and HTTP spans, inspect full distributed traces, and discover trace tag keys and values |
 | **Logs** | `logs_by_session`, `logs_by_trace` | Read structured logs correlated to a Session or trace |
 | **Services, agents & keys** | `list_services`, `list_agents`, `list_ingestion_keys`, `create_ingestion_key`, `get_ingestion_key`, `rotate_ingestion_key`, `bootstrap_project` | Discover telemetry-emitted services (`service.name`) and AI agents (`agent.name`), manage Workspace Ingestion Keys, and generate project instrumentation prompts |
