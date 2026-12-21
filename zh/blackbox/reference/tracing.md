@@ -31,7 +31,7 @@ const client = SoftprobeClient.fromEnv({ serviceName: "my-agent" });
 | 选项 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `ingestionKey` | `string` | 必填 | Workspace Ingestion Key（`spk_...`） |
-| `baseUrl` | `string` | `https://blackbox-ingest.softprobe.ai` | 评分 API 基础地址，不会改变 OTLP trace 导出地址 |
+| `baseUrl` | `string` | `https://blackbox.softprobe.ai` | 评分 API 基础地址，不会改变 OTLP trace 导出地址 |
 | `otlp` | `OtlpExportOptions` | `{}` | `{ endpoint?, tracesEndpoint?, protocol?, headers? }` |
 | `otlpEndpoint` | `string` | 生产环境 traces URL | `otlp.tracesEndpoint` 的兼容别名 |
 | `resourceAttributes` | `Record<string, ResourceAttributeValue>` | `{}` | 附加的 OpenTelemetry 资源属性 |

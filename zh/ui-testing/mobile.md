@@ -473,7 +473,7 @@ const iosEngine = softprobeMobile({
 
 [`@softprobe/e2e/mobile` 示例](#generate-e2e-mobile)包含后端检查；[Maestro 示例](#generate-maestro)侧重移动端 UI。
 
-编码 Agent 可以使用路径 1 或路径 2 采集的、包含 `softprobe.ui.action` span 的移动端会话来编写测试草稿。请先审查并运行生成的测试，再依赖其结果。打开 [Softprobe Explorer](https://blackbox.softprobe.ai) 的 **Sessions** 页面复制目标 `session_id`，或直接让编码 Agent 调用 `search_sessions` 检索会话。
+编码 Agent 可以使用路径 1 或路径 2 采集的、包含 `softprobe.ui.action` span 的移动端会话来编写测试草稿。请先审查并运行生成的测试，再依赖其结果。打开 [Softprobe Explorer](https://blackbox.softprobe.ai/explorer) 的 **Sessions** 页面复制目标 `session_id`，或直接让编码 Agent 调用 `search_sessions` 检索会话。
 
 在 OpenCode、Claude Code、Cursor、Codex 或 Antigravity 中连接 [Blackbox MCP](/zh/blackbox/coding-agent-skills) 后，编码 Agent 会调用 `get_session_semantic_actions` 读取紧凑的移动端语义动作时间线，并调用 `get_trace` 检查下游后端 HTTP 消息体，在生成代码前自动剔除探索性滑动与带 `[non-interactive]` 标记的无效点击。
 

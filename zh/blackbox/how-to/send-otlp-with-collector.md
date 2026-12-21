@@ -32,7 +32,7 @@ title: 通过 OpenTelemetry Collector 上报 trace
 ```yaml
 exporters:
   otlp_http/blackbox:
-    endpoint: https://blackbox-ingest.softprobe.ai
+    endpoint: https://blackbox.softprobe.ai
     headers:
       Authorization: "Bearer ${env:BLACKBOX_INGESTION_KEY}"
 ```

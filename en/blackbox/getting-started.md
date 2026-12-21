@@ -94,11 +94,11 @@ When the connection is ready, [ask your agent to investigate a session](/en/blac
 
 ## Connect an app to Managed Cloud {#connect-an-app-to-managed-cloud}
 
-Use Managed Cloud for ongoing capture and investigation with your team. [Sign in to Explorer](https://blackbox.softprobe.ai) and open your workspace.
+Use Managed Cloud for ongoing capture and investigation with your team. [Sign in to Explorer](https://blackbox.softprobe.ai/explorer) and open your workspace.
 
 ### Choose how to connect your app {#direct-otlp-export-for-existing-opentelemetry-apps}
 
-In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer Settings](https://blackbox.softprobe.ai/?settings=1) and configure your existing OpenTelemetry exporter. To use a coding agent, select its tab and connect it to hosted MCP. See [client sign-in instructions](/en/blackbox/coding-agent-skills) for all supported clients.
+In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer Settings](https://blackbox.softprobe.ai/explorer?settings=1) and configure your existing OpenTelemetry exporter. To use a coding agent, select its tab and connect it to hosted MCP. See [client sign-in instructions](/en/blackbox/coding-agent-skills) for all supported clients.
 
 ::: code-group
 
@@ -107,7 +107,7 @@ In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer S
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
 export OTEL_SERVICE_NAME="travel-ota"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```

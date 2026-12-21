@@ -29,10 +29,10 @@ blackbox up --data-dir "$HOME/.blackbox-checkout" \
 
 Select the endpoint for your workspace. An Ingestion Key belongs to a workspace in one environment.
 
-| Environment | Explorer and query API | MCP | OTLP/HTTP traces |
+| Environment | Explorer | MCP | OTLP/HTTP traces |
 | --- | --- | --- | --- |
-| Production after cutover | `https://blackbox.softprobe.ai` | `https://blackbox.softprobe.ai/mcp` | `https://blackbox-ingest.softprobe.ai/v1/traces` |
-| Staging | `https://blackbox-staging.softprobe.ai` | `https://blackbox-staging.softprobe.ai/mcp` | `https://blackbox-ingest-staging.softprobe.ai/v1/traces` |
+| Production after cutover | `https://blackbox.softprobe.ai/explorer` | `https://blackbox.softprobe.ai/mcp` | `https://blackbox.softprobe.ai/v1/traces` |
+| Staging | `https://blackbox-staging.softprobe.ai/explorer` | `https://blackbox-staging.softprobe.ai/mcp` | `https://blackbox-staging.softprobe.ai/v1/traces` |
 | Local defaults | `http://127.0.0.1:8090` | `http://127.0.0.1:8090/mcp` | `http://127.0.0.1:4318/v1/traces` |
 
 ## Send telemetry {#send-telemetry}
@@ -57,7 +57,7 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```bash [Production after cutover]
 # Set INGESTION_KEY from your workspace settings.
 export OTEL_SERVICE_NAME="checkout"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
@@ -68,7 +68,9 @@ The local examples use one workspace. Start with an exporter environment that ha
 
 If you set the base `OTEL_EXPORTER_OTLP_ENDPOINT` instead, omit `/v1/traces` because the exporter appends that path. Propagate the same session ID across the components you want to group in Explorer. See [Session](/en/blackbox/concepts#session).
 
-When a Softprobe SDK sends scores, set `SOFTPROBE_BASE_URL` to its API base, such as `https://blackbox-ingest.softprobe.ai` for Managed Cloud. Set the OTLP endpoint separately for traces.
+Each environment uses one hostname. Use the same API origin for OTLP writes and queries. The Explorer page is under `/explorer`.
+
+When a Softprobe SDK sends scores, set `SOFTPROBE_BASE_URL` to its API base, such as `https://blackbox.softprobe.ai` for Managed Cloud. Set the OTLP endpoint separately for traces.
 
 ### Configure the OBI exporter
 
@@ -146,7 +148,7 @@ Each Service exposes `GET /health` and `GET /ready`. The split maintenance and s
 
 | To | Request | Split Service |
 | --- | --- | --- |
-| Open Explorer | `GET /` | Query |
+| Open Explorer | `GET /explorer` on Managed Cloud, `GET /` when self-hosted | Query |
 | Connect MCP | `POST /mcp` | Query |
 | Search recorded telemetry | `POST /v1/sessions/search`, `POST /v1/traces/search`, or `POST /v1/spans/search` | Query |
 | Fetch a record | `GET /v1/sessions/{session_id}`, `GET /v1/traces/{trace_id}`, or `GET /v1/spans/{span_id}` | Query |

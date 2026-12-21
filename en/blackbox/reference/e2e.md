@@ -79,7 +79,7 @@ Extends `@e2e-dev/mobile` `MobileOptions` (`platform`, `device`, `session`, `sna
 | `secretSlots` | `Readonly<Record<string, string>>` | `undefined` | Maps mobile `testId`, resource ID name, `name`, or `placeholder` to secret slot identifiers |
 | `serviceName` | `string` | `"softprobe-e2e-mobile"` | `service.name` resource attribute on host-exported `softprobe.ui.action` spans |
 | `sink` | `SoftprobeSinkConfig` | Resolved from options and env | Explicit Blackbox or Arex sink configuration |
-| `endpoint` | `string` | Env or `https://blackbox-ingest.softprobe.ai` | Sink base URL for OTLP action export and `trace` queries |
+| `endpoint` | `string` | Env or `https://blackbox.softprobe.ai` | Sink base URL for OTLP action export and `trace` queries |
 | `softprobeApiKey` | `string` | `SOFTPROBE_API_KEY` | Workspace API key with Blackbox trace query access |
 | `workspaceId` | `string` | Optional | Workspace header for Blackbox queries |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` | Base URL for `explorerTraceUrl` links |

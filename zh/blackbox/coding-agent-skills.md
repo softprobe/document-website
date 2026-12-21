@@ -156,7 +156,7 @@ Blackbox 提供 26 个 MCP 工具，涵盖账号与工作区、遥测排查、E2
 
 Agent 会在回答中引用 `session_id`、`trace_id` 或 `span_id`，并附上 Explorer 链接：
 
-`https://blackbox.softprobe.ai?session=<session_id>`
+`https://blackbox.softprobe.ai/explorer?session=<session_id>`
 
 ### Staging / 开发环境（`blackbox-staging`）
 
@@ -251,4 +251,4 @@ opencode mcp add blackbox-staging --url https://blackbox-staging.softprobe.ai/mc
 
 - [快速开始](/zh/blackbox/getting-started)：获取 Workspace Ingestion Key 并验证捕获
 - [概念](/zh/blackbox/concepts)：Session 与 observation 形态
-- [Explorer](https://blackbox.softprobe.ai)
+- [Explorer](https://blackbox.softprobe.ai/explorer)

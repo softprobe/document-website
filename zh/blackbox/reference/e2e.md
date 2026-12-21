@@ -73,7 +73,7 @@ npm install -D @softprobe/e2e@0.2.12 @playwright/test
 | `secretSlots` | `Readonly<Record<string, string>>` | `undefined` | 将移动端控件 `testId`、资源 ID 名称、`name` 或 `placeholder` 映射为敏感槽位名 |
 | `serviceName` | `string` | `"softprobe-e2e-mobile"` | 宿主机导出的 `softprobe.ui.action` span 上的 `service.name` 资源属性 |
 | `sink` | `SoftprobeSinkConfig` | 从选项与环境变量解析 | 显式 Blackbox 或 Arex 后端存储配置 |
-| `endpoint` | `string` | 环境变量或 `https://blackbox-ingest.softprobe.ai` | OTLP 动作导出与 `trace` 查询共用的基础地址 |
+| `endpoint` | `string` | 环境变量或 `https://blackbox.softprobe.ai` | OTLP 动作导出与 `trace` 查询共用的基础地址 |
 | `softprobeApiKey` | `string` | `SOFTPROBE_API_KEY` | 有 Blackbox trace 查询权限的工作区 API 密钥 |
 | `workspaceId` | `string` | 可选 | 查询 Blackbox 时附带的 Workspace ID 请求头 |
 | `explorerUrl` | `string` | `SOFTPROBE_EXPLORER_URL` | 生成 `explorerTraceUrl` 排障链接的基础地址 |

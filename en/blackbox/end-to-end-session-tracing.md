@@ -4,7 +4,7 @@ title: End-to-end session tracing with payloads
 
 # End-to-end session tracing with payloads
 
-Search, book, pay, and issue a ticket in the Travel OTA demo. Follow the journey in one session in [Softprobe Explorer](https://blackbox.softprobe.ai), from the browser to the REST backend and, in AI flavors, through the model and tool calls.
+Search, book, pay, and issue a ticket in the Travel OTA demo. Follow the journey in one session in [Softprobe Explorer](https://blackbox.softprobe.ai/explorer), from the browser to the REST backend and, in AI flavors, through the model and tool calls.
 
 This walkthrough uses [Travel OTA v3.0.0](https://github.com/softprobe/demo-ota/releases/tag/v3.0.0). Its pre-instrumented images add browser recording, agent telemetry where applicable, and OpenTelemetry eBPF Instrumentation (OBI) to the plain app images.
 
@@ -132,7 +132,7 @@ Use the published `v3.0.0-rc.1` tags with `docker.io/softprobe/demo-ota`. The pr
 
 ## Run the demo in one Docker command
 
-In [Explorer](https://blackbox.softprobe.ai), open **Settings → Ingestion Keys** and copy your workspace ingestion key. Use synthetic traveler and payment information from the demo. The classic flavor has no model prerequisite.
+In [Explorer](https://blackbox.softprobe.ai/explorer), open **Settings → Ingestion Keys** and copy your workspace ingestion key. Use synthetic traveler and payment information from the demo. The classic flavor has no model prerequisite.
 
 ### Start the classic browser
 

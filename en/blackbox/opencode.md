@@ -44,7 +44,7 @@ Create `opencode-softprobe.json` in the OpenCode config directory (this is a **S
 {
   "ingestionKey": "<Ingestion Key>",
   "otlp": {
-    "tracesEndpoint": "https://blackbox-ingest-staging.softprobe.ai/v1/traces",
+    "tracesEndpoint": "https://blackbox-staging.softprobe.ai/v1/traces",
     "protocol": "http/json"
   },
   "resourceAttributes": {
@@ -68,7 +68,7 @@ Server SDK environment variables can configure the same OTLP settings. The Inges
 ```bash
 export INGESTION_KEY="spk_…"
 export SOFTPROBE_AGENT_NAME="opencode"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest-staging.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-staging.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"

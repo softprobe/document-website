@@ -4,7 +4,7 @@ title: Query sessions in Softprobe Explorer
 
 # Query sessions in Softprobe Explorer
 
-Explorer is built into Blackbox. Open `http://127.0.0.1:8090` after running `blackbox up`, your self-hosted Blackbox URL, or [Managed Cloud](https://blackbox.softprobe.ai). Select a workspace with captured telemetry.
+Explorer is built into Blackbox. Open `http://127.0.0.1:8090` after running `blackbox up`, your self-hosted Blackbox URL, or [Managed Cloud](https://blackbox.softprobe.ai/explorer). Select a workspace with captured telemetry.
 
 ## Find and open a session
 

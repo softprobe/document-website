@@ -19,11 +19,11 @@ Set the full traces endpoint in the shell that starts Pi or your application. Us
 ::: code-group
 
 ```sh [Staging]
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest-staging.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-staging.softprobe.ai/v1/traces"
 ```
 
 ```sh [Production after cutover]
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox.softprobe.ai/v1/traces"
 ```
 
 ```sh [Local defaults]
