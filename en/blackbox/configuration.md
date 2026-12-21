@@ -25,6 +25,16 @@ blackbox up --data-dir "$HOME/.blackbox-checkout" \
 
 `--data-dir` changes where that server stores its SQLite catalog and Parquet data. The CLI still loads profiles from `~/.blackbox/config.toml`. For this instance, query `blackbox --url http://127.0.0.1:18090 sessions search` and send OTLP/HTTP to `http://127.0.0.1:14318/v1/traces`. A port value of `0` disables the corresponding separate OTLP listener.
 
+## Endpoints by environment {#managed-cloud-endpoints}
+
+Select the endpoint for your workspace. An Ingestion Key belongs to a workspace in one environment.
+
+| Environment | Explorer and query API | MCP | OTLP/HTTP traces |
+| --- | --- | --- | --- |
+| Production after cutover | `https://blackbox.softprobe.ai` | `https://blackbox.softprobe.ai/mcp` | `https://blackbox-ingest.softprobe.ai/v1/traces` |
+| Staging | `https://blackbox-staging.softprobe.ai` | `https://blackbox-staging.softprobe.ai/mcp` | `https://blackbox-ingest-staging.softprobe.ai/v1/traces` |
+| Local defaults | `http://127.0.0.1:8090` | `http://127.0.0.1:8090/mcp` | `http://127.0.0.1:4318/v1/traces` |
+
 ## Send telemetry {#send-telemetry}
 
 Use these settings for an application that already exports OpenTelemetry traces. Set a distinct `OTEL_SERVICE_NAME` for each service. A traces endpoint includes the full path.
@@ -44,7 +54,7 @@ export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8090/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 
-```bash [Managed Cloud]
+```bash [Production after cutover]
 # Set INGESTION_KEY from your workspace settings.
 export OTEL_SERVICE_NAME="checkout"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"

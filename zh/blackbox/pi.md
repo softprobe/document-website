@@ -8,7 +8,27 @@ title: Pi
 
 ## 准备工作 {#before-you-begin}
 
-使用 Pi 1.8.x、Node.js 22.19 或更高版本，并在 Pi 中配置模型。在 [Explorer](https://blackbox.softprobe.ai) 的 **Agents → + Connect agent** 获取工作区采集密钥。
+使用 Pi 1.8.x、Node.js 22.19 或更高版本，并在 Pi 中配置模型。在对应环境的 Explorer 中打开 **Agents → + Connect agent**，获取工作区的采集密钥。
+
+## 选择追踪端点 {#select-the-trace-endpoint}
+
+在启动 Pi 或应用的终端中设置完整的追踪端点，并使用对应工作区的采集密钥。自托管时，请使用[部署自己的 OTLP 端点](/zh/blackbox/configuration#managed-cloud-endpoints)。
+
+::: code-group
+
+```sh [Staging]
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest-staging.softprobe.ai/v1/traces"
+```
+
+```sh [生产环境（切换后）]
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+```
+
+```sh [本机默认]
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:4318/v1/traces"
+```
+
+:::
 
 ## 安装并配置插件 {#install-and-configure-the-coding-agent-extension}
 
@@ -20,8 +40,6 @@ export INGESTION_KEY="<Ingestion Key>"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 ```
-
-遥测默认发送到托管云端。自托管时，将 `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` 设为部署的完整 trace 上报地址。
 
 ## 查看会话 {#try-a-session}
 

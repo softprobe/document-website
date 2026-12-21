@@ -25,6 +25,16 @@ blackbox up --data-dir "$HOME/.blackbox-checkout" \
 
 `--data-dir` 修改当前服务存放 SQLite Catalog 和 Parquet 数据的位置，CLI 仍从 `~/.blackbox/config.toml` 读取连接配置。可以用 `blackbox --url http://127.0.0.1:18090 sessions search` 查询这个实例，并向 `http://127.0.0.1:14318/v1/traces` 上报 OTLP/HTTP。将独立的 OTLP 端口设为 `0` 可关闭对应监听。
 
+## 各环境的端点 {#managed-cloud-endpoints}
+
+请选择工作区所在环境的端点。采集密钥仅适用于其所属环境中的工作区。
+
+| 环境 | Explorer 和查询 API | MCP | OTLP/HTTP 追踪端点 |
+| --- | --- | --- | --- |
+| 生产环境（切换后） | `https://blackbox.softprobe.ai` | `https://blackbox.softprobe.ai/mcp` | `https://blackbox-ingest.softprobe.ai/v1/traces` |
+| Staging | `https://blackbox-staging.softprobe.ai` | `https://blackbox-staging.softprobe.ai/mcp` | `https://blackbox-ingest-staging.softprobe.ai/v1/traces` |
+| 本机默认 | `http://127.0.0.1:8090` | `http://127.0.0.1:8090/mcp` | `http://127.0.0.1:4318/v1/traces` |
+
 ## 上报遥测 {#send-telemetry}
 
 已使用 OpenTelemetry 上报 trace 的应用可以直接使用以下设置。为每个服务设置不同的 `OTEL_SERVICE_NAME`。Trace 地址需要包含完整路径。
@@ -44,7 +54,7 @@ export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8090/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 
-```bash [托管云]
+```bash [生产环境（切换后）]
 # 在工作区设置中获取 INGESTION_KEY。
 export OTEL_SERVICE_NAME="checkout"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
