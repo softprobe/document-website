@@ -29,10 +29,10 @@ blackbox up --data-dir "$HOME/.blackbox-checkout" \
 
 请选择工作区所在环境的端点。采集密钥仅适用于其所属环境中的工作区。
 
-| 环境 | Explorer 和查询 API | MCP | OTLP/HTTP 追踪端点 |
+| 环境 | Explorer | MCP | OTLP/HTTP 追踪端点 |
 | --- | --- | --- | --- |
-| 生产环境（切换后） | `https://blackbox.softprobe.ai` | `https://blackbox.softprobe.ai/mcp` | `https://blackbox-ingest.softprobe.ai/v1/traces` |
-| Staging | `https://blackbox-staging.softprobe.ai` | `https://blackbox-staging.softprobe.ai/mcp` | `https://blackbox-ingest-staging.softprobe.ai/v1/traces` |
+| 生产环境（切换后） | `https://blackbox.softprobe.ai/explorer` | `https://blackbox.softprobe.ai/mcp` | `https://blackbox.softprobe.ai/v1/traces` |
+| Staging | `https://blackbox-staging.softprobe.ai/explorer` | `https://blackbox-staging.softprobe.ai/mcp` | `https://blackbox-staging.softprobe.ai/v1/traces` |
 | 本机默认 | `http://127.0.0.1:8090` | `http://127.0.0.1:8090/mcp` | `http://127.0.0.1:4318/v1/traces` |
 
 ## 上报遥测 {#send-telemetry}
@@ -57,7 +57,7 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```bash [生产环境（切换后）]
 # 在工作区设置中获取 INGESTION_KEY。
 export OTEL_SERVICE_NAME="checkout"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
@@ -68,7 +68,9 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 
 使用基础地址 `OTEL_EXPORTER_OTLP_ENDPOINT` 时，请省略 `/v1/traces`，exporter 会追加这段路径。在希望关联到同一会话的各部分之间传递相同的会话 ID。参见[会话](/zh/blackbox/concepts#session)。
 
-使用 Softprobe SDK 上报评分时，将 `SOFTPROBE_BASE_URL` 设为 API 基础地址，例如托管云的 `https://blackbox-ingest.softprobe.ai`。Trace 上报地址通过 OTLP 设置单独配置。
+每个环境使用一个域名。通过同一个 API 基础地址上报和查询数据，Explorer 页面位于 `/explorer`。
+
+使用 Softprobe SDK 上报评分时，将 `SOFTPROBE_BASE_URL` 设为 API 基础地址，例如托管云的 `https://blackbox.softprobe.ai`。Trace 上报地址通过 OTLP 设置单独配置。
 
 ### 配置 OBI exporter {#configure-the-obi-exporter}
 
@@ -146,7 +148,7 @@ Chart 创建使用 HTTP `8090` 端口的集群内部 `ClusterIP` Service。下�
 
 | 操作 | 请求 | 拆分部署的 Service |
 | --- | --- | --- |
-| 打开 Explorer | `GET /` | 查询 |
+| 打开 Explorer | 托管云 `GET /explorer`，自托管 `GET /` | 查询 |
 | 连接 MCP | `POST /mcp` | 查询 |
 | 搜索已记录的遥测 | `POST /v1/sessions/search`、`POST /v1/traces/search` 或 `POST /v1/spans/search` | 查询 |
 | 获取一条记录 | `GET /v1/sessions/{session_id}`、`GET /v1/traces/{trace_id}` 或 `GET /v1/spans/{span_id}` | 查询 |

@@ -17,11 +17,11 @@ title: Pi
 ::: code-group
 
 ```sh [Staging]
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest-staging.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-staging.softprobe.ai/v1/traces"
 ```
 
 ```sh [生产环境（切换后）]
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox.softprobe.ai/v1/traces"
 ```
 
 ```sh [本机默认]

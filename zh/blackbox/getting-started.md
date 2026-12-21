@@ -94,11 +94,11 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 
 ## 将应用接入托管云 {#connect-an-app-to-managed-cloud}
 
-通过托管云持续采集会话，并与团队一起排查问题。[登录 Explorer](https://blackbox.softprobe.ai)并打开工作区。
+通过托管云持续采集会话，并与团队一起排查问题。[登录 Explorer](https://blackbox.softprobe.ai/explorer)并打开工作区。
 
 ### 选择应用接入方式 {#direct-otlp-export-for-existing-opentelemetry-apps}
 
-手动接入时，打开 [Explorer 设置中的工作区采集密钥](https://blackbox.softprobe.ai/?settings=1)，复制标记为 **Default** 的密钥，然后配置现有的 OpenTelemetry exporter。使用编码 Agent 时，选择对应标签页并连接托管 MCP。其他客户端见[登录指南](/zh/blackbox/coding-agent-skills)。
+手动接入时，打开 [Explorer 设置中的工作区采集密钥](https://blackbox.softprobe.ai/explorer?settings=1)，复制标记为 **Default** 的密钥，然后配置现有的 OpenTelemetry exporter。使用编码 Agent 时，选择对应标签页并连接托管 MCP。其他客户端见[登录指南](/zh/blackbox/coding-agent-skills)。
 
 ::: code-group
 
@@ -107,7 +107,7 @@ opencode mcp add blackbox-local --url http://127.0.0.1:8090/mcp
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
 export OTEL_SERVICE_NAME="travel-ota"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```

@@ -473,7 +473,7 @@ For a manually recorded session, the handoff is:
 
 The [`@softprobe/e2e/mobile` example](#generate-e2e-mobile) includes backend checks; the [Maestro example](#generate-maestro) focuses on the mobile UI.
 
-A coding agent can use a mobile session containing `softprobe.ui.action` spans from Path 1 or Path 2 to draft a test suite. Review and run the generated test before relying on it. Open **Sessions** in [Softprobe Explorer](https://blackbox.softprobe.ai) to copy the `session_id`, or ask your coding agent to find it with `search_sessions`.
+A coding agent can use a mobile session containing `softprobe.ui.action` spans from Path 1 or Path 2 to draft a test suite. Review and run the generated test before relying on it. Open **Sessions** in [Softprobe Explorer](https://blackbox.softprobe.ai/explorer) to copy the `session_id`, or ask your coding agent to find it with `search_sessions`.
 
 With [Blackbox MCP](/en/blackbox/coding-agent-skills) connected in OpenCode, Claude Code, Cursor, Codex, or Antigravity, your coding agent calls `get_session_semantic_actions` to read the compact mobile action timeline and `get_trace` to inspect downstream backend HTTP bodies, pruning exploratory swipes and `[non-interactive]` taps before writing the test.
 

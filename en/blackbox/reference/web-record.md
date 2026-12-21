@@ -21,7 +21,7 @@ const recorder = RecordSdk.init({
   ingestionKey: "spk_REPLACE_WITH_INGESTION_KEY",
   serviceName: "my-web",
   otlp: {
-    tracesEndpoint: "https://blackbox-ingest.softprobe.ai/v1/traces",
+    tracesEndpoint: "https://blackbox.softprobe.ai/v1/traces",
     protocol: "http/protobuf",
   },
   resourceAttributes: {

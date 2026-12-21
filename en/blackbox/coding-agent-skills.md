@@ -156,7 +156,7 @@ Examples:
 
 The agent cites `session_id`, `trace_id`, or `span_id` and links directly to Explorer:
 
-`https://blackbox.softprobe.ai?session=<session_id>`
+`https://blackbox.softprobe.ai/explorer?session=<session_id>`
 
 ### Staging / development (`blackbox-staging`)
 
@@ -255,4 +255,4 @@ If you run Blackbox locally with `docker compose up -d` (`AUTH_MODE=local`), con
 
 - [Quick start](/en/blackbox/getting-started): copy a Workspace Ingestion Key and verify capture
 - [Concepts](/en/blackbox/concepts): Session and observation shape
-- [Explorer](https://blackbox.softprobe.ai)
+- [Explorer](https://blackbox.softprobe.ai/explorer)

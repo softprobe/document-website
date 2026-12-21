@@ -38,7 +38,7 @@ npx skills add softprobe/softprobe-plugin -g -y
 | **测试 Web UI** | 无需改动应用，用自然语言 `agent.act()`（可缓存到 `.e2e/cache/`）或 Playwright 测试核心流程 | `"Test this web app with Softprobe"` | 无需账号 |
 | **测试移动端 UI** | 使用 `@softprobe/e2e/mobile` 或 Maestro 编写无埋点移动端流程测试 | `"Test this mobile app with Softprobe"` | 无需账号 |
 | **同时校验 UI 与后端 API** | 通过 `trace.outboundHttp` 断言下游 API 调用的 UI 测试 | `"Set up Blackbox UI tests with backend API validation for this repo"` | 一键 OAuth |
-| **从录制会话生成测试** | 基于 Explorer 会话生成确定性 Playwright 或移动端测试 | `"Generate an E2E test from https://blackbox.softprobe.ai?session=ses_..."` | 一键 OAuth |
+| **从录制会话生成测试** | 基于 Explorer 会话生成确定性 Playwright 或移动端测试 | `"Generate an E2E test from https://blackbox.softprobe.ai/explorer?session=ses_..."` | 一键 OAuth |
 | **追踪后端 API** | 使用 `obi.yaml` 或 OTLP 采集完整请求与响应载荷 | `"Set up Blackbox API tracing for this backend"` | 一键 OAuth |
 | **观测 AI Agent** | 采集端到端 Agent 会话与 LLM、工具调用完整载荷 | `/blackbox:setup` 或 `"Set up Blackbox for this repo"` | 一键 OAuth |
 

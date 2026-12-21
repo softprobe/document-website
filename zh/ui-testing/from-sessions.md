@@ -4,7 +4,7 @@ title: 如何从录制的会话生成 UI 测试
 
 # 如何从录制的会话生成 UI 测试
 
-在 [Softprobe Explorer](https://blackbox.softprobe.ai) 中走通一次真实浏览器流程，让编码 Agent 通过 Blackbox MCP 编写 `@playwright/test` 测试草稿 + `@softprobe/e2e` 测试套件，并在 CI 中同时验证前端交互与后端向外部服务发出的真实出站 HTTP 请求。
+在 [Softprobe Explorer](https://blackbox.softprobe.ai/explorer) 中走通一次真实浏览器流程，让编码 Agent 通过 Blackbox MCP 编写 `@playwright/test` 测试草稿 + `@softprobe/e2e` 测试套件，并在 CI 中同时验证前端交互与后端向外部服务发出的真实出站 HTTP 请求。
 
 `@softprobe/web-record` 会把浏览器语义交互记录为 `softprobe.ui.action` OpenTelemetry span。编码 Agent 通过 Blackbox MCP 读取动作并编写测试。下方示例还检查后端请求，因此需要后端跟踪和 Blackbox 接收端。
 
@@ -13,7 +13,7 @@ title: 如何从录制的会话生成 UI 测试
 
 ## 开启语义动作采集 {#enable-capture}
 
-1. 在 [Softprobe Explorer](https://blackbox.softprobe.ai) 中打开 **Settings → Ingestion Keys**（或 **Setup**），复制面向前端与后端应用的 Workspace Ingestion Key 与配置提示（也可在编码 Agent 中调用 `bootstrap_project`）。
+1. 在 [Softprobe Explorer](https://blackbox.softprobe.ai/explorer) 中打开 **Settings → Ingestion Keys**（或 **Setup**），复制面向前端与后端应用的 Workspace Ingestion Key 与配置提示（也可在编码 Agent 中调用 `bootstrap_project`）。
 
 2. 在前端入口初始化 [`@softprobe/web-record`](/zh/blackbox/reference/web-record)，开启 `captureSemanticActions: true` 与 `inputCapture: "secrets-only"`：
 
@@ -48,7 +48,7 @@ title: 如何从录制的会话生成 UI 测试
 
 请使用隔离的测试环境和虚构数据。采集的输入、请求体和响应体可能包含敏感信息，已连接的编码 Agent 可以读取它们。录制前请检查采集设置以及谁可以访问会话。
 
-在浏览器中操作一次目标业务流程，随后在 [Softprobe Explorer](https://blackbox.softprobe.ai) 中打开该会话并点击 **Copy test prompt**。
+在浏览器中操作一次目标业务流程，随后在 [Softprobe Explorer](https://blackbox.softprobe.ai/explorer) 中打开该会话并点击 **Copy test prompt**。
 
 在 OpenCode、Claude Code、Cursor、Codex 或 Antigravity 中连接 [Blackbox MCP](/zh/blackbox/coding-agent-skills) 后，粘贴该提示词即可生成测试。你也可以直接粘贴会话 URL，或使用 `goal`、`session_id`、失败的 `trace_id` 调用 `generate_e2e_test` MCP 提示词。
 
@@ -112,7 +112,7 @@ export default defineConfig<SoftprobePlaywrightFixtures>({
 				token: process.env.SOFTPROBE_TOKEN,
 				workspaceId: process.env.SOFTPROBE_WORKSPACE_ID,
 				explorerUrl:
-					process.env.SOFTPROBE_EXPLORER_URL ?? "https://blackbox.softprobe.ai",
+					process.env.SOFTPROBE_EXPLORER_URL ?? "https://blackbox.softprobe.ai/explorer",
 			},
 		},
 	},
