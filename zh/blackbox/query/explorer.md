@@ -4,7 +4,7 @@ title: 在 Softprobe Explorer 中查询会话
 
 # 在 Softprobe Explorer 中查询会话
 
-Explorer 内置于 Blackbox。运行 `blackbox up` 后打开 `http://127.0.0.1:8090`，或访问你的自托管 Blackbox 地址或[托管云端](https://explorer.softprobe.ai)。选择一个已采集遥测的工作区。
+Explorer 内置于 Blackbox。运行 `blackbox up` 后打开 `http://127.0.0.1:8090`，或访问你的自托管 Blackbox 地址或[托管云端](https://blackbox.softprobe.ai)。选择一个已采集遥测的工作区。
 
 ## 查找并打开会话
 

@@ -47,7 +47,7 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```bash [Managed Cloud]
 # Set INGESTION_KEY from your workspace settings.
 export OTEL_SERVICE_NAME="checkout"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
@@ -58,7 +58,7 @@ The local examples use one workspace. Start with an exporter environment that ha
 
 If you set the base `OTEL_EXPORTER_OTLP_ENDPOINT` instead, omit `/v1/traces` because the exporter appends that path. Propagate the same session ID across the components you want to group in Explorer. See [Session](/en/blackbox/concepts#session).
 
-When a Softprobe SDK sends scores, set `SOFTPROBE_BASE_URL` to its API base, such as `https://explorer.softprobe.ai/api/thelake` for Managed Cloud. Set the OTLP endpoint separately for traces.
+When a Softprobe SDK sends scores, set `SOFTPROBE_BASE_URL` to its API base, such as `https://blackbox-ingest.softprobe.ai` for Managed Cloud. Set the OTLP endpoint separately for traces.
 
 ### Configure the OBI exporter
 

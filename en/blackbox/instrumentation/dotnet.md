@@ -10,7 +10,7 @@ Install `OpenTelemetry.Exporter.OpenTelemetryProtocol` and add `AddOtlpExporter(
 
 Use the [Blackbox OTLP settings](/en/blackbox/instrumentation/#set-the-otlp-destination) for the target service. You can export to Blackbox directly or point the exporter at a Collector that forwards to Blackbox.
 
-The .NET `AddOtlpExporter()` reads the generic exporter environment variables. For a local traces-only exporter, set the base endpoint below. For Managed Cloud, use the base URL `https://explorer.softprobe.ai/api/thelake` and the generic `OTEL_EXPORTER_OTLP_HEADERS` with the workspace key. [Exporter environment variables](https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#configuration)
+The .NET `AddOtlpExporter()` reads the generic exporter environment variables. For a local traces-only exporter, set the base endpoint below. For Managed Cloud, use the base URL `https://blackbox-ingest.softprobe.ai` and the generic `OTEL_EXPORTER_OTLP_HEADERS` with the workspace key. [Exporter environment variables](https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#configuration)
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318

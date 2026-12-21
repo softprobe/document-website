@@ -71,7 +71,7 @@ export default {
 					kind: "blackbox",
 					endpoint:
 						process.env.SOFTPROBE_SINK_ENDPOINT ??
-						"https://explorer.softprobe.ai/api/thelake",
+						"https://blackbox.softprobe.ai",
 					token: process.env.SOFTPROBE_TOKEN,
 					workspaceId: process.env.SOFTPROBE_WORKSPACE_ID,
 				},

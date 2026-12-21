@@ -47,7 +47,7 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```bash [托管云]
 # 在工作区设置中获取 INGESTION_KEY。
 export OTEL_SERVICE_NAME="checkout"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
@@ -58,7 +58,7 @@ export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 
 使用基础地址 `OTEL_EXPORTER_OTLP_ENDPOINT` 时，请省略 `/v1/traces`，exporter 会追加这段路径。在希望关联到同一会话的各部分之间传递相同的会话 ID。参见[会话](/zh/blackbox/concepts#session)。
 
-使用 Softprobe SDK 上报评分时，将 `SOFTPROBE_BASE_URL` 设为 API 基础地址，例如托管云的 `https://explorer.softprobe.ai/api/thelake`。Trace 上报地址通过 OTLP 设置单独配置。
+使用 Softprobe SDK 上报评分时，将 `SOFTPROBE_BASE_URL` 设为 API 基础地址，例如托管云的 `https://blackbox-ingest.softprobe.ai`。Trace 上报地址通过 OTLP 设置单独配置。
 
 ### 配置 OBI exporter {#configure-the-obi-exporter}
 

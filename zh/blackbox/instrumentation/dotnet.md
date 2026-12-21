@@ -10,7 +10,7 @@ title: .NET 的 OpenTelemetry 埋点
 
 为目标服务配置 [Blackbox OTLP 地址](/zh/blackbox/instrumentation/#set-the-otlp-destination)。既可以直接上报，也可以先发送给 Collector，由它转发到 Blackbox。
 
-.NET 的 `AddOtlpExporter()` 读取通用 exporter 环境变量。仅向本机上报 trace 时，设置以下基础地址。托管云使用基础地址 `https://explorer.softprobe.ai/api/thelake`，并在通用的 `OTEL_EXPORTER_OTLP_HEADERS` 中设置工作区密钥。[Exporter 环境变量](https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#configuration)
+.NET 的 `AddOtlpExporter()` 读取通用 exporter 环境变量。仅向本机上报 trace 时，设置以下基础地址。托管云使用基础地址 `https://blackbox-ingest.softprobe.ai`，并在通用的 `OTEL_EXPORTER_OTLP_HEADERS` 中设置工作区密钥。[Exporter 环境变量](https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#configuration)
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318

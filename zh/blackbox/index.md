@@ -10,7 +10,7 @@ title: Softprobe Blackbox
 
 它就像业务的飞行记录仪，记录客户做了什么、模型接收和生成了什么、Agent 调用了哪些工具，以及服务返回了什么。你可以用可控的成本大规模保留这些记录，了解哪些流程顺利完成、客户在哪里卡住，以及 Agent 如何处理真实请求。
 
-- **在 [Softprobe Explorer](https://explorer.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
+- **在 [Softprobe Explorer](https://blackbox.softprobe.ai) 中检查完整会话。** 回放浏览器操作，查看模型输入与输出，从工具调用一路追踪到后端，并查看完整的 HTTP 请求体与响应体。Trajectory 按顺序展示发生了什么，Session Graph 呈现调用之间的关联。
 - **沿用现有工具。** 通过 OTLP 直接发送 OpenTelemetry trace 和日志，或由 Collector 转发。在内置的 Explorer 中查询会话，在 Grafana 中用 TraceQL 和 LogQL 查询 trace 和日志，或用 DuckDB、Spark、Trino、ClickHouse、Databricks、Athena、BigQuery 和 Snowflake 分析开放 Parquet 数据。
 - **保留曾因成本而舍弃的证据。** 团队为了控制存储成本，会对 trace 采样或丢弃消息体。Blackbox 使用压缩 Parquet 存储，可以经济地大规模保留完整 HTTP 消息体、模型消息和工具结果。自托管时，你可以选择将数据存在哪里。
 - **加速常用查询。** 将 `user.id` 或 `order.id` 等常用查询属性提升为有类型的列。TheLake 基准测试中，使用提升后的列进行工作流分组，查询速度提升了**约 3 到 6 倍**。[列提升](/zh/blackbox/query/column-promotion) · [基准测试](https://github.com/softprobe/thelake/blob/main/docs/benchmarks/report.md#2-workspace-column-promotion-promoted-vs-variant-sql--sml-read-scaling)

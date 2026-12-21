@@ -31,7 +31,7 @@ Creates a client from an explicit `SoftprobeClientOptions` object.
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `ingestionKey` | `string` | Required | Workspace Ingestion Key (`spk_...`) |
-| `baseUrl` | `string` | `https://explorer.softprobe.ai/api/thelake` | Score API base URL. Does not change the OTLP trace endpoint. |
+| `baseUrl` | `string` | `https://blackbox-ingest.softprobe.ai` | Score API base URL. Does not change the OTLP trace endpoint. |
 | `otlp` | `OtlpExportOptions` | `{}` | `{ endpoint?, tracesEndpoint?, protocol?, headers? }` |
 | `otlpEndpoint` | `string` | Production traces URL | Legacy alias for `otlp.tracesEndpoint` |
 | `resourceAttributes` | `Record<string, ResourceAttributeValue>` | `{}` | Additional OpenTelemetry resource attributes |

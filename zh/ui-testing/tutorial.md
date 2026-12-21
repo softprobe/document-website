@@ -4,9 +4,9 @@ title: 构建第一个自动生成 UI 与后端联调测试
 
 # 构建第一个自动生成 UI 与后端联调测试
 
-在本教程中，你将启动预埋点的 [Travel OTA 示例应用](https://github.com/softprobe/demo-ota)单容器镜像（`docker.io/softprobe/demo-ota:classic-blackbox`），把一次真实机票预订浏览器操作录制到 [Softprobe Explorer](https://explorer.softprobe.ai)，并在编码 Agent 中使用 Blackbox MCP 从该会话生成 `@playwright/test` + `@softprobe/e2e` 测试套件。随后你将在订单确认页面照常跳转的情况下开启 `OTA_FAULT_SKIP_EMAIL=true` 让 Java 后端漏发确认邮件请求，验证自动生成的测试如何拦截这类隐蔽回归缺陷。
+在本教程中，你将启动预埋点的 [Travel OTA 示例应用](https://github.com/softprobe/demo-ota)单容器镜像（`docker.io/softprobe/demo-ota:classic-blackbox`），把一次真实机票预订浏览器操作录制到 [Softprobe Explorer](https://blackbox.softprobe.ai)，并在编码 Agent 中使用 Blackbox MCP 从该会话生成 `@playwright/test` + `@softprobe/e2e` 测试套件。随后你将在订单确认页面照常跳转的情况下开启 `OTA_FAULT_SKIP_EMAIL=true` 让 Java 后端漏发确认邮件请求，验证自动生成的测试如何拦截这类隐蔽回归缺陷。
 
-开始前，请安装 Docker 以及 Node.js 22.13 或更高版本，并在 [Softprobe Explorer](https://explorer.softprobe.ai) 中获取你的 Workspace Ingestion Key（`spk_...`）以及用于查询的 API Token 和 Workspace ID。如果你在 Linux 上使用[自托管 Blackbox](/en/blackbox/self-hosting)（`http://127.0.0.1:8787`），请在 `docker run` 中将 `-p 8080:8080` 替换为 `--network host -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"`，并在第二个终端额外配置 `export SOFTPROBE_SINK_ENDPOINT="http://127.0.0.1:8787/api/thelake"`。
+开始前，请安装 Docker 以及 Node.js 22.13 或更高版本，并在 [Softprobe Explorer](https://blackbox.softprobe.ai) 中获取你的 Workspace Ingestion Key（`spk_...`）以及用于查询的 API Token 和 Workspace ID。如果你在 Linux 上使用[自托管 Blackbox](/en/blackbox/self-hosting)（`http://127.0.0.1:8787`），请在 `docker run` 中将 `-p 8080:8080` 替换为 `--network host -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/v1/traces"`，并在第二个终端额外配置 `export SOFTPROBE_SINK_ENDPOINT="http://127.0.0.1:8787"`。
 
 ## 1. 一键启动预埋点示例容器 {#step-1}
 
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/index.html
 5. 在 `booking.html` 页面依次填写 **Last Name**（`Demo`）、**First Name**（`Alex`）、**Document Type**（`Passport`）、**Document Number**（`DEMO000001`）、**Phone Number**（`+12025550100`）与 **Email**（`alex@example.com`），点击 **Confirm Booking**。
 6. 等待浏览器跳转到 `payment.html` 后，打开浏览器开发者工具 Console 执行 `await window.__softprobeSession.flush(); window.__softprobeSession.sessionId` 立即上报前端 span 并复制打印出的 `SESSION_ID`。
 
-打开 [Softprobe Explorer](https://explorer.softprobe.ai) 的 **Sessions** 页面并点击刚录制的会话。等待数秒完成 Trace 落盘后切到 **Trace** 标签页，你会看到跨 5 个页面的 `UI`（`softprobe.ui.action`）动作 span，以及与之关联的 `travel-ota` 入站请求、`ota_orders` PostgreSQL 查询、航司 NDC 接口调用（`/ndc/v21.3/airshopping`、`/ndc/v21.3/offerprice`、`/ndc/v21.3/ordercreate`）和 `POST /v1/notifications/confirmation` 邮件通知 span。
+打开 [Softprobe Explorer](https://blackbox.softprobe.ai) 的 **Sessions** 页面并点击刚录制的会话。等待数秒完成 Trace 落盘后切到 **Trace** 标签页，你会看到跨 5 个页面的 `UI`（`softprobe.ui.action`）动作 span，以及与之关联的 `travel-ota` 入站请求、`ota_orders` PostgreSQL 查询、航司 NDC 接口调用（`/ndc/v21.3/airshopping`、`/ndc/v21.3/offerprice`、`/ndc/v21.3/ordercreate`）和 `POST /v1/notifications/confirmation` 邮件通知 span。
 
 ## 3. 使用 Blackbox MCP 生成并运行 `@playwright/test` 套件 {#step-3}
 
@@ -172,7 +172,7 @@ npx playwright test --config ./pw-suite/playwright.config.ts
 测试会抛出 `TraceAssertionError` 失败，列出实际发生的两次航司 NDC 调用，并直接打印出漏发 `/v1/notifications/confirmation` 的那条 Explorer Trace 链接：
 
 ```text
-TraceAssertionError: No outbound HTTP call on trace 256b83b5d78cb26c312375e850d12791 matched (method=POST, url=/\/v1\/notifications\/confirmation$/, status=200) within 30000ms. Observed outbound calls: POST https://spair.softprobe.ai/ndc/v21.3/offerprice (status 200), POST /ndc/v21.3/ordercreate (status 200). Inspect trace at https://explorer.softprobe.ai/?trace=256b83b5d78cb26c312375e850d12791.
+TraceAssertionError: No outbound HTTP call on trace 256b83b5d78cb26c312375e850d12791 matched (method=POST, url=/\/v1\/notifications\/confirmation$/, status=200) within 30000ms. Observed outbound calls: POST https://spair.softprobe.ai/ndc/v21.3/offerprice (status 200), POST /ndc/v21.3/ordercreate (status 200). Inspect trace at https://blackbox.softprobe.ai/?trace=256b83b5d78cb26c312375e850d12791.
 ```
 
 ## 下一步 {#next-steps}

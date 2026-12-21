@@ -94,11 +94,11 @@ When the connection is ready, [ask your agent to investigate a session](/en/blac
 
 ## Connect an app to Managed Cloud {#connect-an-app-to-managed-cloud}
 
-Use Managed Cloud for ongoing capture and investigation with your team. [Sign in to Explorer](https://explorer.softprobe.ai) and open your workspace.
+Use Managed Cloud for ongoing capture and investigation with your team. [Sign in to Explorer](https://blackbox.softprobe.ai) and open your workspace.
 
 ### Choose how to connect your app {#direct-otlp-export-for-existing-opentelemetry-apps}
 
-In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer Settings](https://explorer.softprobe.ai/?settings=1) and configure your existing OpenTelemetry exporter. To use a coding agent, select its tab and connect it to hosted MCP. See [client sign-in instructions](/en/blackbox/coding-agent-skills) for all supported clients.
+In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer Settings](https://blackbox.softprobe.ai/?settings=1) and configure your existing OpenTelemetry exporter. To use a coding agent, select its tab and connect it to hosted MCP. See [client sign-in instructions](/en/blackbox/coding-agent-skills) for all supported clients.
 
 ::: code-group
 
@@ -107,24 +107,24 @@ In **Manual**, copy the Default key from [Workspace Ingestion Keys in Explorer S
 read -rsp 'Workspace Ingestion Key: ' INGESTION_KEY
 printf '\n'
 export OTEL_SERVICE_NAME="travel-ota"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/protobuf"
 ```
 
 ```bash [Codex]
-codex mcp add blackbox --url https://explorer.softprobe.ai/mcp
+codex mcp add blackbox --url https://blackbox.softprobe.ai/mcp
 codex mcp login blackbox
 ```
 
 ```bash [Claude Code]
-claude mcp add --transport http blackbox https://explorer.softprobe.ai/mcp
+claude mcp add --transport http blackbox https://blackbox.softprobe.ai/mcp
 ```
 
 ```json [Cursor]
 {
   "mcpServers": {
-    "blackbox": { "url": "https://explorer.softprobe.ai/mcp" }
+    "blackbox": { "url": "https://blackbox.softprobe.ai/mcp" }
   }
 }
 ```
@@ -132,7 +132,7 @@ claude mcp add --transport http blackbox https://explorer.softprobe.ai/mcp
 ```json [VS Code / Copilot]
 {
   "servers": {
-    "blackbox": { "type": "http", "url": "https://explorer.softprobe.ai/mcp" }
+    "blackbox": { "type": "http", "url": "https://blackbox.softprobe.ai/mcp" }
   }
 }
 ```
@@ -140,19 +140,19 @@ claude mcp add --transport http blackbox https://explorer.softprobe.ai/mcp
 ```json [Antigravity]
 {
   "mcpServers": {
-    "blackbox": { "serverUrl": "https://explorer.softprobe.ai/mcp" }
+    "blackbox": { "serverUrl": "https://blackbox.softprobe.ai/mcp" }
   }
 }
 ```
 
 ```bash [OpenCode]
-opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
+opencode mcp add blackbox --url https://blackbox.softprobe.ai/mcp
 ```
 
 ```json [Gemini CLI]
 {
   "mcpServers": {
-    "blackbox": { "httpUrl": "https://explorer.softprobe.ai/mcp" }
+    "blackbox": { "httpUrl": "https://blackbox.softprobe.ai/mcp" }
   }
 }
 ```
@@ -160,7 +160,7 @@ opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
 ```json [Windsurf]
 {
   "mcpServers": {
-    "blackbox": { "serverUrl": "https://explorer.softprobe.ai/mcp" }
+    "blackbox": { "serverUrl": "https://blackbox.softprobe.ai/mcp" }
   }
 }
 ```

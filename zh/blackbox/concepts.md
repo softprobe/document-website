@@ -31,7 +31,7 @@ Session 的 token 总量仅汇总叶子级用量 span，不会重复累加父级
 
 ## OpenTelemetry GenAI 原生兼容
 
-Blackbox 在 `https://explorer.softprobe.ai/api/thelake/v1/traces` 原生接收标准 OTLP HTTP 追踪数据，无需添加自定义 Softprobe span 属性：
+Blackbox 在 `https://blackbox-ingest.softprobe.ai/v1/traces` 原生接收标准 OTLP HTTP 追踪数据，无需添加自定义 Softprobe span 属性：
 
 - **OpenTelemetry GenAI 语义约定（`gen_ai.*`）。** 自动识别 `gen_ai.operation.name`、`gen_ai.agent.name`、`gen_ai.conversation.id`、`gen_ai.request.model`、`gen_ai.provider.name`、`gen_ai.tool.name`、`gen_ai.usage.*`、`session.id` 与 `user.id`。
 - **Arize OpenInference（`openinference.*`）。** 自动识别 `openinference.span.kind`（`AGENT`、`LLM`、`TOOL`、`CHAIN`、`RETRIEVER`、`EMBEDDING`、`GUARDRAIL`、`EVALUATOR`）、`llm.*` 模型与 token 属性、`session.id` 与 `user.id`。

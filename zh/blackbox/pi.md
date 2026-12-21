@@ -8,7 +8,7 @@ title: Pi
 
 ## 准备工作 {#before-you-begin}
 
-使用 Pi 1.8.x、Node.js 22.19 或更高版本，并在 Pi 中配置模型。在 [Explorer](https://explorer.softprobe.ai) 的 **Agents → + Connect agent** 获取工作区采集密钥。
+使用 Pi 1.8.x、Node.js 22.19 或更高版本，并在 Pi 中配置模型。在 [Explorer](https://blackbox.softprobe.ai) 的 **Agents → + Connect agent** 获取工作区采集密钥。
 
 ## 安装并配置插件 {#install-and-configure-the-coding-agent-extension}
 

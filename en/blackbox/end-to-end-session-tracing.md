@@ -4,7 +4,7 @@ title: End-to-end session tracing with payloads
 
 # End-to-end session tracing with payloads
 
-Search, book, pay, and issue a ticket in the Travel OTA demo. Follow the journey in one session in [Softprobe Explorer](https://explorer.softprobe.ai), from the browser to the REST backend and, in AI flavors, through the model and tool calls.
+Search, book, pay, and issue a ticket in the Travel OTA demo. Follow the journey in one session in [Softprobe Explorer](https://blackbox.softprobe.ai), from the browser to the REST backend and, in AI flavors, through the model and tool calls.
 
 This walkthrough uses [Travel OTA v3.0.0](https://github.com/softprobe/demo-ota/releases/tag/v3.0.0). Its pre-instrumented images add browser recording, agent telemetry where applicable, and OpenTelemetry eBPF Instrumentation (OBI) to the plain app images.
 
@@ -132,7 +132,7 @@ Use the published `v3.0.0-rc.1` tags with `docker.io/softprobe/demo-ota`. The pr
 
 ## Run the demo in one Docker command
 
-In [Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** and copy your workspace ingestion key. Use synthetic traveler and payment information from the demo. The classic flavor has no model prerequisite.
+In [Explorer](https://blackbox.softprobe.ai), open **Settings → Ingestion Keys** and copy your workspace ingestion key. Use synthetic traveler and payment information from the demo. The classic flavor has no model prerequisite.
 
 ### Start the classic browser
 
@@ -160,7 +160,7 @@ docker run --rm --privileged -p 127.0.0.1:8080:8080 \
 
 Use `v3.0.0-rc.1-langgraph-py-blackbox` or `v3.0.0-rc.1-google-adk-py-blackbox` to run the same trip with a Python agent.
 
-For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/api/thelake/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the bundled OpenTelemetry Java agent captures Java HTTP spans and status codes. Use the Linux OBI launch above for the allowed request and response bodies in this walkthrough.
+For [self-hosted Explorer](/en/blackbox/self-hosting) on the same Linux host, replace the port mapping with `--network host` and pass `-e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:8787/v1/traces` using your Explorer port. Both the browser and the container need to reach this endpoint. When Linux eBPF or tracefs is unavailable, the bundled OpenTelemetry Java agent captures Java HTTP spans and status codes. Use the Linux OBI launch above for the allowed request and response bodies in this walkthrough.
 
 ### Send the demo to local Blackbox {#send-the-demo-to-local-blackbox}
 

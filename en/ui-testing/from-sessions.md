@@ -4,7 +4,7 @@ title: How to generate UI tests from recorded sessions
 
 # How to generate UI tests from recorded sessions
 
-Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), ask your coding agent to draft a `@playwright/test` + `@softprobe/e2e` test suite with Blackbox MCP, and verify both UI behavior and outgoing backend HTTP requests in CI.
+Record a user flow once in [Softprobe Explorer](https://blackbox.softprobe.ai), ask your coding agent to draft a `@playwright/test` + `@softprobe/e2e` test suite with Blackbox MCP, and verify both UI behavior and outgoing backend HTTP requests in CI.
 
 `@softprobe/web-record` records semantic browser actions as `softprobe.ui.action` OpenTelemetry spans. A coding agent reads those actions through Blackbox MCP and writes the test. The example below also checks a backend request, so it needs backend telemetry and a configured Blackbox sink.
 
@@ -13,7 +13,7 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 
 ## Enable semantic action capture {#enable-capture}
 
-1. In [Softprobe Explorer](https://explorer.softprobe.ai), open **Settings → Ingestion Keys** (or **Setup**) to copy your Workspace Ingestion Key and setup snippet (or ask your coding agent to call `bootstrap_project`).
+1. In [Softprobe Explorer](https://blackbox.softprobe.ai), open **Settings → Ingestion Keys** (or **Setup**) to copy your Workspace Ingestion Key and setup snippet (or ask your coding agent to call `bootstrap_project`).
 
 2. Initialize [`@softprobe/web-record`](/en/blackbox/reference/web-record) in your browser entrypoint with `captureSemanticActions: true` and `inputCapture: "secrets-only"`:
 
@@ -48,7 +48,7 @@ Record a user flow once in [Softprobe Explorer](https://explorer.softprobe.ai), 
 
 Use an isolated test environment and fictional data. Captured inputs and request or response bodies may contain sensitive information, and a connected coding agent can read them. Review your capture settings and who can access the session before recording.
 
-Walk through the user flow once in your browser, then open the session in [Softprobe Explorer](https://explorer.softprobe.ai) and click **Copy test prompt**.
+Walk through the user flow once in your browser, then open the session in [Softprobe Explorer](https://blackbox.softprobe.ai) and click **Copy test prompt**.
 
 Paste that prompt into OpenCode, Claude Code, Cursor, Codex, or Antigravity with [Blackbox MCP](/en/blackbox/coding-agent-skills) connected. You can also paste the session URL directly or invoke the `generate_e2e_test` MCP prompt with a `goal`, `session_id`, or failing `trace_id`.
 
@@ -108,11 +108,11 @@ export default defineConfig<SoftprobePlaywrightFixtures>({
 				kind: "blackbox",
 				endpoint:
 					process.env.SOFTPROBE_SINK_ENDPOINT ??
-					"https://explorer.softprobe.ai/api/thelake",
+					"https://blackbox.softprobe.ai",
 				token: process.env.SOFTPROBE_TOKEN,
 				workspaceId: process.env.SOFTPROBE_WORKSPACE_ID,
 				explorerUrl:
-					process.env.SOFTPROBE_EXPLORER_URL ?? "https://explorer.softprobe.ai",
+					process.env.SOFTPROBE_EXPLORER_URL ?? "https://blackbox.softprobe.ai",
 			},
 		},
 	},

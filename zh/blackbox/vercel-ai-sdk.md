@@ -18,7 +18,7 @@ npm install @softprobe/vercel-ai-sdk @softprobe/tracing
 
 ```bash
 export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 export OTEL_SERVICE_NAME="my-vercel-ai-agent"

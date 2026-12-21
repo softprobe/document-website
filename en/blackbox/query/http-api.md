@@ -8,7 +8,7 @@ Pull recorded sessions into scripts, support tools, and internal applications. S
 
 ## Choose your query URL
 
-The examples use `http://127.0.0.1:8090` after you run [Blackbox locally](/en/blackbox/getting-started#run-on-your-machine). For a self-hosted server, use its base URL. For session, trace, and span queries in Managed Cloud, use `https://explorer.softprobe.ai/api/thelake`. On an authenticated deployment, add `-H "Authorization: Bearer $BLACKBOX_API_KEY"` to each request and set `BLACKBOX_API_KEY` to a workspace API key with query access.
+The examples use `http://127.0.0.1:8090` after you run [Blackbox locally](/en/blackbox/getting-started#run-on-your-machine). For a self-hosted server, use its base URL. For session, trace, and span queries in Managed Cloud, use `https://blackbox.softprobe.ai`. On an authenticated deployment, add `-H "Authorization: Bearer $BLACKBOX_API_KEY"` to each request and set `BLACKBOX_API_KEY` to a workspace API key with query access.
 
 ## Find your Travel OTA session
 

@@ -42,7 +42,7 @@ Keyword-only constructor options:
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `ingestion_key` | `str \| None` | `None` | Workspace Ingestion Key (`spk_...`) |
-| `base_url` | `str` | `"https://explorer.softprobe.ai/api/thelake"` | Score API base URL. Does not change the OTLP trace endpoint. |
+| `base_url` | `str` | `"https://blackbox-ingest.softprobe.ai"` | Score API base URL. Does not change the OTLP trace endpoint. |
 | `otlp_endpoint` | `str \| None` | `None` | Legacy alias for `otlp["traces_endpoint"]` |
 | `otlp` | `Mapping[str, Any] \| None` | `None` | Keys: `endpoint`, `traces_endpoint`, `protocol` (`"http/protobuf"`), `headers` |
 | `resource_attributes` | `Mapping[str, Any] \| None` | `None` | Additional OpenTelemetry resource attributes |
@@ -221,13 +221,13 @@ Propagate session identity and W3C `traceparent` / `baggage` headers across asyn
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `INGESTION_KEY` | Bearer token for OTLP trace export and score API | Parsed from `Authorization` header if omitted |
-| `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | Full OTLP HTTP traces URL, used as written | `https://explorer.softprobe.ai/api/thelake/v1/traces` |
+| `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | Full OTLP HTTP traces URL, used as written | `https://blackbox-ingest.softprobe.ai/v1/traces` |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | Base OTLP URL; `/v1/traces` is appended | None |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | Comma-delimited `key=value` headers | Overrides `OTEL_EXPORTER_OTLP_HEADERS` |
 | `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` | OTLP protocol (`http/protobuf`) | `http/protobuf` |
 | `OTEL_SERVICE_NAME` | OpenTelemetry `service.name` (`SOFTPROBE_SERVICE_NAME` also accepted) | `"softprobe-app"` |
 | `OTEL_RESOURCE_ATTRIBUTES` | Comma-delimited resource attributes (for example `deployment.environment.name=staging`) | None |
-| `SOFTPROBE_BASE_URL` | REST API base for `create_score` only. Does not change trace routing. | `https://explorer.softprobe.ai/api/thelake` |
+| `SOFTPROBE_BASE_URL` | REST API base for `create_score` only. Does not change trace routing. | `https://blackbox-ingest.softprobe.ai` |
 | `SOFTPROBE_ENVIRONMENT` | Sets `deployment.environment.name` | None |
 | `SOFTPROBE_SESSION_ID` | Fallback session ID when no run or context session ID is set | None |
 | `SOFTPROBE_USER_ID` | Fallback user ID | None |
