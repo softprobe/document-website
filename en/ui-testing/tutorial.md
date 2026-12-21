@@ -4,9 +4,9 @@ title: Build your first generated UI and backend test
 
 # Build your first generated UI and backend test
 
-In this tutorial, you start the pre-instrumented [Travel OTA demo](https://github.com/softprobe/demo-ota) container (`docker.io/softprobe/demo-ota:classic-blackbox`), record one flight-booking browser flow into [Softprobe Explorer](https://explorer.softprobe.ai), and use Blackbox MCP in your coding agent to generate a `@playwright/test` + `@softprobe/e2e` test suite from that session. Then you restart the container with `OTA_FAULT_SKIP_EMAIL=true` so the booking page still confirms the order while the Java backend skips the confirmation email request, and watch the generated test catch the regression.
+In this tutorial, you start the pre-instrumented [Travel OTA demo](https://github.com/softprobe/demo-ota) container (`docker.io/softprobe/demo-ota:classic-blackbox`), record one flight-booking browser flow into [Softprobe Explorer](https://blackbox.softprobe.ai), and use Blackbox MCP in your coding agent to generate a `@playwright/test` + `@softprobe/e2e` test suite from that session. Then you restart the container with `OTA_FAULT_SKIP_EMAIL=true` so the booking page still confirms the order while the Java backend skips the confirmation email request, and watch the generated test catch the regression.
 
-Before you start, install Docker and Node.js 22.13 or newer, and get your Workspace Ingestion Key (`spk_...`) plus an API token and Workspace ID in [Softprobe Explorer](https://explorer.softprobe.ai). If you run [self-hosted Explorer](/en/blackbox/self-hosting) on Linux (`http://127.0.0.1:8787`), replace `-p 8080:8080` with `--network host -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/api/thelake/v1/traces"` in `docker run` and export `SOFTPROBE_SINK_ENDPOINT="http://127.0.0.1:8787/api/thelake"` in Terminal 2.
+Before you start, install Docker and Node.js 22.13 or newer, and get your Workspace Ingestion Key (`spk_...`) plus an API token and Workspace ID in [Softprobe Explorer](https://blackbox.softprobe.ai). If you run [self-hosted Explorer](/en/blackbox/self-hosting) on Linux (`http://127.0.0.1:8787`), replace `-p 8080:8080` with `--network host -e OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:8787/v1/traces"` in `docker run` and export `SOFTPROBE_SINK_ENDPOINT="http://127.0.0.1:8787"` in Terminal 2.
 
 ## 1. Start the pre-instrumented demo app {#step-1}
 
@@ -56,7 +56,7 @@ Open `http://127.0.0.1:8080` in Chrome and book a flight:
 5. On `booking.html`, fill in **Last Name** (`Demo`), **First Name** (`Alex`), **Document Type** (`Passport`), **Document Number** (`DEMO000001`), **Phone Number** (`+12025550100`), and **Email** (`alex@example.com`), then click **Confirm Booking**.
 6. Wait until `payment.html` loads, then open your browser DevTools console and run `await window.__softprobeSession.flush(); window.__softprobeSession.sessionId` to flush browser spans and copy your `SESSION_ID`.
 
-Open **Sessions** in [Softprobe Explorer](https://explorer.softprobe.ai) and click your recorded session. After a few seconds for trace ingestion, open the **Trace** tab to see `UI` (`softprobe.ui.action`) spans across all five pages alongside `travel-ota` server spans, PostgreSQL queries on `ota_orders`, airline NDC calls (`/ndc/v21.3/airshopping`, `/ndc/v21.3/offerprice`, `/ndc/v21.3/ordercreate`), and `POST /v1/notifications/confirmation`.
+Open **Sessions** in [Softprobe Explorer](https://blackbox.softprobe.ai) and click your recorded session. After a few seconds for trace ingestion, open the **Trace** tab to see `UI` (`softprobe.ui.action`) spans across all five pages alongside `travel-ota` server spans, PostgreSQL queries on `ota_orders`, airline NDC calls (`/ndc/v21.3/airshopping`, `/ndc/v21.3/offerprice`, `/ndc/v21.3/ordercreate`), and `POST /v1/notifications/confirmation`.
 
 ## 3. Generate and run the `@playwright/test` suite with Blackbox MCP {#step-3}
 
@@ -174,7 +174,7 @@ npx playwright test --config ./pw-suite/playwright.config.ts
 The test fails with `TraceAssertionError`, lists the two airline NDC calls that did execute, and prints a direct Explorer link to the trace that missed `/v1/notifications/confirmation`:
 
 ```text
-TraceAssertionError: No outbound HTTP call on trace 256b83b5d78cb26c312375e850d12791 matched (method=POST, url=/\/v1\/notifications\/confirmation$/, status=200) within 30000ms. Observed outbound calls: POST https://spair.softprobe.ai/ndc/v21.3/offerprice (status 200), POST /ndc/v21.3/ordercreate (status 200). Inspect trace at https://explorer.softprobe.ai/?trace=256b83b5d78cb26c312375e850d12791.
+TraceAssertionError: No outbound HTTP call on trace 256b83b5d78cb26c312375e850d12791 matched (method=POST, url=/\/v1\/notifications\/confirmation$/, status=200) within 30000ms. Observed outbound calls: POST https://spair.softprobe.ai/ndc/v21.3/offerprice (status 200), POST /ndc/v21.3/ordercreate (status 200). Inspect trace at https://blackbox.softprobe.ai/?trace=256b83b5d78cb26c312375e850d12791.
 ```
 
 ## Next steps {#next-steps}

@@ -10,7 +10,7 @@ title: 端到端会话追踪
 
 ## 运行演示 {#run-the-demo-in-one-docker-command}
 
-准备 Docker 和 [Softprobe Explorer](https://explorer.softprobe.ai) 工作区的采集密钥。在 Explorer 中打开 **Settings → Ingestion Keys** 获取密钥。仅使用演示中的虚构旅客和支付信息。
+准备 Docker 和 [Softprobe Explorer](https://blackbox.softprobe.ai) 工作区的采集密钥。在 Explorer 中打开 **Settings → Ingestion Keys** 获取密钥。仅使用演示中的虚构旅客和支付信息。
 
 | 版本 | 预埋点标签 | 应用镜像标签 |
 | --- | --- | --- |

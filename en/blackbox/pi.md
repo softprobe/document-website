@@ -12,6 +12,26 @@ Use `@softprobe/pi` to send Pi coding-agent sessions or embedded Pi agent-core r
 - Create an Ingestion Key in Explorer under **Agents → + Connect agent**.
 - Have Node.js 22.19 or later available.
 
+## Select the trace endpoint {#select-the-trace-endpoint}
+
+Set the full traces endpoint in the shell that starts Pi or your application. Use an Ingestion Key from the same workspace. For a custom self-hosted deployment, use [its own OTLP endpoint](/en/blackbox/configuration#managed-cloud-endpoints).
+
+::: code-group
+
+```sh [Staging]
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest-staging.softprobe.ai/v1/traces"
+```
+
+```sh [Production after cutover]
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
+```
+
+```sh [Local defaults]
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:4318/v1/traces"
+```
+
+:::
+
 ## Install and configure the coding-agent extension
 
 Install the published `@softprobe/pi` extension. The install was verified with version 0.2.12.
@@ -27,8 +47,6 @@ export INGESTION_KEY="<Ingestion Key>"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 ```
-
-The default destination is the production Explorer endpoint. For staging or self-hosting, set `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` to the full traces endpoint for that deployment.
 
 ## Try a session
 
@@ -48,7 +66,7 @@ For an unbundled Node.js application using Pi agent core 0.80.10, install `@soft
 npm install --no-save @softprobe/pi @opentelemetry/auto-instrumentations-node
 ```
 
-Run the following commands from the application directory so Node.js can resolve both packages. Replace the placeholder with an Explorer Ingestion Key. Encode spaces in OTLP header values as `%20`.
+In the same shell where you selected the trace endpoint, run the following commands from the application directory so Node.js can resolve both packages. Replace the placeholder with an Explorer Ingestion Key. Encode spaces in OTLP header values as `%20`.
 
 ```sh
 export INGESTION_KEY="<Ingestion Key>"
@@ -56,7 +74,6 @@ export OTEL_SERVICE_NAME="my-agent"
 export OTEL_RESOURCE_ATTRIBUTES="agent.name=my-agent"
 export OTEL_TRACES_EXPORTER=otlp
 export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer%20${INGESTION_KEY}"
 export NODE_OPTIONS="--import @opentelemetry/auto-instrumentations-node/register --import @softprobe/pi/register"
 node app.js

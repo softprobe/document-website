@@ -44,7 +44,7 @@ OpenCode 启动时会用 Bun 自动安装 npm 插件（缓存于 `~/.cache/openc
 {
   "ingestionKey": "<Ingestion Key>",
   "otlp": {
-    "tracesEndpoint": "https://explorer-staging.softprobe.ai/api/thelake/v1/traces",
+    "tracesEndpoint": "https://blackbox-ingest-staging.softprobe.ai/v1/traces",
     "protocol": "http/json"
   },
   "resourceAttributes": { "deployment.environment.name": "staging" }
@@ -67,7 +67,7 @@ OpenCode 启动时会用 Bun 自动安装 npm 插件（缓存于 `~/.cache/openc
 ```bash
 export INGESTION_KEY="spk_…"
 export SOFTPROBE_AGENT_NAME="opencode"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer-staging.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest-staging.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=staging"

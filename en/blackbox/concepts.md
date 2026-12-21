@@ -31,7 +31,7 @@ Session token totals sum only leaf usage spans so parent agent rollups are never
 
 ## OpenTelemetry GenAI compatibility
 
-Blackbox natively ingests standard OpenTelemetry traces over OTLP HTTP at `https://explorer.softprobe.ai/api/thelake/v1/traces` without custom Softprobe span attributes:
+Blackbox natively ingests standard OpenTelemetry traces over OTLP HTTP at `https://blackbox-ingest.softprobe.ai/v1/traces` without custom Softprobe span attributes:
 
 - **OpenTelemetry GenAI semantic conventions (`gen_ai.*`).** Classifies `gen_ai.operation.name`, `gen_ai.agent.name`, `gen_ai.conversation.id`, `gen_ai.request.model`, `gen_ai.provider.name`, `gen_ai.tool.name`, `gen_ai.usage.*`, `session.id`, and `user.id`.
 - **Arize OpenInference (`openinference.*`).** Classifies `openinference.span.kind` (`AGENT`, `LLM`, `TOOL`, `CHAIN`, `RETRIEVER`, `EMBEDDING`, `GUARDRAIL`, `EVALUATOR`), `llm.*` model and token attributes, `session.id`, and `user.id`.

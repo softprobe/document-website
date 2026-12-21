@@ -14,7 +14,7 @@ Running `blackbox` without a subcommand starts `serve`. For the no-configuration
 ## Connect a coding agent
 
 - **Local Blackbox.** Connect your agent directly to `http://127.0.0.1:8090/mcp`. The loopback workspace started by `blackbox up` requires no sign-in.
-- **Managed Cloud.** Connect to `https://explorer.softprobe.ai/mcp` and sign in from your agent. For example, `codex mcp login blackbox` opens the Explorer OAuth flow after you add Blackbox to Codex. The agent stores and refreshes its own OAuth credentials. See [Investigate with a coding agent](/en/blackbox/coding-agent-skills).
+- **Managed Cloud.** Connect to `https://blackbox.softprobe.ai/mcp` and sign in from your agent. For example, `codex mcp login blackbox` opens the Explorer OAuth flow after you add Blackbox to Codex. The agent stores and refreshes its own OAuth credentials. See [Investigate with a coding agent](/en/blackbox/coding-agent-skills).
 
 For a client that requires stdio, launch `blackbox mcp`. It forwards tool calls to the selected server's `/mcp` endpoint and sends the CLI profile's bearer token when one is configured.
 

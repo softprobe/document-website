@@ -32,7 +32,7 @@ For Managed Cloud, change the exporter's base endpoint and pass your [Workspace 
 ```yaml
 exporters:
   otlp_http/blackbox:
-    endpoint: https://explorer.softprobe.ai/api/thelake
+    endpoint: https://blackbox-ingest.softprobe.ai
     headers:
       Authorization: "Bearer ${env:BLACKBOX_INGESTION_KEY}"
 ```

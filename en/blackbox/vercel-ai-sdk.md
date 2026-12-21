@@ -20,14 +20,14 @@ Set your Workspace Ingestion Key (`spk_...`) and OpenTelemetry service name in t
 
 ```bash
 export INGESTION_KEY="spk_REPLACE_WITH_INGESTION_KEY"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://explorer.softprobe.ai/api/thelake/v1/traces"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="https://blackbox-ingest.softprobe.ai/v1/traces"
 export OTEL_EXPORTER_OTLP_TRACES_HEADERS="Authorization=Bearer ${INGESTION_KEY}"
 export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL="http/json"
 export OTEL_SERVICE_NAME="my-vercel-ai-agent"
 export OTEL_RESOURCE_ATTRIBUTES="deployment.environment.name=production"
 ```
 
-For staging, set `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` to `https://explorer-staging.softprobe.ai/api/thelake/v1/traces`.
+For staging, set `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` to `https://blackbox-ingest-staging.softprobe.ai/v1/traces`.
 
 ## 3. Initialize at startup
 

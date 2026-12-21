@@ -4,51 +4,86 @@ title: Investigate with a coding agent
 
 # Use Blackbox with a coding agent
 
-Install the Blackbox plugin (`softprobe-blackbox@softprobe`) from the Softprobe plugin marketplace ([`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)) to connect your AI coding agent to Softprobe Explorer. Sign in through the browser with your existing Explorer account. Blackbox gives your agent 26 MCP tools and investigation skills to query Sessions, inspect spans and traces, read the browser screen recording, read correlated logs, inspect compact semantic action timelines, discover telemetry services and agents, manage Workspace Ingestion Keys, inspect Lisa triage instances, and bootstrap projects.
+Connect your coding agent to Blackbox MCP and sign in with your Explorer account. The same connection provides tools and skills to investigate sessions, inspect spans and traces, read recordings and correlated logs, manage Workspace Ingestion Keys, and bootstrap telemetry.
 
-This is separate from **capture** (the `@softprobe/web-record` browser SDK, OBI, or AI framework SDKs). Capture records Sessions. The Blackbox plugin lets your coding agent **manage Workspace Ingestion Keys, bootstrap projects, and investigate Sessions**.
+Capture is configured separately through OpenTelemetry, browser instrumentation, or framework SDKs.
 
-## 1. Install the Blackbox plugin (Recommended)
+## 1. Connect to Blackbox MCP {#manual-fallback-direct-hosted-mcp}
 
-`softprobe/softprobe-plugin` is Softprobe's multi-product plugin marketplace (MIT). Installing `softprobe-blackbox@softprobe` configures both the Blackbox skills and the hosted MCP server (`https://explorer.softprobe.ai/mcp`).
+Add the production MCP server as `blackbox`. To use staging, register `https://blackbox-staging.softprobe.ai/mcp` as `blackbox-staging`. Use the matching ingestion endpoint returned by `bootstrap_project` when configuring capture.
 
 ::: code-group
 
-```text [Claude Code]
-/plugin marketplace add softprobe/softprobe-plugin
-/plugin install softprobe-blackbox@softprobe
-```
-
-```bash [OpenCode]
-opencode plugin add @softprobe/opencode-blackbox
-```
-
-```bash [Gemini CLI]
-gemini extensions install https://github.com/softprobe/softprobe-plugin
-```
-
-```bash [Cursor]
-npx skills add softprobe/softprobe-plugin -g -y -a cursor
+```bash [Claude Code]
+claude mcp add --transport http blackbox https://blackbox.softprobe.ai/mcp
 ```
 
 ```bash [Codex]
-npx skills add softprobe/softprobe-plugin -g -y -a codex
+codex mcp add blackbox --url https://blackbox.softprobe.ai/mcp
 ```
 
-```bash [Antigravity]
-npx skills add softprobe/softprobe-plugin -g -y -a antigravity
+```json [Cursor]
+{
+  "mcpServers": {
+    "blackbox": {
+      "url": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```json [VS Code / Copilot]
+{
+  "servers": {
+    "blackbox": {
+      "type": "http",
+      "url": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```json [Gemini CLI]
+{
+  "mcpServers": {
+    "blackbox": {
+      "httpUrl": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```bash [OpenCode]
+opencode mcp add blackbox --url https://blackbox.softprobe.ai/mcp
+```
+
+```json [Antigravity]
+{
+  "mcpServers": {
+    "blackbox": {
+      "url": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```json [Windsurf]
+{
+  "mcpServers": {
+    "blackbox": {
+      "serverUrl": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
 ```
 
 :::
 
-- **Claude Code**: Run `/plugin marketplace add softprobe/softprobe-plugin` and `/plugin install softprobe-blackbox@softprobe` inside Claude Code.
-- **Cursor**: Add `softprobe/softprobe-plugin` in **Settings → Plugins** and install `softprobe-blackbox@softprobe`, or install the skills with `npx skills add softprobe/softprobe-plugin -g -y -a cursor`. If your Cursor version does not auto-mount the plugin's MCP server, also add the [manual MCP fallback](#manual-fallback-direct-hosted-mcp).
-- **OpenAI Codex CLI**: Enable `softprobe-blackbox@softprobe` from `softprobe/softprobe-plugin` in your Codex plugin configuration, or run `npx skills add softprobe/softprobe-plugin -g -y -a codex` and add the [manual MCP fallback](#manual-fallback-direct-hosted-mcp).
-- **VS Code / GitHub Copilot**: Add `softprobe/softprobe-plugin` as an agent plugin marketplace in VS Code and install `softprobe-blackbox@softprobe`, or add `https://explorer.softprobe.ai/mcp` to `.vscode/mcp.json` via the [manual MCP fallback](#manual-fallback-direct-hosted-mcp).
-- **Gemini CLI**: Run `gemini extensions install https://github.com/softprobe/softprobe-plugin` in your terminal.
-- **Antigravity (`agy`)**: Install `softprobe-blackbox@softprobe` from `softprobe/softprobe-plugin` or run `npx skills add softprobe/softprobe-plugin -g -y -a antigravity`, then ensure `blackbox` is configured in `~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`.
-- **OpenCode**: Run `opencode plugin add @softprobe/opencode-blackbox` in your terminal. OpenCode installs the plugin in its global configuration; the plugin registers the hosted `blackbox` MCP server.
-- **Windsurf**: Install `softprobe-blackbox@softprobe` from `softprobe/softprobe-plugin`, or add `https://explorer.softprobe.ai/mcp` to `~/.codeium/windsurf/mcp_config.json` via the [manual MCP fallback](#manual-fallback-direct-hosted-mcp).
+- **Cursor**: Save the JSON snippet in `.cursor/mcp.json` or `~/.cursor/mcp.json`, or select [Add Blackbox to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Blackbox&config=eyJ1cmwiOiJodHRwczovL2JsYWNrYm94LnNvZnRwcm9iZS5haS9tY3AifQ%3D%3D).
+- **VS Code / GitHub Copilot**: Save the JSON snippet in `.vscode/mcp.json` (workspace) or your VS Code user `mcp.json`.
+- **Gemini CLI**: Save the JSON snippet in `~/.gemini/settings.json` or `.gemini/settings.json`.
+- **Antigravity (`agy`)**: Save the JSON snippet in `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace).
+- **Windsurf**: Save the JSON snippet in `~/.codeium/windsurf/mcp_config.json`.
 
 ## 2. Sign in and verify access
 
@@ -90,7 +125,7 @@ opencode mcp auth blackbox
 | `agent mcp enable blackbox` | Approve and mount Blackbox MCP for the agent |
 | `agent mcp disable blackbox` | Unload Blackbox MCP so the agent ignores it |
 
-- **OpenCode**: Run `opencode mcp list` to confirm `blackbox` is registered, then run `opencode mcp auth blackbox` and complete Explorer sign-in in the browser. If the server is missing, use the manual fallback below from your project directory.
+- **OpenCode**: Run `opencode mcp list` to confirm `blackbox` is registered, then run `opencode mcp auth blackbox` and complete Explorer sign-in in the browser. If the server is missing, add the MCP connection from your project directory.
 - **Antigravity (`agy`)**: Run `/mcp` in `agy`, select `blackbox`, and choose **Authenticate** to sign in through the browser (or open **MCP Servers** in the Antigravity app or IDE).
 - **VS Code / GitHub Copilot, Gemini CLI, and Windsurf**: Trigger any Blackbox MCP tool or open your client's MCP panel to complete the browser OAuth sign-in flow.
 
@@ -121,104 +156,27 @@ Examples:
 
 The agent cites `session_id`, `trace_id`, or `span_id` and links directly to Explorer:
 
-`https://explorer.softprobe.ai?session=<session_id>`
-
-## Manual fallback: Direct hosted MCP
-
-If your client or environment does not support native plugin installation, add the hosted MCP server (`https://explorer.softprobe.ai/mcp`) directly as `blackbox`. For OpenCode, run the command from the project directory where you want to use the server; OpenCode writes it to that project's config by default:
-
-::: code-group
-
-```bash [Claude Code]
-claude mcp remove blackbox 2>/dev/null; claude mcp add --transport http blackbox https://explorer.softprobe.ai/mcp
-```
-
-```bash [Codex]
-codex mcp add blackbox --url https://explorer.softprobe.ai/mcp
-```
-
-```json [Cursor]
-{
-  "mcpServers": {
-    "blackbox": {
-      "url": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```json [VS Code / Copilot]
-{
-  "servers": {
-    "blackbox": {
-      "type": "http",
-      "url": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```json [Gemini CLI]
-{
-  "mcpServers": {
-    "blackbox": {
-      "httpUrl": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```bash [OpenCode]
-opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
-```
-
-```json [Antigravity]
-{
-  "mcpServers": {
-    "blackbox": {
-      "url": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```json [Windsurf]
-{
-  "mcpServers": {
-    "blackbox": {
-      "serverUrl": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-:::
-
-- **Cursor**: Save the JSON snippet in `.cursor/mcp.json` or `~/.cursor/mcp.json`, or select [Add Blackbox to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Blackbox&config=eyJ1cmwiOiJodHRwczovL2V4cGxvcmVyLnNvZnRwcm9iZS5haS9tY3AifQ%3D%3D).
-- **VS Code / GitHub Copilot**: Save the JSON snippet in `.vscode/mcp.json` (workspace) or your VS Code user `mcp.json`.
-- **Gemini CLI**: Save the JSON snippet in `~/.gemini/settings.json` or `.gemini/settings.json`.
-- **Antigravity (`agy`)**: Save the JSON snippet in `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace).
-- **Windsurf**: Save the JSON snippet in `~/.codeium/windsurf/mcp_config.json`.
+`https://blackbox.softprobe.ai?session=<session_id>`
 
 ### Staging / development (`blackbox-staging`)
 
-To use staging alongside production without overwriting your production login, register `https://explorer-staging.softprobe.ai/mcp` under `blackbox-staging`:
+To use staging alongside production without overwriting your production login, register `https://blackbox-staging.softprobe.ai/mcp` under `blackbox-staging`:
 
 ::: code-group
 
 ```bash [Claude Code]
-claude mcp remove blackbox-staging 2>/dev/null; claude mcp add --transport http blackbox-staging https://explorer-staging.softprobe.ai/mcp
+claude mcp add --transport http blackbox-staging https://blackbox-staging.softprobe.ai/mcp
 ```
 
 ```bash [Codex]
-codex mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
+codex mcp add blackbox-staging --url https://blackbox-staging.softprobe.ai/mcp
 ```
 
 ```json [Cursor]
 {
   "mcpServers": {
     "blackbox-staging": {
-      "url": "https://explorer-staging.softprobe.ai/mcp"
+      "url": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -229,7 +187,7 @@ codex mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
   "servers": {
     "blackbox-staging": {
       "type": "http",
-      "url": "https://explorer-staging.softprobe.ai/mcp"
+      "url": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -239,21 +197,21 @@ codex mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
 {
   "mcpServers": {
     "blackbox-staging": {
-      "httpUrl": "https://explorer-staging.softprobe.ai/mcp"
+      "httpUrl": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
 ```
 
 ```bash [OpenCode]
-opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
+opencode mcp add blackbox-staging --url https://blackbox-staging.softprobe.ai/mcp
 ```
 
 ```json [Antigravity]
 {
   "mcpServers": {
     "blackbox-staging": {
-      "url": "https://explorer-staging.softprobe.ai/mcp"
+      "url": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -263,7 +221,7 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 {
   "mcpServers": {
     "blackbox-staging": {
-      "serverUrl": "https://explorer-staging.softprobe.ai/mcp"
+      "serverUrl": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -290,11 +248,11 @@ If you run Blackbox locally with `docker compose up -d` (`AUTH_MODE=local`), con
 |---------|-----|
 | Browser auth loop | Finish Allow on the Softprobe consent page and confirm you are signed into Explorer |
 | Workspace picker / 409 | Use the workspace picker at the bottom of Explorer's sidebar, or ask the agent to call `list_workspaces` and `select_workspace` |
-| MCP tools missing | Reinstall `softprobe-blackbox@softprobe` from `softprobe/softprobe-plugin` or add `https://explorer.softprobe.ai/mcp` manually, then complete browser sign-in |
-| Confused with OpenCode capture | Capture uses `@softprobe/opencode-plugin` with a Workspace Ingestion Key. Blackbox (`@softprobe/opencode-blackbox` and MCP) manages workspace setup and investigates Sessions without capturing telemetry |
+| MCP tools missing | Check the configured MCP URL and complete browser sign-in |
+| Confused with OpenCode capture | Capture uses `@softprobe/opencode-plugin` with a Workspace Ingestion Key. The Blackbox MCP connection manages workspace setup and investigates Sessions without capturing telemetry |
 
 ## Next
 
 - [Quick start](/en/blackbox/getting-started): copy a Workspace Ingestion Key and verify capture
 - [Concepts](/en/blackbox/concepts): Session and observation shape
-- [Explorer](https://explorer.softprobe.ai)
+- [Explorer](https://blackbox.softprobe.ai)

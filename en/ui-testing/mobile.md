@@ -80,7 +80,7 @@ const androidEngine = softprobeMobile({
 		kind: "blackbox",
 		endpoint:
 			process.env.SOFTPROBE_SINK_ENDPOINT ??
-			"https://explorer.softprobe.ai/api/thelake",
+			"https://blackbox.softprobe.ai",
 		softprobeApiKey: process.env.SOFTPROBE_API_KEY,
 	},
 	correlation: {
@@ -278,7 +278,7 @@ If your app does not configure its own OpenTelemetry provider yet, call `initSof
 import { initSoftprobeReactNative } from "@softprobe/react-native";
 
 export const softprobe = initSoftprobeReactNative({
-	endpoint: "https://explorer.softprobe.ai/api/thelake",
+	endpoint: "https://blackbox.softprobe.ai",
 	ingestionKey: process.env.EXPO_PUBLIC_SOFTPROBE_KEY,
 	platform: "ios",
 	serviceName: "acme-mobile",
@@ -335,7 +335,7 @@ val spanProcessor = SoftprobeAndroidSpanProcessor.builder()
 	.build()
 
 val exporter = SoftprobeOtlpHttpJsonSpanExporter.builder()
-	.setEndpoint("https://explorer.softprobe.ai/api/thelake")
+	.setEndpoint("https://blackbox.softprobe.ai")
 	.setIngestionKey(BuildConfig.INGESTION_KEY)
 	.setServiceName("acme-android")
 	.build()
@@ -455,7 +455,7 @@ const iosEngine = softprobeMobile({
 		kind: "blackbox",
 		endpoint:
 			process.env.SOFTPROBE_SINK_ENDPOINT ??
-			"https://explorer.softprobe.ai/api/thelake",
+			"https://blackbox.softprobe.ai",
 		softprobeApiKey: process.env.SOFTPROBE_API_KEY,
 	},
 });
@@ -473,7 +473,7 @@ For a manually recorded session, the handoff is:
 
 The [`@softprobe/e2e/mobile` example](#generate-e2e-mobile) includes backend checks; the [Maestro example](#generate-maestro) focuses on the mobile UI.
 
-A coding agent can use a mobile session containing `softprobe.ui.action` spans from Path 1 or Path 2 to draft a test suite. Review and run the generated test before relying on it. Open **Sessions** in [Softprobe Explorer](https://explorer.softprobe.ai) to copy the `session_id`, or ask your coding agent to find it with `search_sessions`.
+A coding agent can use a mobile session containing `softprobe.ui.action` spans from Path 1 or Path 2 to draft a test suite. Review and run the generated test before relying on it. Open **Sessions** in [Softprobe Explorer](https://blackbox.softprobe.ai) to copy the `session_id`, or ask your coding agent to find it with `search_sessions`.
 
 With [Blackbox MCP](/en/blackbox/coding-agent-skills) connected in OpenCode, Claude Code, Cursor, Codex, or Antigravity, your coding agent calls `get_session_semantic_actions` to read the compact mobile action timeline and `get_trace` to inspect downstream backend HTTP bodies, pruning exploratory swipes and `[non-interactive]` taps before writing the test.
 

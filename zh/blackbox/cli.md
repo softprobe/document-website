@@ -14,7 +14,7 @@ title: Blackbox CLI
 ## 连接编码 Agent
 
 - **本机 Blackbox。** 将 Agent 直接连接到 `http://127.0.0.1:8090/mcp`。`blackbox up` 启动的回环地址工作区无需登录。
-- **托管云端。** 连接到 `https://explorer.softprobe.ai/mcp`，然后从 Agent 发起登录。例如，在 Codex 中添加 Blackbox 后，运行 `codex mcp login blackbox` 会打开 Explorer OAuth 登录流程。OAuth 凭证由 Agent 保存和刷新。参见[用编码 Agent 排查](/zh/blackbox/coding-agent-skills)。
+- **托管云端。** 连接到 `https://blackbox.softprobe.ai/mcp`，然后从 Agent 发起登录。例如，在 Codex 中添加 Blackbox 后，运行 `codex mcp login blackbox` 会打开 Explorer OAuth 登录流程。OAuth 凭证由 Agent 保存和刷新。参见[用编码 Agent 排查](/zh/blackbox/coding-agent-skills)。
 
 如果客户端需要 stdio，运行 `blackbox mcp`。它会将工具调用转发到选定服务的 `/mcp`，并在 CLI 连接配置含有访问令牌时随请求发送该令牌。
 

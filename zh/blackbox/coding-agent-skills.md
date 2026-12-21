@@ -4,51 +4,86 @@ title: 用编码 Agent 排查
 
 # 在编码 Agent 中使用 Blackbox
 
-通过 Softprobe 插件市场（[`softprobe/softprobe-plugin`](https://github.com/softprobe/softprobe-plugin)）安装 Blackbox 插件（`softprobe-blackbox@softprobe`），即可将你的 AI 编码 Agent 连接到 Softprobe Explorer，并在浏览器中使用现有 Explorer 账号完成登录。Blackbox 为编码 Agent 提供 26 个 MCP 工具与排查技能，可用于查询 Session、检查 Span 与 Trace、读取浏览器画面录制、查看关联日志、读取紧凑的语义动作时间线、自动发现服务与 Agent、管理 Workspace Ingestion Key、管理 Lisa 分诊实例并生成项目接入配置。
+将编码 Agent 连接到 Blackbox MCP，并通过 Explorer 账号登录。同一个连接提供排查 Session、检查 Span 与 Trace、查看录制和关联日志、管理工作区接入密钥以及配置项目遥测所需的工具与技能。
 
-这与**捕获**（`@softprobe/web-record` 浏览器 SDK、OBI 或 AI 框架 SDK）不同。捕获负责记录 Session。Blackbox 插件与 MCP 工具让编码 Agent **管理工作区接入密钥、配置项目并排查 Session**。
+可通过 OpenTelemetry、浏览器接入或框架 SDK 单独配置遥测采集。
 
-## 1. 安装 Blackbox 插件（推荐）
+## 1. 连接 Blackbox MCP {#手动回退直连托管-mcp}
 
-`softprobe/softprobe-plugin` 是 Softprobe 的多产品插件市场（MIT 协议）。安装 `softprobe-blackbox@softprobe` 会同时配置 Blackbox 技能与托管 MCP 服务（`https://explorer.softprobe.ai/mcp`）。
+将生产 MCP 服务注册为 `blackbox`。若要连接 Staging，请将 `https://blackbox-staging.softprobe.ai/mcp` 注册为 `blackbox-staging`。配置遥测时，请使用 `bootstrap_project` 返回的对应环境采集地址。
 
 ::: code-group
 
-```text [Claude Code]
-/plugin marketplace add softprobe/softprobe-plugin
-/plugin install softprobe-blackbox@softprobe
-```
-
-```bash [OpenCode]
-opencode plugin add @softprobe/opencode-blackbox
-```
-
-```bash [Gemini CLI]
-gemini extensions install https://github.com/softprobe/softprobe-plugin
-```
-
-```bash [Cursor]
-npx skills add softprobe/softprobe-plugin -g -y -a cursor
+```bash [Claude Code]
+claude mcp add --transport http blackbox https://blackbox.softprobe.ai/mcp
 ```
 
 ```bash [Codex]
-npx skills add softprobe/softprobe-plugin -g -y -a codex
+codex mcp add blackbox --url https://blackbox.softprobe.ai/mcp
 ```
 
-```bash [Antigravity]
-npx skills add softprobe/softprobe-plugin -g -y -a antigravity
+```json [Cursor]
+{
+  "mcpServers": {
+    "blackbox": {
+      "url": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```json [VS Code / Copilot]
+{
+  "servers": {
+    "blackbox": {
+      "type": "http",
+      "url": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```json [Gemini CLI]
+{
+  "mcpServers": {
+    "blackbox": {
+      "httpUrl": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```bash [OpenCode]
+opencode mcp add blackbox --url https://blackbox.softprobe.ai/mcp
+```
+
+```json [Antigravity]
+{
+  "mcpServers": {
+    "blackbox": {
+      "url": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
+```
+
+```json [Windsurf]
+{
+  "mcpServers": {
+    "blackbox": {
+      "serverUrl": "https://blackbox.softprobe.ai/mcp"
+    }
+  }
+}
 ```
 
 :::
 
-- **Claude Code**：在 Claude Code 中依次运行 `/plugin marketplace add softprobe/softprobe-plugin` 与 `/plugin install softprobe-blackbox@softprobe`。
-- **Cursor**：在 **Settings → Plugins** 中添加 `softprobe/softprobe-plugin` 并安装 `softprobe-blackbox@softprobe`，或运行 `npx skills add softprobe/softprobe-plugin -g -y -a cursor` 安装技能。若当前 Cursor 版本未自动挂载插件自带的 MCP 服务，请同时参考下方的[手动回退：直连托管 MCP](#手动回退直连托管-mcp)。
-- **OpenAI Codex CLI**：在 Codex 插件配置中从 `softprobe/softprobe-plugin` 启用 `softprobe-blackbox@softprobe`，或运行 `npx skills add softprobe/softprobe-plugin -g -y -a codex` 并配置下方的[手动回退：直连托管 MCP](#手动回退直连托管-mcp)。
-- **VS Code / GitHub Copilot**：在 VS Code 中将 `softprobe/softprobe-plugin` 添加为 Agent 插件市场并安装 `softprobe-blackbox@softprobe`，或通过下方的[手动回退：直连托管 MCP](#手动回退直连托管-mcp) 将 `https://explorer.softprobe.ai/mcp` 写入 `.vscode/mcp.json`。
-- **Gemini CLI**：在终端运行 `gemini extensions install https://github.com/softprobe/softprobe-plugin`。
-- **Antigravity（`agy`）**：从 `softprobe/softprobe-plugin` 安装 `softprobe-blackbox@softprobe`，或运行 `npx skills add softprobe/softprobe-plugin -g -y -a antigravity`，并确认 `~/.gemini/config/mcp_config.json` 或 `.agents/mcp_config.json` 中已配置 `blackbox`。
-- **OpenCode**：在终端运行 `opencode plugin add @softprobe/opencode-blackbox`。OpenCode 会将插件安装到全局配置中；该插件会注册托管的 `blackbox` MCP 服务。
-- **Windsurf**：从 `softprobe/softprobe-plugin` 安装 `softprobe-blackbox@softprobe`，或通过下方的[手动回退：直连托管 MCP](#手动回退直连托管-mcp) 将 `https://explorer.softprobe.ai/mcp` 写入 `~/.codeium/windsurf/mcp_config.json`。
+- **Cursor**：将上述 JSON 写入 `.cursor/mcp.json` 或 `~/.cursor/mcp.json`，或直接点击 [Add Blackbox to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Blackbox&config=eyJ1cmwiOiJodHRwczovL2JsYWNrYm94LnNvZnRwcm9iZS5haS9tY3AifQ%3D%3D)。
+- **VS Code / GitHub Copilot**：将上述 JSON 写入 `.vscode/mcp.json`（工作区）或 VS Code 用户级 `mcp.json`。
+- **Gemini CLI**：将上述 JSON 写入 `~/.gemini/settings.json` 或 `.gemini/settings.json`。
+- **Antigravity（`agy`）**：将上述 JSON 写入 `~/.gemini/config/mcp_config.json`（全局）或 `.agents/mcp_config.json`（工作区）。
+- **Windsurf**：将上述 JSON 写入 `~/.codeium/windsurf/mcp_config.json`。
 
 ## 2. 登录并验证访问权限
 
@@ -90,7 +125,7 @@ opencode mcp auth blackbox
 | `agent mcp enable blackbox` | 批准并挂载 Blackbox MCP 供 Agent 使用 |
 | `agent mcp disable blackbox` | 卸载 Blackbox MCP 使其不再加载 |
 
-- **OpenCode**：先运行 `opencode mcp list` 确认已注册 `blackbox`，然后运行 `opencode mcp auth blackbox` 并在浏览器中完成 Explorer 登录授权。如果列表中没有该服务，请在目标项目目录中使用下方的手动回退方案。
+- **OpenCode**：先运行 `opencode mcp list` 确认已注册 `blackbox`，然后运行 `opencode mcp auth blackbox` 并在浏览器中完成 Explorer 登录授权。如果列表中没有该服务，请在目标项目目录中添加 MCP 连接。
 - **Antigravity（`agy`）**：在 `agy` 中运行 `/mcp`，选中 `blackbox` 并选择 **Authenticate** 在浏览器中完成登录授权（或在 Antigravity 桌面应用与 IDE 的 **MCP Servers** 中完成认证）。
 - **VS Code / GitHub Copilot、Gemini CLI 与 Windsurf**：触发任意 Blackbox MCP 工具或打开客户端的 MCP 面板，按提示在浏览器中完成 OAuth 登录授权。
 
@@ -121,104 +156,27 @@ Blackbox 提供 26 个 MCP 工具，涵盖账号与工作区、遥测排查、E2
 
 Agent 会在回答中引用 `session_id`、`trace_id` 或 `span_id`，并附上 Explorer 链接：
 
-`https://explorer.softprobe.ai?session=<session_id>`
-
-## 手动回退：直连托管 MCP
-
-如果当前客户端或环境不支持原生插件安装，可直接将托管 MCP 服务（`https://explorer.softprobe.ai/mcp`）添加为 `blackbox`。对于 OpenCode，请在希望使用该服务的项目目录中运行命令；OpenCode 默认会将其写入该项目的配置：
-
-::: code-group
-
-```bash [Claude Code]
-claude mcp remove blackbox 2>/dev/null; claude mcp add --transport http blackbox https://explorer.softprobe.ai/mcp
-```
-
-```bash [Codex]
-codex mcp add blackbox --url https://explorer.softprobe.ai/mcp
-```
-
-```json [Cursor]
-{
-  "mcpServers": {
-    "blackbox": {
-      "url": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```json [VS Code / Copilot]
-{
-  "servers": {
-    "blackbox": {
-      "type": "http",
-      "url": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```json [Gemini CLI]
-{
-  "mcpServers": {
-    "blackbox": {
-      "httpUrl": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```bash [OpenCode]
-opencode mcp add blackbox --url https://explorer.softprobe.ai/mcp
-```
-
-```json [Antigravity]
-{
-  "mcpServers": {
-    "blackbox": {
-      "url": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-```json [Windsurf]
-{
-  "mcpServers": {
-    "blackbox": {
-      "serverUrl": "https://explorer.softprobe.ai/mcp"
-    }
-  }
-}
-```
-
-:::
-
-- **Cursor**：将上述 JSON 写入 `.cursor/mcp.json` 或 `~/.cursor/mcp.json`，或直接点击 [Add Blackbox to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Blackbox&config=eyJ1cmwiOiJodHRwczovL2V4cGxvcmVyLnNvZnRwcm9iZS5haS9tY3AifQ%3D%3D)。
-- **VS Code / GitHub Copilot**：将上述 JSON 写入 `.vscode/mcp.json`（工作区）或 VS Code 用户级 `mcp.json`。
-- **Gemini CLI**：将上述 JSON 写入 `~/.gemini/settings.json` 或 `.gemini/settings.json`。
-- **Antigravity（`agy`）**：将上述 JSON 写入 `~/.gemini/config/mcp_config.json`（全局）或 `.agents/mcp_config.json`（工作区）。
-- **Windsurf**：将上述 JSON 写入 `~/.codeium/windsurf/mcp_config.json`。
+`https://blackbox.softprobe.ai?session=<session_id>`
 
 ### Staging / 开发环境（`blackbox-staging`）
 
-如需同时连接 staging 与生产环境而不覆盖生产环境登录态，可将 `https://explorer-staging.softprobe.ai/mcp` 注册为 `blackbox-staging`：
+如需同时连接 staging 与生产环境而不覆盖生产环境登录态，可将 `https://blackbox-staging.softprobe.ai/mcp` 注册为 `blackbox-staging`：
 
 ::: code-group
 
 ```bash [Claude Code]
-claude mcp remove blackbox-staging 2>/dev/null; claude mcp add --transport http blackbox-staging https://explorer-staging.softprobe.ai/mcp
+claude mcp add --transport http blackbox-staging https://blackbox-staging.softprobe.ai/mcp
 ```
 
 ```bash [Codex]
-codex mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
+codex mcp add blackbox-staging --url https://blackbox-staging.softprobe.ai/mcp
 ```
 
 ```json [Cursor]
 {
   "mcpServers": {
     "blackbox-staging": {
-      "url": "https://explorer-staging.softprobe.ai/mcp"
+      "url": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -229,7 +187,7 @@ codex mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
   "servers": {
     "blackbox-staging": {
       "type": "http",
-      "url": "https://explorer-staging.softprobe.ai/mcp"
+      "url": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -239,21 +197,21 @@ codex mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
 {
   "mcpServers": {
     "blackbox-staging": {
-      "httpUrl": "https://explorer-staging.softprobe.ai/mcp"
+      "httpUrl": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
 ```
 
 ```bash [OpenCode]
-opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mcp
+opencode mcp add blackbox-staging --url https://blackbox-staging.softprobe.ai/mcp
 ```
 
 ```json [Antigravity]
 {
   "mcpServers": {
     "blackbox-staging": {
-      "url": "https://explorer-staging.softprobe.ai/mcp"
+      "url": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -263,7 +221,7 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 {
   "mcpServers": {
     "blackbox-staging": {
-      "serverUrl": "https://explorer-staging.softprobe.ai/mcp"
+      "serverUrl": "https://blackbox-staging.softprobe.ai/mcp"
     }
   }
 }
@@ -286,11 +244,11 @@ opencode mcp add blackbox-staging --url https://explorer-staging.softprobe.ai/mc
 |------|------|
 | 浏览器鉴权循环 | 在 Softprobe 同意页完成 Allow，并确认已登录 Explorer |
 | 工作区选择器 / 409 | 在 Explorer 侧边栏底部选择工作区，或让 Agent 调用 `list_workspaces` 与 `select_workspace` |
-| 缺少 MCP 工具 | 从 `softprobe/softprobe-plugin` 重新安装 `softprobe-blackbox@softprobe`，或手动添加 `https://explorer.softprobe.ai/mcp` 并完成浏览器登录授权 |
-| 与 OpenCode 捕获混淆 | 捕获通过 `@softprobe/opencode-plugin` 与 Workspace Ingestion Key 上报。Blackbox（`@softprobe/opencode-blackbox` 与 MCP）负责工作区初始化与排查 Session，不负责采集遥测 |
+| 缺少 MCP 工具 | 检查 MCP 的配置地址，并在浏览器中完成登录授权 |
+| 与 OpenCode 捕获混淆 | 捕获通过 `@softprobe/opencode-plugin` 与 Workspace Ingestion Key 上报。Blackbox MCP负责工作区初始化与排查 Session，不负责采集遥测 |
 
 ## 下一步
 
 - [快速开始](/zh/blackbox/getting-started)：获取 Workspace Ingestion Key 并验证捕获
 - [概念](/zh/blackbox/concepts)：Session 与 observation 形态
-- [Explorer](https://explorer.softprobe.ai)
+- [Explorer](https://blackbox.softprobe.ai)
