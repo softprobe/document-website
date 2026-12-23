@@ -153,18 +153,3 @@ Teams in large travel and financial rollouts have reported:
 | AI diagnosis accuracy | More than twice as high, because the agent reads full logs, payloads, and call chains |
 
 Use these figures as a reference for a feasibility study. For your own proposal, measure the same items on a pilot service: replay duration, cases replayed, differences found before release, tester hours spent on regression, production defects after release, and diagnosis accuracy with and without the recorded traces.
-
-## What to measure on a pilot {#pilot}
-
-Record these numbers on one or two services before you write the full rollout plan.
-
-| Question | What to record |
-|----------|----------------|
-| How long does regression take? | Time from deploy to replay result |
-| How much manual case writing went away? | Cases replayed versus cases previously written by hand |
-| Did quality improve? | Defects found by replay before release, and production defects after release |
-| Did testers get time back? | Hours spent on regression before and after the pilot |
-| Is the gate usable? | Share of releases that replay to `CLEAN` after ignore rules are set |
-| Did diagnosis get more accurate? | Share of failures whose cause the agent named correctly, with and without Arex traces |
-
-A pilot that records production traffic, replays it on every test deploy, and keeps the report is enough to replace a generic benefit claim with your own numbers.
