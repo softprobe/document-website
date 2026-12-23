@@ -6,21 +6,9 @@ title: Use cases and outcomes
 
 This page is for people evaluating Softprobe, writing a project proposal, or choosing where to start. It covers the jobs teams actually run, what you record and replay in each job, and production results reported from large rollouts. Customer names and system names are omitted.
 
-Softprobe records real requests on a Java service, including payloads, dependency calls, call chains, and logs. Replay sends those requests to a new version in a test environment and compares the results. Migration checks and regression use that loop. AI agents can also diagnose a replay, an automated test script, or a manual test from the same recorded data. How recording and replay work: [How it works](/en/arex/how-it-works).
+Arex captures and injects an application's interface data across the whole request. It records the payload, call chain, and logs from the entry request through each dependency. During replay it injects that data back into the application in a test environment so you can compare behavior. Details are in [How it works](/en/arex/how-it-works).
 
-## Pick a use case {#pick}
-
-| Use case | When you use it | What you compare |
-|----------|-----------------|------------------|
-| [Database migration](#database) | You change the database, driver, or SQL dialect | Service API behavior on the new database versus the old database |
-| [Cloud platform migration](#cloud) | You move a service to another cloud, cluster, or runtime | Behavior on the old platform versus the new platform |
-| [JDK migration](#jdk) | You move from one supported JDK to another | Behavior on the old JDK versus the new JDK |
-| [Regression testing](#regression) | You need to check a code change or a full system | Single-service diffs, or whole-system diffs across services |
-| [Daily release regression](#daily) | You ship often and cannot rebuild every case by hand | Today's version versus recent production recordings |
-| [CI/CD regression](#cicd) | The pipeline must stop a release when behavior changes | The new build versus production recordings |
-| [AI test diagnosis](#ai-agent) | An agent should read test data and explain a failure | Logs, payloads, and call chains from replay, scripted tests, or manual tests |
-
-Start with one service that already has production traffic. Attach the agent, collect recordings, then run the use case that matches the change in front of you.
+The sections below are uses that are already in production. What else you can do depends on your own engineering capability. Teams extend it further, for example into AI SRE or ETL.
 
 ## Database migration {#database}
 
