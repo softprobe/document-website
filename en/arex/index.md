@@ -48,6 +48,7 @@ More detail: [How it works](/en/arex/how-it-works).
 
 | You are | Start here |
 |---------|-----------|
+| Evaluating Softprobe or writing a project proposal | [Use cases and outcomes](/en/arex/use-cases) |
 | A tester or developer using Softprobe for regression | [Your first record and replay](/en/arex/getting-started), then the "Everyday use" section |
 | An operator or platform admin deploying it | [Choose a deployment](/en/arex/installation/deployment), [Attach the Java agent](/en/arex/java-agent) |
 | Maintaining a pipeline that should replay after each deploy | [Replay after deployment](/en/arex/webhook-and-ci) |

@@ -48,6 +48,7 @@ flowchart LR
 
 | 你是 | 从这里开始 |
 |------|-----------|
+| 评估 Softprobe，或在写立项材料 | [使用场景与落地成效](/zh/arex/use-cases) |
 | 测试、开发，要用 Softprobe 做回归 | [第一次录制回放](/zh/arex/getting-started)，然后看「日常使用」这一组 |
 | 运维或平台管理员，要部署平台 | [选择部署方式](/zh/arex/installation/deployment)、[接入 Java Agent](/zh/arex/java-agent) |
 | 维护流水线，要在发版后自动回放 | [发版后自动回放](/zh/arex/webhook-and-ci) |

@@ -4,7 +4,7 @@ title: Capabilities, scope and resources
 
 # Capabilities, scope and resources
 
-For people evaluating Softprobe: what it does, what kind of systems it fits, how it affects the service under test, and what the platform needs.
+For people evaluating Softprobe: what it does, what kind of systems it fits, how it affects the service under test, and what the platform needs. For the jobs teams run and the production results they have reported, see [Use cases and outcomes](/en/arex/use-cases).
 
 ## What it does {#features}
 
