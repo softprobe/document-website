@@ -13,6 +13,7 @@ const testingSidebarEn = [
       { text: 'Your first record and replay', link: '/en/arex/getting-started' },
       { text: 'How it works', link: '/en/arex/how-it-works' },
       { text: 'Capabilities, scope and resources', link: '/en/arex/core-features-and-performance' },
+      { text: 'Use cases and outcomes', link: '/en/arex/use-cases' },
     ],
   },
   {
@@ -116,6 +117,7 @@ const testingSidebarZh = [
       { text: '第一次录制回放', link: '/zh/arex/getting-started' },
       { text: '工作原理', link: '/zh/arex/how-it-works' },
       { text: '功能、适用范围与资源需求', link: '/zh/arex/core-features-and-performance' },
+      { text: '使用场景与落地成效', link: '/zh/arex/use-cases' },
     ],
   },
   {
