@@ -40,6 +40,7 @@ title: 命令参考
 | [replay](./replay) | 运行、查看进度、统计、报告、停止、重跑回放计划 |
 | [health](./health) | 集群健康检查 |
 | [tenant](./tenant) | 仅 Softprobe Cloud：Agent 使用的租户 API 密钥 |
+| [inject](./inject) | 在隔离测试中模拟 Java 依赖的响应（私有预览） |
 | [tunnel](./tunnel) | 仅 Softprobe Cloud：反向隧道，让回放请求能到达你本机的服务 |
 
 ## 排查 {#investigation}
