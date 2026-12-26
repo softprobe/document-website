@@ -11,10 +11,12 @@ what the Java HTTP client received. Check the application result separately.
 
 ## Prepare an isolated test
 
-This preview requires the private `@softprobe/inject` package and matching
-builds of the CLI, relay and Java agent. Obtain these builds and the approved
-operation catalog from the administrator of your test deployment. Use Node.js
-24, a private test project and a synthetic database. Block public provider
+[`@softprobe/inject`](https://github.com/softprobe/softprobe-js/tree/main/packages/inject)
+is an open-source Node.js driver. Ask your test administrator for a matching
+Arex relay, Java agent, and approved operation catalog. The terminal and MCP
+examples also require the matching `sp` CLI.
+
+Use an isolated test project and a synthetic database. Block public provider
 traffic. Never point the driver at production or enable replay in this JVM.
 
 - On the worker, supply the relay URL in `SP_API_URL` and the driver credential
@@ -23,10 +25,30 @@ traffic. Never point the driver at production or enable replay in this JVM.
   `-javaagent:/opt/inject/sp-agent.jar -Dsp.inject=true`. Set `SP_APP_ID`,
   `SP_API_URL` and a separate `SP_INGESTION_KEY` through the deployment.
   Keep both credentials out of browser headers, app launch arguments and reports.
-- For Playwright, install the matching `@softprobe/e2e` peer and
-  `@playwright/test`. Include the spec in your project's `tsconfig.json`.
-  Use static imports. The worker loads TypeScript, packages and JSON locally
-  with its own privileges. Only run trusted suites.
+
+## Build and install the Playwright driver
+
+Check out [softprobe-js](https://github.com/softprobe/softprobe-js) next to your
+TypeScript test project. Build the driver and its matching `@softprobe/e2e`
+and `@softprobe/tracing` packages together. Run these commands from your test
+project with Node.js 24.15 or later.
+
+```sh
+artifacts="$PWD/vendor/softprobe"
+mkdir -p "$artifacts"
+(
+  cd ../softprobe-js &&
+  npm ci &&
+  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject &&
+  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject --pack-destination "$artifacts"
+) &&
+npm install -D "$artifacts"/*.tgz @playwright/test@1.66.1 @types/node@24 &&
+npx playwright install --only-shell chromium
+```
+
+Include `search.spec.ts` in your project's `tsconfig.json`. Use static imports.
+The worker loads TypeScript, packages, and JSON with its own privileges.
+Only run trusted suites.
 
 ## Check a search failure in Playwright
 

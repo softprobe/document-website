@@ -8,11 +8,31 @@ title: 使用 sp inject 模拟 Java 依赖的响应
 
 ## 准备隔离测试环境
 
-此预览功能需要私有的 `@softprobe/inject` 包，以及配套的 CLI、中继服务和 Java 探针。请向测试环境管理员获取这些组件和允许使用的操作目录。使用 Node.js 24、私有测试项目和模拟数据。禁止应用访问公网供应商。请勿在生产环境运行，也不要在同一个 JVM 中启用回放。
+[`@softprobe/inject`](https://github.com/softprobe/softprobe-js/tree/main/packages/inject) 是开源的 Node.js 测试驱动。请向测试环境管理员获取配套的 Arex 中继服务、Java 探针和获准使用的操作目录。终端和 MCP 示例还需要对应版本的 `sp` CLI。
+
+使用隔离的测试项目和模拟数据。禁止应用访问公网供应商。请勿在生产环境运行，也不要在同一个 JVM 中启用回放。
 
 - 在测试进程中设置中继地址 `SP_API_URL` 和驱动凭据 `SP_TOKEN`。将 `OTA_BASE_URL` 设为应用的源地址，不含路径。
 - 在测试 JVM 上使用 `-javaagent:/opt/inject/sp-agent.jar -Dsp.inject=true` 挂载探针。在部署环境中设置 `SP_APP_ID`、`SP_API_URL` 和单独的 `SP_INGESTION_KEY`。两种凭据都不能写入浏览器请求头、应用启动参数或报告。
-- 使用 Playwright 时，安装匹配的 `@softprobe/e2e` 和 `@playwright/test`。将测试文件纳入项目的 `tsconfig.json`。使用静态导入。导入的 TypeScript、软件包和 JSON 在本地加载，使用测试进程的权限。只运行可信的测试代码。
+
+## 构建并安装 Playwright 驱动
+
+将 [softprobe-js](https://github.com/softprobe/softprobe-js) 克隆到与 TypeScript 测试项目同级的目录。使用同一份源码构建驱动及配套的 `@softprobe/e2e` 和 `@softprobe/tracing` 包。在测试项目目录中使用 Node.js 24.15 或更高版本运行以下命令。
+
+```sh
+artifacts="$PWD/vendor/softprobe"
+mkdir -p "$artifacts"
+(
+  cd ../softprobe-js &&
+  npm ci &&
+  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject &&
+  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject --pack-destination "$artifacts"
+) &&
+npm install -D "$artifacts"/*.tgz @playwright/test@1.66.1 @types/node@24 &&
+npx playwright install --only-shell chromium
+```
+
+将 `search.spec.ts` 纳入项目的 `tsconfig.json`。使用静态导入。测试进程会以自身权限加载 TypeScript、软件包和 JSON。只运行可信的测试代码。
 
 ## 在 Playwright 中验证搜索失败
 
