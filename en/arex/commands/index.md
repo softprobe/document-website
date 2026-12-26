@@ -40,6 +40,7 @@ Connect, authenticate, manage apps and policies, run replay plans.
 | [replay](./replay) | Run, status, statistics, report, stop, rerun plans |
 | [health](./health) | Cluster health |
 | [tenant](./tenant) | Softprobe Cloud: tenant API key for agents |
+| [inject](./inject) | Simulate Java dependency responses in isolated tests (private preview) |
 | [tunnel](./tunnel) | Softprobe Cloud: reverse tunnel so replays reach a service on your machine |
 
 ## Investigation
