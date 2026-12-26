@@ -11,7 +11,7 @@ what the Java HTTP client received. Check the application result separately.
 
 ## Prepare an isolated test
 
-[`@softprobe/inject`](https://github.com/softprobe/softprobe-js/tree/main/packages/inject)
+[`@softprobe/injection`](https://github.com/softprobe/softprobe-js/tree/main/packages/injection)
 is an open-source Node.js driver. Ask your test administrator for a matching
 Arex relay, Java agent, and approved operation catalog. The terminal and MCP
 examples also require the matching `sp` CLI.
@@ -39,8 +39,8 @@ mkdir -p "$artifacts"
 (
   cd ../softprobe-js &&
   npm ci &&
-  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject &&
-  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject --pack-destination "$artifacts"
+  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/injection &&
+  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/injection --pack-destination "$artifacts"
 ) &&
 npm install -D "$artifacts"/*.tgz @playwright/test@1.66.1 @types/node@24 &&
 npx playwright install --only-shell chromium
@@ -58,7 +58,7 @@ before any request. Its API call uses the same session as a browser action.
 
 ```ts
 import { test, expect } from "@playwright/test";
-import { inject } from "@softprobe/inject/playwright";
+import { inject } from "@softprobe/injection/playwright";
 
 test.use({ serviceWorkers: "block" });
 test("a rejected airline search reaches the application", async ({ context }) => {
@@ -172,15 +172,15 @@ the failing exit code during cleanup. To use a factory, replace `reply` with
 - **MCP**. Start `sp inject mcp` as a stdio server alongside the same host.
   Use `inject_inspect`, `inject_start`, `inject_post`, `inject_history`,
   `inject_verify` and `inject_stop` with the same JSON fields.
-- **Web**. Import `inject` from `@softprobe/inject/web`. Pass the active
+- **Web**. Import `inject` from `@softprobe/injection/web`. Pass the active
   `browser` fixture to `start`. Compare the receipt's `traceId` with the
   result of `trace.window` around the action.
-- **Native**. Use `@softprobe/inject/mobile` with a compatible build. Pass
+- **Native**. Use `@softprobe/injection/mobile` with a compatible build. Pass
   `platform`, `serial` and `startupPath` to `start`. Launch the app with
   `run.launchArguments`. The build must preserve the path in the supplied
   API base URL and send a startup GET. The launch key is `api_base_url` on
   Android and `-API_BASE_URL` on iOS. Await `run.ready()` before a tap.
-- **Maestro**. In Node, call `runMaestro` from `@softprobe/inject/maestro`
+- **Maestro**. In Node, call `runMaestro` from `@softprobe/injection/maestro`
   with the mobile options, `name`, `handle`, `flow` and `expected` receipts.
   Pass `AREX_BASE_URL` to the app. For a handler named `decline`, check
   `http.get(AREX_DRIVER + "/ready/decline").ok` in a Maestro script before

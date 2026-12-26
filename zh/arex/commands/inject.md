@@ -8,7 +8,7 @@ title: 使用 sp inject 模拟 Java 依赖的响应
 
 ## 准备隔离测试环境
 
-[`@softprobe/inject`](https://github.com/softprobe/softprobe-js/tree/main/packages/inject) 是开源的 Node.js 测试驱动。请向测试环境管理员获取配套的 Arex 中继服务、Java 探针和获准使用的操作目录。终端和 MCP 示例还需要对应版本的 `sp` CLI。
+[`@softprobe/injection`](https://github.com/softprobe/softprobe-js/tree/main/packages/injection) 是开源的 Node.js 测试驱动。请向测试环境管理员获取配套的 Arex 中继服务、Java 探针和获准使用的操作目录。终端和 MCP 示例还需要对应版本的 `sp` CLI。
 
 使用隔离的测试项目和模拟数据。禁止应用访问公网供应商。请勿在生产环境运行，也不要在同一个 JVM 中启用回放。
 
@@ -25,8 +25,8 @@ mkdir -p "$artifacts"
 (
   cd ../softprobe-js &&
   npm ci &&
-  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject &&
-  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/inject --pack-destination "$artifacts"
+  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/injection &&
+  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/injection --pack-destination "$artifacts"
 ) &&
 npm install -D "$artifacts"/*.tgz @playwright/test@1.66.1 @types/node@24 &&
 npx playwright install --only-shell chromium
@@ -40,7 +40,7 @@ npx playwright install --only-shell chromium
 
 ```ts
 import { test, expect } from "@playwright/test";
-import { inject } from "@softprobe/inject/playwright";
+import { inject } from "@softprobe/injection/playwright";
 
 test.use({ serviceWorkers: "block" });
 test("a rejected airline search reaches the application", async ({ context }) => {
@@ -118,9 +118,9 @@ jq -n --arg id "$id" '{sessionId: $id}' | sp inject stop --json
 ## 复用同一个处理函数
 
 - **MCP**。在同一主机上运行 `sp inject mcp`，通过标准输入输出提供服务。`inject_inspect`、`inject_start`、`inject_post`、`inject_history`、`inject_verify` 和 `inject_stop` 使用相同的 JSON 字段。
-- **Web**。从 `@softprobe/inject/web` 导入 `inject`。把当前测试的 `browser` 传给 `start`。使用 `trace.window` 包裹操作，核对结果与回执中的 `traceId`。
-- **原生应用**。使用 `@softprobe/inject/mobile` 和兼容的测试版应用。向 `start` 传入 `platform`、`serial` 和 `startupPath`。使用 `run.launchArguments` 启动应用。Android 的启动参数名为 `api_base_url`，iOS 的为 `-API_BASE_URL`。应用必须保留 API 基地址中的路径并在启动时发送 GET 请求。点击前等待 `run.ready()` 完成。
-- **Maestro**。在 Node 中调用 `@softprobe/inject/maestro` 的 `runMaestro`，传入移动端选项、处理函数名 `name`、处理函数 `handle`、流程文件路径 `flow` 和预期回执 `expected`。将 `AREX_BASE_URL` 传给应用。处理函数名为 `decline` 时，点击前在 Maestro 脚本中检查 `http.get(AREX_DRIVER + "/ready/decline").ok`。只在本地 Node 进程中导入模块。
+- **Web**。从 `@softprobe/injection/web` 导入 `inject`。把当前测试的 `browser` 传给 `start`。使用 `trace.window` 包裹操作，核对结果与回执中的 `traceId`。
+- **原生应用**。使用 `@softprobe/injection/mobile` 和兼容的测试版应用。向 `start` 传入 `platform`、`serial` 和 `startupPath`。使用 `run.launchArguments` 启动应用。Android 的启动参数名为 `api_base_url`，iOS 的为 `-API_BASE_URL`。应用必须保留 API 基地址中的路径并在启动时发送 GET 请求。点击前等待 `run.ready()` 完成。
+- **Maestro**。在 Node 中调用 `@softprobe/injection/maestro` 的 `runMaestro`，传入移动端选项、处理函数名 `name`、处理函数 `handle`、流程文件路径 `flow` 和预期回执 `expected`。将 `AREX_BASE_URL` 传给应用。处理函数名为 `decline` 时，点击前在 Maestro 脚本中检查 `http.get(AREX_DRIVER + "/ready/decline").ok`。只在本地 Node 进程中导入模块。
 
 ## 排查验证失败
 
