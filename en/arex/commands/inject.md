@@ -11,44 +11,38 @@ what the Java HTTP client received. Check the application result separately.
 
 ## Prepare an isolated test
 
-[`@softprobe/injection`](https://github.com/softprobe/softprobe-js/tree/main/packages/injection)
-is an open-source Node.js driver. Ask your test administrator for a matching
-Arex relay, Java agent, and approved operation catalog. The terminal and MCP
-examples also require the matching `sp` CLI.
+Use a test deployment of [Blackbox with Arex injection](https://github.com/softprobe/blackbox/blob/main/docs/injection.md)
+and a catalog of approved operations. Use a synthetic database and block
+public provider traffic. Keep test credentials out of browser requests,
+launch arguments and reports.
 
-Use an isolated test project and a synthetic database. Block public provider
-traffic. Never point the driver at production or enable replay in this JVM.
+- **Test worker.** Set `SP_API_URL` to the Blackbox API URL and `SP_TOKEN` to
+  the driver credential. Set `OTA_BASE_URL` to the application origin without a path.
+- **Java service.** Attach the agent with `-javaagent:/opt/inject/sp-agent.jar`.
+  Configure `SP_APP_ID`, the same Blackbox listener in `SP_API_URL` and a separate
+  agent credential in `SP_INGESTION_KEY`. Wait for the agent to report its
+  supported clients before starting a test.
 
-- On the worker, supply the relay URL in `SP_API_URL` and the driver credential
-  in `SP_TOKEN`. Set `OTA_BASE_URL` to the application origin without a path.
-- On the test JVM, attach the supplied agent with
-  `-javaagent:/opt/inject/sp-agent.jar -Dsp.inject=true`. Set `SP_APP_ID`,
-  `SP_API_URL` and a separate `SP_INGESTION_KEY` through the deployment.
-  Keep both credentials out of browser headers, app launch arguments and reports.
+Until a Java release includes live injection, use the CI build pinned by the
+[Blackbox test runner](https://github.com/softprobe/blackbox/blob/f4a46848171b8f99023bcff03da4dad65855a5fb/tests/arex_hosted/download-agent.sh).
+The script downloads the JAR and checks its SHA-256. For the terminal and
+MCP examples, check that your CLI supports `sp inject --help`.
 
-## Build and install the Playwright driver
+## Install the Playwright driver
 
-Check out [softprobe-js](https://github.com/softprobe/softprobe-js) next to your
-TypeScript test project. Build the driver and its matching `@softprobe/e2e`
-and `@softprobe/tracing` packages together. Run these commands from your test
-project with Node.js 24.15 or later.
+Run these commands in a trusted TypeScript test project with Node.js 24.15
+or later. Install the three Softprobe packages at the same version.
 
 ```sh
-artifacts="$PWD/vendor/softprobe"
-mkdir -p "$artifacts"
-(
-  cd ../softprobe-js &&
-  npm ci &&
-  npm run build -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/injection &&
-  npm pack -w @softprobe/tracing -w @softprobe/e2e -w @softprobe/injection --pack-destination "$artifacts"
-) &&
-npm install -D "$artifacts"/*.tgz @playwright/test@1.66.1 @types/node@24 &&
+npm install --save-dev --save-exact @softprobe/injection@0.4.0 \
+  @softprobe/e2e@0.4.0 @softprobe/tracing@0.4.0 \
+  @playwright/test@1.66.1 @types/node@24
 npx playwright install --only-shell chromium
 ```
 
-Include `search.spec.ts` in your project's `tsconfig.json`. Use static imports.
-The worker loads TypeScript, packages, and JSON with its own privileges.
-Only run trusted suites.
+Include `search.spec.ts` in the project's `tsconfig.json` and use static
+imports. The worker checks the suite before the first action. Commit the
+lockfile and use `npm ci` for subsequent installs.
 
 ## Check a search failure in Playwright
 
@@ -88,20 +82,19 @@ Run `npx playwright test search.spec.ts`. The airline client receives HTTP
 401. The classic application returns HTTP 400. Check the UI and stored rows
 as well when a journey changes state.
 
-The driver creates a session for each attempt. It admits a fresh W3C trace
-before each matched request. A copied or stale trace cannot reuse another
-test's admission. Trusted services can forward context and confirm completion.
-This preview selects targets on the entry service only.
+The driver registers one session per test attempt. Each root request gets
+a fresh trace ID and replay ID. Preserve the W3C headers through your test
+ingress and trusted internal services.
 
-Use a dedicated JVM for injection. Configure the authenticated test ingress
-to enforce the application origin. It must preserve `X-SP-Inject-Entry: 1`,
-`traceparent` and the `sp.session.id` member of `baggage` together. Reject
-test requests if any part is missing. The agent uses the configured origin
-and cannot recover stripped headers.
+| Header | Purpose |
+| --- | --- |
+| `traceparent` | Carries the trace and parent span IDs. |
+| `tracestate` | `sp=mode:replay;tid:T;rid:R` marks replay. T matches the trace ID and R identifies this execution. |
+| `baggage` | `sp.session.id=S` routes a marked request to the registered session. |
 
-Unmarked requests without session baggage follow the ordinary path. This
-JVM rejects a session ID sent on its own, even for tracing. Send traffic
-that uses session baggage only for tracing to a separate deployment.
+Session baggage alone leaves ordinary traffic unchanged. An unmarked
+search can reach the provider without consuming the first injected response.
+The example targets calls made by the entry service.
 
 ## Choose what the client receives
 
@@ -110,7 +103,7 @@ POST path. Check its fields, capabilities and samples before a test. A missing
 agent, ambiguous operation or unsupported client prevents registration.
 
 Use a synchronous handler. It can read `ctx.operation`, `ctx.attempt`,
-`ctx.entry`, `ctx.call`, `ctx.traceId` and `ctx.sessionId`. Use
+`ctx.entry`, `ctx.call`, `ctx.traceId`, `ctx.replayId` and `ctx.sessionId`. Use
 `ctx.call.bodyState` and `ctx.call.present` to distinguish an unavailable
 field from an approved value. A second submission advances the attempt.
 A repeated transport message reuses the same decision.
@@ -141,31 +134,34 @@ path on the host and its clients. Its directory must belong to you and have
 mode `0700`. Use `sp inject serve --handlers ./callbacks.mjs` to load named
 factories. Each factory returns a new synchronous handler.
 
-In another terminal, use `jq` and a synthetic pending payment in
-`payment.json` that your application accepts. Run the commands in one shell.
-The host owns the callback until you stop the session or its two-minute lease
-expires.
+In another terminal, run the same search example with `jq` from the test
+project. Keep the same `OTA_BASE_URL`. The session lasts until you stop it
+or the two-minute lease expires.
 
 ```sh
 jq -n --arg baseURL "$OTA_BASE_URL" '{baseURL: $baseURL}' | sp inject inspect --json
 id=$(jq -n --arg url "$OTA_BASE_URL" '{
   baseURL: $url,
-  targets: {authorize: {entry: "/api/flights/payandissue", service: "payment",
-    path: "/v1/payments/authorize"}},
-  reply: {status: 402, body: {code: "CARD_DECLINED"}}
+  targets: {search: {entry: "/api/flights/search", service: "airline", path: "/airshopping"}},
+  reply: {status: 401, body: {error: "Unauthorized"}}
 }' | sp inject start --json | jq -er '.data.sessionId')
-jq -n --arg id "$id" --slurpfile pay payment.json \
-  '{sessionId: $id, path: "/api/flights/payandissue", json: $pay[0]}' | sp inject post --json
+jq -n --arg id "$id" '{
+  sessionId: $id, path: "/api/flights/search",
+  json: {fromCity: "LHR", toCity: "CDG", tripType: "ONE_WAY",
+    departureDate: (now + 86400 | strftime("%Y-%m-%d")), cabinClass: "ECONOMY",
+    passengerInfo: {adults: 1, children: 0, infants: 0}}
+}' | sp inject post --json
 jq -n --arg id "$id" '{sessionId: $id}' | sp inject history --json
 jq -n --arg id "$id" \
-  '{sessionId: $id, expected: [{operation: "authorize", outcome: 402}]}' | sp inject verify --json
+  '{sessionId: $id, expected: [{operation: "search", outcome: 401}]}' | sp inject verify --json
 jq -n --arg id "$id" '{sessionId: $id}' | sp inject stop --json
 ```
 
-Expect a single 402 receipt and a `COMPLETE` verdict. If verification fails,
-save the sanitized history and stop the session. In automation, preserve
-the failing exit code during cleanup. To use a factory, replace `reply` with
-`handler` and the exported factory name.
+Expect HTTP 400 from the application, one 401 receipt for `search` and a
+`COMPLETE` verdict. If verification fails, save the sanitized history and
+stop the session. In automation, preserve the failing exit code during
+cleanup. To use a factory, replace `reply` with `handler` and the exported
+factory name.
 
 ## Reuse the same handler
 
@@ -189,9 +185,10 @@ the failing exit code during cleanup. To use a factory, replace `reply` with
 ## Read a failed check
 
 Call `verify` once with the ordered list of expected deliveries. It seals the
-session and waits for admitted work to finish. A receipt includes the call
-ID, trace ID, attempt and separate digests of the selected and delivered
-responses. Save `run.history()` before cleanup if an assertion fails.
+session and waits for the dispatched replay IDs to complete. A receipt
+includes the session, trace, replay and call IDs, the attempt number,
+and separate digests of the selected and delivered responses. Save
+`run.history()` before cleanup if an assertion fails.
 
 - `COMPLETE` confirms the expected native deliveries. An application
   assertion can still fail.
